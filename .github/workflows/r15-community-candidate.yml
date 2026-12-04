@@ -3,6 +3,7 @@ name: R15 community candidate (sysupgrade only)
 on:
   push:
     branches: [community-candidate]
+  workflow_dispatch:
 
 # Produces test artifacts only. It cannot push a tag or publish a release.
 permissions:
@@ -59,6 +60,17 @@ jobs:
           CCACHE_MAXSIZE: 768M
           CCACHE_COMPILERCHECK: content
         run: bash .github/scripts/r15-hosted-build.sh squashfs
+
+      - name: Report compiler cache statistics
+        if: ${{ !cancelled() }}
+        run: |
+          tree="$RUNNER_TEMP/r15-hosted/openwrt"
+          ccache="$tree/staging_dir/host/bin/ccache"
+          if test -x "$ccache"; then
+            CCACHE_DIR="$tree/.ccache" "$ccache" --show-stats
+          else
+            echo "ccache executable unavailable; build may have failed before host tools were staged"
+          fi
 
       - name: Record tested-image identity
         env:
