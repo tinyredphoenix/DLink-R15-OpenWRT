@@ -1,0 +1,34 @@
+From: tinyredphoenix <tinyredphoenix@github>
+Date: Wed, 2 Dec 2026 14:43:00 +0530
+Subject: [PATCH] wifi: rtw89: fw: convert element ID from little-endian in debug log
+
+In rtw89_fw_recognize_txpwr_from_elm(), elm->id is a __le32 field, but
+two rtw89_debug() calls print it directly with %u without le32_to_cpu().
+On big-endian hosts (such as MIPS32BE), element ID 9 prints as 150994944.
+
+Sparse __CHECK_ENDIAN__ does not flag __bitwise mismatches across
+variadic printf arguments. Convert elm->id with le32_to_cpu() at both
+call sites.
+
+Signed-off-by: tinyredphoenix <tinyredphoenix@github>
+---
+ drivers/net/wireless/realtek/rtw89/fw.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -1188,12 +1188,12 @@ int rtw89_fw_recognize_txpwr_from_elm(st
+ 		goto setup;
+ 
+ 	rtw89_debug(rtwdev, RTW89_DBG_FW, "skip txpwr element ID %u RFE %u\n",
+-		    elm->id, txpwr_elm->rfe_type);
++		    le32_to_cpu(elm->id), txpwr_elm->rfe_type);
+ 	return 0;
+ 
+ setup:
+ 	rtw89_debug(rtwdev, RTW89_DBG_FW, "take txpwr element ID %u RFE %u\n",
+-		    elm->id, txpwr_elm->rfe_type);
++		    le32_to_cpu(elm->id), txpwr_elm->rfe_type);
+ 
+ 	conf->rfe_type = txpwr_elm->rfe_type;
+ 	conf->ent_sz = txpwr_elm->ent_sz;

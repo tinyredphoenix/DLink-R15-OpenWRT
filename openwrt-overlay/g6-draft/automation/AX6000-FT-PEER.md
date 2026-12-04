@@ -1,0 +1,11 @@
+# AX6000 FT-SAE peer alignment (Gate G4)
+
+The R15 template is in [`usteer-roaming.uci`](usteer-roaming.uci); apply only after replacing the shared passphrase and confirming both radios are present. AX6000 UI/firmware may expose equivalent fields under different names; set its peer-side values to match:
+
+1. Use one identical SSID, SAE with PMF required, passphrase, mobility domain `4f57`, and VLAN/L2 network on both R15 bands and the AX6000 BSSs.
+2. Enable 802.11r Fast Transition on every BSS, use the same mobility domain, enable FT over DS (or use over-air on all peers), and configure the same FT key-holder policy. AX6000 `r0kh`/`r1kh` lists must include both directions: each AP's BSSID and NAS identifier, with matching keys for the corresponding pair and direction. Each R0KH entry has three fields: peer BSSID, peer NAS-ID, shared key. Each R1KH entry also has three: peer BSSID, peer R1KH-ID in MAC notation, shared key. Include the sibling R15 band as a peer and duplicate the AX6000 entry for each participating AX6000 BSS. Use the AX6000's displayed/verified BSSIDs and locally generated key material; do not copy placeholder identifiers or keys.
+3. Enable 802.11k neighbor reports and beacon reports, and 802.11v BSS transition on every BSS. The R15 maps these to `rrm_neighbor_report`, `rrm_beacon_report`, and `bss_transition`.
+4. On each AP, inspect the effective per-BSS hostapd configuration locally (do not export key-holder values); use `hostapd_cli -i <iface> get_config` for advertised key management and confirm FT, mobility domain, R0KH/R1KH peers, `rrm_neighbor_report=1`, `rrm_beacon_report=1`, and `bss_transition=1`; confirm `usteer` sees all intended interfaces (`ubus call usteer get_clients`).
+5. Test with a client that supports 802.11r/k/v, capture association/reassociation and RSSI on both sides, then verify traffic continuity while moving. Record results in the project's test report. Runtime roaming is **UNVERIFIED** until this hardware test passes.
+
+Do not invent peer MACs, R0KH/R1KH identifiers, or keys. Configure the AX6000's real displayed BSSIDs/NAS IDs in its UI, then mirror those same verified values on the R15 if the installed hostapd build requires explicit peer entries. Do not expose credentials in logs or commits.

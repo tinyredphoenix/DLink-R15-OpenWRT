@@ -1,0 +1,6 @@
+# Workflow, publication, artifact and flash-policy review.
+/.github/ @tinyredphoenix
+/releases/ @tinyredphoenix
+/docs/COMMUNITY-RELEASE.md @tinyredphoenix
+/docs/INSTALL-GUIDE.md @tinyredphoenix
+/openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/upgrade/ @tinyredphoenix

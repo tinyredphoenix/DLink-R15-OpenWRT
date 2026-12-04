@@ -1,0 +1,24 @@
+name: New Board Porting Request (RTL8198D / rtl960x)
+description: Coordinate bringing up another RTL8198D / RTL9607C router using docs/PORTING-GUIDE.md
+labels: ["good first issue", "help wanted", "needs-hardware"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Router Vendor / Model / Hardware Revision
+    validations:
+      required: true
+  - type: checkboxes
+    id: prereqs
+    attributes:
+      label: Hardware Access Checklist
+      options:
+        - label: Verified 3.3V TTL UART console works
+        - label: Complete raw SPI-NAND / flash backups saved offline
+        - label: Documented SoC, flash chip ID, PCIe devices, and stock mtdparts
+  - type: textarea
+    id: details
+    attributes:
+      label: Sanitized Hardware Details (chip IDs, PCIe IDs, RFE types, DSA switch layout)
+    validations:
+      required: true

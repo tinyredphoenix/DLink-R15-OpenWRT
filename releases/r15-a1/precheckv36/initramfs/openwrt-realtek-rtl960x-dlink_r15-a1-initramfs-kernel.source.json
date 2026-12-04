@@ -1,0 +1,943 @@
+{
+  "dirty": false,
+  "files": [
+    {
+      "executable": false,
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "f394be53c885cbe7242e9ace82547ccb996c8c32477e12fe65d242356bfc2c4e",
+      "size": 951
+    },
+    {
+      "executable": false,
+      "path": ".github/ISSUE_TEMPLATE/new_board.yml",
+      "sha256": "3b26e4f75faa6ce80abbd0614f5f346de45cede0e94c484100eaa0e36d8174c5",
+      "size": 850
+    },
+    {
+      "executable": false,
+      "path": ".github/ISSUE_TEMPLATE/test_report.yml",
+      "sha256": "38e375657469db720a0913923f3dd8bc6043da291f53e92b99f2b38868d57c3b",
+      "size": 1271
+    },
+    {
+      "executable": false,
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "131c7eea3fae89aaf9debe7b6e8fa589c3c28cac6cda0a8d120bc202fcb4a86e",
+      "size": 648
+    },
+    {
+      "executable": false,
+      "path": ".github/labels.yml",
+      "sha256": "c75c3553273e7f8c09518413b173394ac28195247703322552c399a3e16ada7e",
+      "size": 475
+    },
+    {
+      "executable": false,
+      "path": ".github/scripts/r15-hosted-build.sh",
+      "sha256": "a5b3c6e841ab7ac35c420c272c90314f8221a83f82b6f4761b6b7e0202f76290",
+      "size": 3588
+    },
+    {
+      "executable": false,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fdbdf6154aa298462bf67db5b72cc3406d3a9ee277428e40c93bda42e0ba7666",
+      "size": 9594
+    },
+    {
+      "executable": false,
+      "path": ".github/workflows/r15-hosted-build.yml",
+      "sha256": "9299e37bbb57552e12ad22133828116b9f18a9c1b21d052315dc0d249571c9cd",
+      "size": 4265
+    },
+    {
+      "executable": false,
+      "path": ".gitignore",
+      "sha256": "dd6cc5baf6619c5a878b3136066583be0bd35049aba9d97301f52e62fff215ab",
+      "size": 527
+    },
+    {
+      "executable": false,
+      "path": "CONTRIBUTING.md",
+      "sha256": "9327f1be30dd6440004dddba0f079a7040434cf74f6af969d90220e50d23b5a7",
+      "size": 1655
+    },
+    {
+      "executable": false,
+      "path": "HANDOFF.md",
+      "sha256": "352c6c7f7a39b660be28235550610c56b2ff424d7381c8ab0944a96ba6f6123c",
+      "size": 2111
+    },
+    {
+      "executable": false,
+      "path": "README.md",
+      "sha256": "cfeae31c9ee80396307279da32cce115d2c03b64c58cc31492aae305e1cdb42a",
+      "size": 2888
+    },
+    {
+      "executable": false,
+      "path": "STATE.md",
+      "sha256": "d2166661495a2224e77a8999142548b0ab32ce189658056e382aadcdbae7883f",
+      "size": 25785
+    },
+    {
+      "executable": false,
+      "path": "docs/BANK0-UPGRADE.md",
+      "sha256": "29fcc6209f06f6563df6d71679bfe0846f2b066b33640ad04c93d5d81e1afa83",
+      "size": 3283
+    },
+    {
+      "executable": false,
+      "path": "docs/CALIBRATION.md",
+      "sha256": "1b0b425a6c1e4bf37eefa2ba6fd5504f47dc91761d44335614c583be690020cd",
+      "size": 11104
+    },
+    {
+      "executable": false,
+      "path": "docs/FIRST-INSTALL.md",
+      "sha256": "7235456d713b8708bfb1357d0ab1b3c0a06912d0126be67fe5e1c7dff68f10c3",
+      "size": 3829
+    },
+    {
+      "executable": false,
+      "path": "docs/FLASHING.md",
+      "sha256": "4595c6175529bd7732a138c655a5c48b29fc0b4060e2f522765fbe5a17d9e622",
+      "size": 2672
+    },
+    {
+      "executable": false,
+      "path": "docs/GENERIC-RELEASE.md",
+      "sha256": "dd6f5a3add940d25ac5330802745ac6e0d520a395d7af1409ad7e5ca0f3aa76e",
+      "size": 5303
+    },
+    {
+      "executable": false,
+      "path": "docs/HARDWARE.md",
+      "sha256": "2410527790df1f99635909cdbc3122f342faa4d7df0689c6c60001c88ea0dd2b",
+      "size": 6725
+    },
+    {
+      "executable": false,
+      "path": "docs/NETWORK-ROLES.md",
+      "sha256": "406c55f736477a680099a9f44b544f58fde3da15182dc55f14aba0edd3b1c023",
+      "size": 7921
+    },
+    {
+      "executable": false,
+      "path": "docs/OFFLINE-RELEASE.md",
+      "sha256": "08fa6d733c3f4b947ac06f00db3d8d67392956e7cd17bf255a2f4fb321c27f7b",
+      "size": 2664
+    },
+    {
+      "executable": false,
+      "path": "docs/PORTING-GUIDE.md",
+      "sha256": "0c18a1f66229332a68f36546169785db760f22533c6eb878c6f4718b1956d720",
+      "size": 2596
+    },
+    {
+      "executable": false,
+      "path": "docs/RECOVERY.md",
+      "sha256": "3a39de34b91f9a4725ff6ce19221d04d58eab1160e2e85374795f0ac71269b8a",
+      "size": 4189
+    },
+    {
+      "executable": false,
+      "path": "docs/STAGES.md",
+      "sha256": "0866a87dbd5e390692cf5536f21441dc6dfd0108ebe4ed207c065e01d1681ca5",
+      "size": 18317
+    },
+    {
+      "executable": false,
+      "path": "docs/STATUS.md",
+      "sha256": "026974f9cb47e53c1f51b580b5185452da40ecb4f987ad0c3abf4deae4eb07e2",
+      "size": 2676
+    },
+    {
+      "executable": false,
+      "path": "docs/TESTING.md",
+      "sha256": "4ccb309d44a77d8d89d7863fe1efb5b2136545b86759d736906397b769ed4ecd",
+      "size": 2812
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/efuse-nvmem/Makefile",
+      "sha256": "020fd643db94e407177f7abd6368c1d1943ec16a9a5f0b63f4465ebecbdb0405",
+      "size": 27
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/efuse-nvmem/r15_efuse_nvmem.c",
+      "sha256": "f756629a9530be5aa376c07618d00c3ebe8a282ad74ee84155eceef236965c6d",
+      "size": 3757
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/0001-net-ethernet-rtl960x_gmac-add-tx-csum-and-sg.patch",
+      "sha256": "fd32d3743a475456ebf917e9192b536e1f3a5b2f093d656c3294de32b1e7c043",
+      "size": 18296
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/0002-realtek-dlink-r15-a1-g6-squashfs-sysupgrade.patch",
+      "sha256": "5b692c0b69df701f864ab0ef12c54f278864e90aeafaec15841fc6b78c6d79da",
+      "size": 9628
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/0003-linux-firmware-add-rtl8192fu-firmware.patch",
+      "sha256": "710e0a7efa45d34955497665be41b09f0e8fa4064e83f92303d479fcfdedfac3",
+      "size": 1423
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/README.md",
+      "sha256": "e555b8b745cb5abfdd51de88141b58422a50dff42626908762ca92cd240e5a2e",
+      "size": 6248
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/AX6000-FT-PEER.md",
+      "sha256": "f18ff017860f262b93f64f12e3c14a2406888db41612d49c241aa1e884e719d9",
+      "size": 2274
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/README.md",
+      "sha256": "12a824f8e34c2cee0aa05d9b98a09366a89af9d00747c332052ec0391b113374",
+      "size": 11352
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/apply-role-profile.sh",
+      "sha256": "3588acd387f042a6dff75d83fde7ad5741883fc6610dbf3146ef17d427a1996f",
+      "size": 13201
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/apply-usteer-roaming.sh",
+      "sha256": "5b9f34a397abc5f024b34055ae0f82f39842875939ef6772afd4c87d2020550c",
+      "size": 343
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/g6-benchmark.sh",
+      "sha256": "f6004ec2792f93632068198623e7c58ef6a36d48cd59253336e7bbb2f2bbbba2",
+      "size": 8056
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/g8-soak-sampler.sh",
+      "sha256": "b58e66b09e94ca1f3e04f672ee02dfb76de3284020cf8f909ace11d896cd441b",
+      "size": 10514
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-bridged-ap.sh",
+      "sha256": "544815765b26a3c9a5624d2d2e153113bcff3ef4361892865314379609a0bcb5",
+      "size": 218
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-router-dhcp-ipv6.sh",
+      "sha256": "af01b7099a89b4775e83e486db6beca79ca7e1f277ffe6ee003a400583cfa2f5",
+      "size": 230
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-router-pppoe-ipv6.sh",
+      "sha256": "3d9677b1054bf8944a1b18f38ea3a28c3461b94722652070cad90a980e02fc44",
+      "size": 232
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-router-static-ipv6.sh",
+      "sha256": "d5cfca27628dd84c5709127d76f15cec84562eeb962baea793013fe4a7286a61",
+      "size": 234
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-router-vlan-pppoe-ipv6.sh",
+      "sha256": "549a7566fa5920d46619e49c794cf58dbedeb2cafda2d3e2ce205631388d0d59",
+      "size": 242
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-wired-repeater.sh",
+      "sha256": "87ea07b8b33aad571e56e154bfce75100d6117d6711c6376220dba0c4970ab3d",
+      "size": 226
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/apply-wireless-repeater-wds.sh",
+      "sha256": "65993913ef298e3e4831a381f55c082ccd4a073d93ebcfd2659ca59d623a3bc3",
+      "size": 240
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/bridged-ap.uci",
+      "sha256": "1229e691773b230d318476d229d164938e638e929a8a957b62749704612d3706",
+      "size": 1132
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/router-dhcp-ipv6.uci",
+      "sha256": "e32d63bfe2d15479150b7fbed45ebe5313a6bda1e88dbd951bd389b55fe47231",
+      "size": 541
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/router-pppoe-ipv6.uci",
+      "sha256": "28084f023d575ea39759fe4df78432502a6039c3b2e318b7c7c9441dfd86bbc4",
+      "size": 542
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/router-static-ipv6.uci",
+      "sha256": "f171246280dfb00f35d353f70574540d9d1e4464b5843e61ea5e0265462e9f4c",
+      "size": 588
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/router-vlan-pppoe-ipv6.uci",
+      "sha256": "ffdc6e623e9c30f6b09f7601cbe4365d32f67e9d5bd9bc5446f46e57ee172c5b",
+      "size": 723
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-bridged-ap.sh",
+      "sha256": "19bd7d3a4dc80e026cca147bb48221de41e5ffba84c9302764f75d19b1db1598",
+      "size": 122
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-router-dhcp-ipv6.sh",
+      "sha256": "e6c9e1a49a395f2737cb498595ffc32067f3f4d3ba0803f3b58e9a3d7eb256ae",
+      "size": 128
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-router-pppoe-ipv6.sh",
+      "sha256": "000b52d5be8df050bf840736845e158311b1529718bfcdc2c9af18543fc64a2c",
+      "size": 129
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-router-static-ipv6.sh",
+      "sha256": "d6de2d338ec32fa92294f85d2020059e24abdfa9d530f0221068e31480b48c5f",
+      "size": 130
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-router-vlan-pppoe-ipv6.sh",
+      "sha256": "186ce2ae9260e726216bde4b4108f494636e688944742010bd3545c45c7a079c",
+      "size": 134
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-wired-repeater.sh",
+      "sha256": "bb32e733647ae7a222374ceafb6abc1903280ac42780bc3d933a5d641d554f78",
+      "size": 126
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/verify-wireless-repeater-wds.sh",
+      "sha256": "657670215ac04037c9e111dd91fceb5ef5896a3f65ffd88dbbec755db9f615af",
+      "size": 133
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/wired-repeater.uci",
+      "sha256": "313c069fef1def8229a899bf021b8136f697e8857854c1c788e2523f9a9a7e50",
+      "size": 1150
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/profiles/wireless-repeater-wds.uci",
+      "sha256": "37535ad99d73748c4570b09d5893a8ca82a3700e0317510292c8ad04d19c6722",
+      "size": 1135
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/r15-datapath-qualify.sh",
+      "sha256": "c02d4d519261fb41a21cae87db7c2c686c515a700cb96eaa59ba235c13cc618b",
+      "size": 12250
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/r15-qualify-common.sh",
+      "sha256": "b0bf0acc735caea7b311466df00470c3266620de0b77e477c80402d2ceda2738",
+      "size": 4577
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/r15-soak-verify.py",
+      "sha256": "ca35585ed3f94c055f4aa8699f11a60e9cde778806fdc6583115efed8ee47d6c",
+      "size": 6836
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/render-bridge-profile.sh",
+      "sha256": "ed39ff61c54ca8c6c87c1439e007abb899f089dfdccc5256c23db834f234a684",
+      "size": 322
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/render-radio-profile.sh",
+      "sha256": "7b58b75a2bc62392793353865b17d7f725a1ffb1208bb21f246aa610d39b1470",
+      "size": 1122
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/roaming-profile.sh",
+      "sha256": "b7c5c59ebb094852626b2fb49576d407162fd2530040a540b06ffd3472526933",
+      "size": 7185
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/role-ownership.sh",
+      "sha256": "b25a33af8d82bad43a82592e370cc9ee7559f61e9df2c975e27793c8d50d4f2a",
+      "size": 7382
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/router-role.sh",
+      "sha256": "3dde3add69bf3b67dc496c5970235f67df8b4504f2a3a3f419dcbcda6233cee0",
+      "size": 779
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/usteer-roaming.uci",
+      "sha256": "2e244a327cc9cb9e1c2a0cf84f5ab7084231303e54d0849daef333d75139f806",
+      "size": 2519
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/automation/verify-network-role.sh",
+      "sha256": "2cbb8004b4e549c459144fa1f1a7fab01392439a8c8b9bf14d227e0990b07e9e",
+      "size": 3916
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/automation/wds-role.sh",
+      "sha256": "19fb705887d33a6376f98e8fe552a53df24049c61a391c79ae1970075d34bb5a",
+      "size": 2843
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/build-release.sh",
+      "sha256": "036dbabdefcf078d1f8cc70cca7a73b1418aa5c8d16a05db3db76da98dcc36ca",
+      "size": 17202
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15-g6-packages.config",
+      "sha256": "2f2eb7499930c37e26f6dd7d97e3c12a4664da7b886fe587df6000bac4fa4e6d",
+      "size": 1371
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15-public-initramfs.config",
+      "sha256": "a2462ce2aeeed613ade4ab20717eac51fd3b5bd7d5ee7680adcc8b36e661f096",
+      "size": 757
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15-release.modules",
+      "sha256": "fec75f08eba14a99ddf903ea4e730e591fbf9c8ee4952440f51d7a5fb95cdef3",
+      "size": 1079
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_build_permissions.py",
+      "sha256": "2db1784b424c9836e2bf679cb402099acc9243bbf85ac7f567a356b8cc216fe5",
+      "size": 3335
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_fdt.py",
+      "sha256": "a16bf21c13a428b97d6b1a81e25b0cf746775552222bcc36cc6e6d5cd9fce8df",
+      "size": 4599
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_image.py",
+      "sha256": "f4e11ea6a1952dd68cf0c7d3f3070b9434f9fa91ac94b881a2ef28fc7c3d5335",
+      "size": 10209
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_public_images.py",
+      "sha256": "2312380912e21331a6c241c541d91d7c78349267f3a58c2cb23368555c5923e6",
+      "size": 7840
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_release_artifacts.py",
+      "sha256": "ee5eaf4e8a5df5efebebfc6bfc2b4225f041356944f4f17b5c735dfd9a1c6cc1",
+      "size": 14102
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/g6-draft/r15_release_provenance.py",
+      "sha256": "6c858c93804d2d0ae5bb50b348c3aa3a18e834b2053df2bab0f92e206f1c389a",
+      "size": 2989
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/g6-draft/verify-release-image.sh",
+      "sha256": "fe7e3f48430287240f6ee503d1963c8d5c30ba476fe30789af1c11b4931ed2bb",
+      "size": 14900
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/openwrt-target.patch",
+      "sha256": "a6603f2abc5fd3dffcb2cdadb1a6bda364020df4618ae3fcfadd1634e4fc01f3",
+      "size": 1779
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/kernel/r15-efuse-nvmem/Makefile",
+      "sha256": "56743c1050a9d1a8254c930eee25ff37f21c5d11fc3feaef41abb8206367b5f3",
+      "size": 996
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/kernel/rtl8192fe/Makefile",
+      "sha256": "f25c9230b4bb4d6dee9e4ecfaaf147f5f55989ccca3bb0b16a416ebfa9e2d000",
+      "size": 1559
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/utils/r15-calibration/Makefile",
+      "sha256": "51d626e725c837ca451b775967d08dbdfdaaf0ed9e55df87fa0cce9477f8acfe",
+      "size": 1275
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/utils/r15-calibration/files/04_r15-calibration",
+      "sha256": "8779491f5ab6c27326ad844a37ecbd89a11d1bb7197f42cb1f8eec57fe00dd1c",
+      "size": 708
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/utils/r15-calibration/files/85_r15_calibration",
+      "sha256": "2941f29ee48a89578464faee5721bb5af60f22ef7d2a330ee3e3a8bf8036e289",
+      "size": 278
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/utils/r15-calibration/files/r15-provision-calibration",
+      "sha256": "8b2fc1e9d258eaee7ecb958b343b6bfeda4af7d3dbc16792f7d2306dd872a926",
+      "size": 1774
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/package/utils/r15-calibration/src/r15-calibration.c",
+      "sha256": "0284f6e3af79cecd350e3b697692c847481f9dae194e59b4481211bc1529dcfd",
+      "size": 7696
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/patches/900-wifi-rtw89-efuse-nvmem-overlay.patch",
+      "sha256": "7a8299b8d14f40112f39aa88446f594c0ffb7fea0771c6f7457801a53354f54e",
+      "size": 9283
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/patches/901-wifi-rtw89-fw-convert-element-id-endianness-in-debug.patch",
+      "sha256": "5e8ad197a223c563ffeee5d5cd542e0f2e0585a483232053f6003fcda9437a24",
+      "size": 1292
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/patches/902-wifi-rtw89-add-nohwcrypt-module-param.patch",
+      "sha256": "de3702a9467134c28b206a39601d2fd664158ef4dbe143a53c524b39237a95f3",
+      "size": 1336
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/pcie-diag/Makefile",
+      "sha256": "894a86c30d193088a53096e4040a66711fb9e0c22a2f3a506ab4aedd8eeb401f",
+      "size": 25
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/pcie-diag/r15_pcie_diag.c",
+      "sha256": "59227ea29998404c27adf10d6d7450c99bbd0ec173ec4742cff9163997f86d31",
+      "size": 8416
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe-spike/Kbuild",
+      "sha256": "349be505ef01a144c3a51ca6dcd1944d84f4ed3230bccc1481031055f65e495e",
+      "size": 28
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe-spike/Makefile",
+      "sha256": "c2ca73f6774dcf88bbbe2e0c0ccee156e8a112592039bc0a04342b56ee24bdec",
+      "size": 370
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe-spike/r15_8192fe_spike.c",
+      "sha256": "fcd954913162a53a66dba4b584b3af716be907c5c9b73817280a573d9cd24171",
+      "size": 66698
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe-spike/r15_8192fe_tables.h",
+      "sha256": "acfd537d5d41750e091c1426944dcff828ca4d556339cbbcf30552a5e224ea9d",
+      "size": 29368
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/Kbuild",
+      "sha256": "90e391b5aa5dfdaeecd5b7c264182150a3ac96129124f8bfa680a34e2deb73aa",
+      "size": 136
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/Makefile",
+      "sha256": "04bff6722bc854fbd9185e15cfd8f45fea1806a9770e7e39d5c58b19a409ec52",
+      "size": 912
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/README.md",
+      "sha256": "eeb9e0539b7f7dc54add890e9f8734a0109883648960eacc6b5aa228d4206a34",
+      "size": 6451
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/debugfs.c",
+      "sha256": "9677a9c7ebbb2f59a9b95d073d0a84ccb639b1e29d963f8b7f793d33cb353794",
+      "size": 8845
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/dma.c",
+      "sha256": "5eed53f4c98c5893ec91d2bea744c99a7db0b1fcdf53806498f27ad86f67275d",
+      "size": 44768
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/fw.c",
+      "sha256": "a621d1bf71c17d9f33c1576d0215b6029be598b82931fc71f33449b6b9a09296",
+      "size": 13519
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/iqk.c",
+      "sha256": "a23ac39bd789d41d190fc00f38ac16eaca065abc6007c11771fdb5b62676e64d",
+      "size": 16926
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/main.c",
+      "sha256": "4c9bd6c2ed0b488ba5c7a9de37bbbbbd286a95dce35d654b954d5f4c77b6ae2c",
+      "size": 40016
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/phy.c",
+      "sha256": "f28884505590a86a35ab4897efb8ce5a3e36aa8837ceaabc28b13330b2b87264",
+      "size": 20618
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/reg.h",
+      "sha256": "14211dcb499885243a609eb1ed92031ab6c68400ea6cc2eca13f68f1af942c03",
+      "size": 7785
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/rtl8192fe.h",
+      "sha256": "b17543080ab02d1241c6a366afcdf9a9ad336c3707b7d8a318982e6a93839730",
+      "size": 7673
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/rtl8192fe/tables.h",
+      "sha256": "acfd537d5d41750e091c1426944dcff828ca4d556339cbbcf30552a5e224ea9d",
+      "size": 29368
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/dts/rtl8198d_dlink_r15-a1.dts",
+      "sha256": "4841d6a2af50b83138409af4cd2061d2ede17c9ecdf976906432c4a3c60ccbde",
+      "size": 3994
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/hotplug.d/net/99-r15-irq-affinity",
+      "sha256": "b73cdc75f31c98c48e7d2fa673fa49a70ef7b5d5623ab62ca100cdf46d7b95bf",
+      "size": 373
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/init.d/r15-crashlog",
+      "sha256": "e9149430dd65c1d7925d4a03aea8285e29cf9e6ff42e1b02aa95db7b4dff792d",
+      "size": 3798
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/init.d/r15-irq-affinity",
+      "sha256": "e6821bb2d9725da5bbb230ec0c8070e513a1f9cbdb6a3a13d7e2a39a1ca8f896",
+      "size": 4683
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/init.d/r15-led",
+      "sha256": "f2c30d50ca116f1753fc4f15a0fb5cb804e2ee01ddff300fc69cbf9889279a67",
+      "size": 442
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/init.d/r15-logger",
+      "sha256": "09dcfd3a598f89613138eeec127bff62e920854c1611d43a5b678809bc07bf37",
+      "size": 827
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/etc/uci-defaults/95_r15-irq-affinity",
+      "sha256": "c8346f1f5f4c6a4540ac2e62957ff899965b88d032d48e7987a0736947e78792",
+      "size": 329
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/preinit/08_r15_preinit_failsafe",
+      "sha256": "688ea2bf122de809d6c98a5ff048632cea344fc55431d71a951538a1782df32b",
+      "size": 3522
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/preinit/41_r15_preinit_cleanup",
+      "sha256": "d71629aa9d1a17115ec59659f10aff9e97bcb509caee400c8bc14e8547d8efaf",
+      "size": 373
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/preinit/99_15_failsafe_logs",
+      "sha256": "058858cad73eaa14602fda5c0ffc18df3392f946cf4b05ed2fc944591a346425",
+      "size": 2852
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/r15-log-common.sh",
+      "sha256": "0d9a8c968563591b2ceaa814ece21c3fba80c0b3efbe71e45150573cd91a7279",
+      "size": 4295
+    },
+    {
+      "executable": false,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/lib/upgrade/r15.sh",
+      "sha256": "bf989a16b07385ddcb12f415fa80feb90f8e1a7b101511bb03c2e3bf824b9e9e",
+      "size": 10449
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/usr/sbin/r15-led",
+      "sha256": "eca14b4f92d19cf3081dffb6a298882cc0cdab93ea418dff7cf0d448eb2b0130",
+      "size": 6697
+    },
+    {
+      "executable": true,
+      "path": "openwrt-overlay/target/linux/realtek/rtl960x/base-files/usr/sbin/r15-logger",
+      "sha256": "966c579b44e0a4ee99c1206976b7fc1ad12f01e83b77cc3c2fa285c0d3bb9869",
+      "size": 5265
+    },
+    {
+      "executable": false,
+      "path": "stage2-cal/gen_8192fe_cal.py",
+      "sha256": "172294ddc29e88b2d1141b9e3c97422394bf370e0be8075ab26cd95234e5e5c7",
+      "size": 4462
+    },
+    {
+      "executable": false,
+      "path": "stage2-cal/gen_8852ae_efuse.py",
+      "sha256": "146b648eb5a099e5cc91d7d888833afad2a824952d1519ab57afc61454dc2b55",
+      "size": 4515
+    },
+    {
+      "executable": false,
+      "path": "stage2-cal/prepare_r15_calibration.py",
+      "sha256": "b442a585ca99d166ca8b0aca8e00c9fba4f0312a5f16519531375d2e0a4bd64c",
+      "size": 5557
+    },
+    {
+      "executable": false,
+      "path": "stage2-cal/r15_calibration.py",
+      "sha256": "2a66cc0bd94fc6e8bf4babbf2cc6d6f0fbf558028a45dd637fdc4b72e06974b0",
+      "size": 5066
+    },
+    {
+      "executable": true,
+      "path": "tests/build-fixture-tools.sh",
+      "sha256": "ac3800bd36a53ee0247849d0f12adf52570d67026501188ce3d9a7392b6d57b7",
+      "size": 1494
+    },
+    {
+      "executable": true,
+      "path": "tests/check-pinned-patches.sh",
+      "sha256": "00a7a0de9e4cded0cf6e767bdee2260c3a927f79cc73a9b1c9c4beb207f54880",
+      "size": 996
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-bank0.sh",
+      "sha256": "b4fa6306c6eb2cefc6e58bafb81866ebff5a633c85fd27650270528de1a33078",
+      "size": 8270
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-benchmark.py",
+      "sha256": "eac66bbf36b2cf365ad03fb324c38a579f50c7873e4ee8fe822d93bd5f1f17b5",
+      "size": 7121
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-board-layout.py",
+      "sha256": "95a92258584e7e5fa5da5b82af5275538bd68a7f27769c11bdb2501738ccb951",
+      "size": 7729
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-board-mac.py",
+      "sha256": "b0216844cd6864805c06c1a4aea369ec42be849e4a8fb01ecbb87a4a24c5f739",
+      "size": 9892
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-boot-policy.py",
+      "sha256": "e31c208f0b298350a7a4d510a6709b1e355553e937be62f5cda0a2e68fba86e3",
+      "size": 2521
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-calibration.py",
+      "sha256": "d7d7866e92f932c802d8fea3b90859b983d3c90c305ea20440d0ea003ab3a371",
+      "size": 9017
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-generic-calibration.py",
+      "sha256": "37d3988b5fffb48c2ed88b8ac668d48d93f4cb17e307754f19e8ad080417255d",
+      "size": 4708
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-gmac.py",
+      "sha256": "56200d71bf5fb306791ff46cdb2ae1afbfeb95ee32b7603743de7fa5ae2e5703",
+      "size": 4207
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-image-envelope.py",
+      "sha256": "872d6df201c776d81adb3f3eec0b99748390935e41e5e9179283a8feb0b81c87",
+      "size": 2975
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-irq-affinity.py",
+      "sha256": "bfda6d32983ded0fc7202f833d7b371e112ee81cbc3c61595a94088b747ee5fb",
+      "size": 8464
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-lab-safety.py",
+      "sha256": "4d26db4a850c5653592eed94745367e7fd4abec68ead1b636700d784e68ddfd1",
+      "size": 3175
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-led.py",
+      "sha256": "d29273d3f97b317e3627d15465f93775c5923e47f9551cd3d07ba2f5c188992c",
+      "size": 10113
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-logging.py",
+      "sha256": "ea73897b257da481ae8d5b3e24fbb84d6e766a419f25f6d3c31177463046b477",
+      "size": 12671
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-preinit.py",
+      "sha256": "25578217963ae22108abc30017be28b4085fd28d15c1a2b9c82a786b03ef2aa7",
+      "size": 6730
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-qualification.py",
+      "sha256": "09a2d664e9af326f38d505111afc444f45cdc45e2144a4b5abd8317325c771ba",
+      "size": 14547
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-release-gates.py",
+      "sha256": "c06a9aac091ef0dcdba34a5c1bc2645171d60397a3ba14d452b7fc3bf74f27ad",
+      "size": 5643
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-roaming.py",
+      "sha256": "cec60d167a3537e84d9c4578478f178dd55a90186a65dfaf95bd14c63f3b6640",
+      "size": 6428
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-role-ownership.py",
+      "sha256": "417d030bc17efc052a92f258477ce4742f32542106a7ebf2cc1e69b0018ea143",
+      "size": 9601
+    },
+    {
+      "executable": true,
+      "path": "tests/r15-role-transaction.py",
+      "sha256": "8f6e4271077798f832d9557072db490e7145f11667affb77c60ab5a7a2330639",
+      "size": 8690
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-role-verify.py",
+      "sha256": "2cf75a9c8718ce89d5f9aafe939935e5e862c37d711081343203c39292e4fa4b",
+      "size": 5700
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-soak.py",
+      "sha256": "ee48d7ad9a08aebbcacafe81ea38903ff3b759da4589beec0fc2f5ac1cdbc3ba",
+      "size": 11569
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-wds-role.sh",
+      "sha256": "6da1338488f722df4791125b7b6695ffb70243d093b5ca12b9222fd7987727b1",
+      "size": 2399
+    },
+    {
+      "executable": false,
+      "path": "tests/r15-wlan5.py",
+      "sha256": "7a9fe58004fafdc14287109720fecac1e95fbb3e40bc670eae1a80e9e61dcfae",
+      "size": 13561
+    },
+    {
+      "executable": false,
+      "path": "tests/r15_test_fdt.py",
+      "sha256": "16d096ae861c0170125ca6add489ab72f119caee7e0214a369e8a1e5944a04fc",
+      "size": 3552
+    },
+    {
+      "executable": false,
+      "path": "tests/rtl8192fe-policy.py",
+      "sha256": "f0b838de1e6c151c2e3b047641e5ce3a1536122dc21642b4b0f4d736c6112189",
+      "size": 5636
+    },
+    {
+      "executable": false,
+      "path": "tests/rtl8192fe-startup.py",
+      "sha256": "1da38d14bd2ce410d19e61e634119005debbdf7ff5dfa704d5c2f6492c5ed811",
+      "size": 6438
+    }
+  ],
+  "git_commit": "b28a1283cb20a9184fe4e5c07c61f38b5e5133bd",
+  "git_tree": "66c755ecaaec31c47bc87ad7913f79384d6d9c8b"
+}

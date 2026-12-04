@@ -1,0 +1,117 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+
+START=13
+MAX_LOGS=8
+
+extra_command "save" "Save pstore, dmesg and (if available) logread to /etc/crashlogs"
+extra_command "status" "Show pstore and retained flash archives"
+
+detect_crash() {
+	local f
+	for f in "$R15_PSTORE"/dmesg-ramoops-*; do
+		[ -s "$f" ] && { printf '%s\n' dmesg; return 0; }
+	done
+	for f in "$R15_PSTORE"/console-ramoops-*; do
+		[ -s "$f" ] || continue
+		grep -qE 'Kernel panic|Oops:|BUG:|Call Trace:|Unhandled kernel unaligned' "$f"
+		case "$?" in
+		0) printf '%s\n' console; return 0 ;;
+		1) ;;
+		*) return 2 ;;
+		esac
+	done
+	return 1
+}
+
+pstore_checksum() {
+	local dir="$1" kind="$2" f
+	(
+		cd "$dir" || return 1
+		for f in "$kind"-ramoops-*; do
+			[ -s "$f" ] || continue
+			sha256sum "$f" || return 1
+		done
+	)
+}
+
+archive_crash() (
+	local mode="$1" kind= signature= saved f rc
+	r15_stage= r15_destination=
+	flock -x -w 2 8 || { r15_error 'flash archive lock unavailable'; return 1; }
+	if ! r15_require_pstore; then
+		r15_error 'verified pstore mount unavailable'
+		return 1
+	fi
+
+	if [ "$mode" = auto ]; then
+		kind=$(detect_crash)
+		rc=$?
+		[ "$rc" -ne 1 ] || return 0
+		[ "$rc" -eq 0 ] || { r15_error 'failed reading pstore records'; return 1; }
+		signature=$(pstore_checksum "$R15_PSTORE" "$kind") || return 1
+		[ -n "$signature" ] || { r15_error 'pstore record disappeared'; return 1; }
+		r15_persistent_overlay ||
+			{ r15_error 'persistent R15 UBIFS overlay not writable'; return 1; }
+		for saved in "$R15_FLASH"/crash-*/pstore.sha256; do
+			[ -f "$saved" ] || continue
+			if [ "$(cat "$saved")" = "$signature" ]; then
+				r15_prune_archives crash "$MAX_LOGS" && sync ||
+					{ r15_error 'could not confirm crash archive retention'; return 1; }
+				return 0
+			fi
+		done
+	fi
+
+	r15_new_archive crash "$MAX_LOGS" || return 1
+	printf 'reason=%s\n' "$mode" > "$r15_stage/meta.txt" &&
+		uname -a >> "$r15_stage/meta.txt" &&
+		cat /proc/cmdline >> "$r15_stage/meta.txt" &&
+		dmesg > "$r15_stage/dmesg-boot.txt" && [ -s "$r15_stage/dmesg-boot.txt" ] ||
+		{ r15_error 'required crash snapshot collection failed'; return 1; }
+	for f in "$R15_PSTORE"/*; do
+		[ -f "$f" ] || continue
+		cp "$f" "$r15_stage/${f##*/}" && cmp -s "$f" "$r15_stage/${f##*/}" ||
+			{ r15_error "could not copy stable pstore record: $f"; return 1; }
+	done
+	if [ -n "$kind" ]; then
+		[ "$(pstore_checksum "$r15_stage" "$kind")" = "$signature" ] &&
+			printf '%s\n' "$signature" > "$r15_stage/pstore.sha256" ||
+			{ r15_error 'archived pstore record differs from the detected crash'; return 1; }
+	fi
+	if logread > "$r15_stage/logread.txt" 2>/dev/null; then
+		printf '\nlogread_status=ok\n' >> "$r15_stage/meta.txt" || return 1
+	else
+		# At early boot logd can still be starting; this does not invalidate
+		# the verified pstore records and boot dmesg.
+		rm -f "$r15_stage/logread.txt" &&
+			printf '\nlogread_status=unavailable\n' >> "$r15_stage/meta.txt" || return 1
+	fi
+	# Never unlink pstore records: they are the only copy until publication is
+	# durable, and deduplication handles warm boots without reset.
+	r15_publish_archive crash "$MAX_LOGS"
+) 8>>"$R15_RAM/.archive.lock"
+
+start() {
+	local dest
+	[ "$(board_name)" = dlink,r15-a1 ] || return 0
+	. /lib/r15-log-common.sh
+	r15_ram_ready || return 1
+	dest=$(archive_crash auto) || return 1
+	[ -z "$dest" ] || logger -t r15-crashlog -p kern.crit "Archived kernel crash dump to $dest"
+}
+
+save() {
+	[ "$(board_name)" = dlink,r15-a1 ] || return 1
+	. /lib/r15-log-common.sh
+	r15_ram_ready && archive_crash manual
+}
+
+status() {
+	[ "$(board_name)" = dlink,r15-a1 ] || return 1
+	. /lib/r15-log-common.sh
+	printf '=== %s ===\n' "$R15_PSTORE"
+	ls -la "$R15_PSTORE" || return 1
+	printf '=== %s ===\n' "$R15_FLASH"
+	if [ -d "$R15_FLASH" ]; then ls -la "$R15_FLASH"; else printf '(empty)\n'; fi
+}

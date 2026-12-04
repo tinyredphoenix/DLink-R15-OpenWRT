@@ -1,0 +1,326 @@
+From 163d08ed2bf643137775860b049d094f9dd1ce48 Mon Sep 17 00:00:00 2001
+From: tinyredphoenix <tinyredphoenix@github>
+Date: Thu, 3 Dec 2026 13:10:32 +0530
+Subject: [PATCH] realtek: support D-Link R15 A1 G6 squashfs sysupgrade
+
+Add persistent Bank-0 squashfs/ubiblock rootfs, attach-only sysupgrade, IRQ steering, RAM/pstore logging, 4-LED front-panel monitor, and uboot-envtools mapping for dlink,r15-a1.
+
+Signed-off-by: tinyredphoenix <tinyredphoenix@github>
+---
+diff --git a/package/boot/uboot-tools/uboot-envtools/files/realtek b/package/boot/uboot-tools/uboot-envtools/files/realtek
+index 035e699..6812ac2 100644
+--- a/package/boot/uboot-tools/uboot-envtools/files/realtek
++++ b/package/boot/uboot-tools/uboot-envtools/files/realtek
+@@ -16,7 +16,8 @@ bt-pon,bt-g711ax)
+ 	ubootenv_add_mtd "u-boot-env" "0x0" "0x4000" "0x20000"
+ 	ubootenv_add_mtd "u-boot-env2" "0x0" "0x4000" "0x20000"
+ 	;;
+-buffalo,wsr-1500ax2s)
++buffalo,wsr-1500ax2s|\
++dlink,r15-a1)
+ 	ubootenv_add_mtd "u-boot-env" "0x0" "0x20000" "0x20000"
+ 	ubootenv_add_mtd "u-boot-env2" "0x0" "0x20000" "0x20000"
+ 	;;
+diff --git a/target/linux/realtek/base-files/etc/board.d/01_leds b/target/linux/realtek/base-files/etc/board.d/01_leds
+index 406c9e2..34a1fba 100644
+--- a/target/linux/realtek/base-files/etc/board.d/01_leds
++++ b/target/linux/realtek/base-files/etc/board.d/01_leds
+@@ -15,6 +15,9 @@ bt-pon,bt-g711ax)
+ buffalo,wsr-1500ax2s)
+ 	ucidef_set_led_netdev "internet" "INTERNET" "green:wan-online" "wan" "link"
+ 	;;
++dlink,r15-a1)
++	ucidef_set_led_default "power" "POWER" "white:power" "1"
++	;;
+ esac
+ 
+ board_config_flush
+diff --git a/target/linux/realtek/base-files/etc/board.d/02_network b/target/linux/realtek/base-files/etc/board.d/02_network
+index 8243389..f044965 100644
+--- a/target/linux/realtek/base-files/etc/board.d/02_network
++++ b/target/linux/realtek/base-files/etc/board.d/02_network
+@@ -126,6 +126,34 @@ mtd_jffs2_get_mac_txt()
+ 	echo "$mac"
+ }
+ 
++# Use the same 48-bit addition as the kernel's mac-base NVMEM layout.
++r15_odm_ethernet_macs() {
++	printf '%s\n' "$1" | LC_ALL=C awk -F : '
++		NR != 1 || NF != 6 { bad=1; next }
++		{
++			for (i=1; i<=6; i++) {
++				octet=tolower($i)
++				if (octet !~ /^[0-9a-f][0-9a-f]$/) { bad=1; exit }
++				high=index("0123456789abcdef", substr(octet, 1, 1))-1
++				low=index("0123456789abcdef", substr(octet, 2, 1))-1
++				a[i]=16*high+low
++				nonzero+=a[i]
++			}
++			if (!nonzero || a[1]%2) { bad=1; exit }
++			base=sprintf("%02x:%02x:%02x:%02x:%02x:%02x",
++				     a[1], a[2], a[3], a[4], a[5], a[6])
++			for (i=6; i && ++a[i]==256; i--) a[i]=0
++			if (!i || a[1]%2) { bad=1; exit }
++			wan=sprintf("%02x:%02x:%02x:%02x:%02x:%02x",
++				    a[1], a[2], a[3], a[4], a[5], a[6])
++		}
++		END {
++			if (bad || NR != 1) exit 1
++			print base, wan
++		}
++	'
++}
++
+ realtek_setup_macs()
+ {
+ 	local board="$1"
+@@ -136,6 +164,7 @@ realtek_setup_macs()
+ 	local lan_mac_start=""
+ 	local lan_mac_end=""
+ 	local label_mac=""
++	local odm_macs
+ 
+ 	case $board in
+ 	allnet,all-sg8208m|\
+@@ -197,6 +226,16 @@ realtek_setup_macs()
+ 			[ -n "$lan_mac" ] && ucidef_set_network_device_mac $port $lan_mac
+ 		done
+ 		;;
++	dlink,r15-a1)
++		# Let GMAC use its DT cell; retain a validated WAN default
++		# because DSA can ignore a deferred MAC lookup at initial probe.
++		if odm_macs=$(r15_odm_ethernet_macs "$(mtd_get_mac_binary ODM 0x82)"); then
++			label_mac=${odm_macs% *}
++			ucidef_set_network_device_mac wan "${odm_macs#* }"
++		else
++			logger -t 02_network "$board: invalid or unavailable ODM Ethernet MAC data"
++		fi
++		;;
+ 	d-link,dgs-1250-28x|\
+ 	draytek,g2282x|\
+ 	hasivo,s1100wp-8gt-se|\
+diff --git a/target/linux/realtek/base-files/lib/upgrade/platform.sh b/target/linux/realtek/base-files/lib/upgrade/platform.sh
+--- a/target/linux/realtek/base-files/lib/upgrade/platform.sh
++++ b/target/linux/realtek/base-files/lib/upgrade/platform.sh
+@@ -2,6 +2,9 @@
+ REQUIRE_IMAGE_METADATA=1
+ 
+ RAMFS_COPY_BIN='ubicrc32'
++case "$(board_name)" in
++	dlink,r15-a1) RAMFS_COPY_BIN="$RAMFS_COPY_BIN head sha256sum mktemp rmdir" ;;
++esac
+ 
+ # The TP-Link bootloader gets its flash layout from "bootargs".
+ # Use this to our advantage, and:
+@@ -76,6 +79,9 @@
+ 	local board=$(board_name)
+ 
+ 	case "$board" in
++	dlink,r15-a1)
++		dlink_r15_a1_check_image "$1" || return 74
++		;;
+ 	draytek,g2282x)
+ 		draytek_g2282x_set_part_name || return 1
+ 		;;
+@@ -107,6 +113,12 @@
+ 	case "$board" in
+ 	buffalo,wsr-1500ax2s)
+ 		buffalo_wsr1500ax2s_do_upgrade "$1"
++		;;
++	dlink,r15-a1)
++		dlink_r15_a1_do_upgrade "$1" || {
++			nand_do_upgrade_failed
++			exit 1
++		}
+ 		;;
+ 	draytek,g2282x)
+ 		draytek_g2282x_set_part_name || return 1
+diff --git a/target/linux/realtek/dts/rtl8198d_dlink_r15-a1.dts b/target/linux/realtek/dts/rtl8198d_dlink_r15-a1.dts
+index 0eb03ae..9a731cb 100644
+--- a/target/linux/realtek/dts/rtl8198d_dlink_r15-a1.dts
++++ b/target/linux/realtek/dts/rtl8198d_dlink_r15-a1.dts
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+-// Stage 1 Trial 1.2: pcie0+1, DSA lan1..3 + wan, read-only snand/ecc0 probe.
++// G6 squashfs/ubiblock rootfs draft: writable ubi_device, ubiblock0_2 root.
+ /dts-v1/;
+ 
+ #include "rtl9607c-va.dtsi"
+@@ -11,7 +11,7 @@
+ 	model = "D-Link R15 A1";
+ 
+ 	chosen {
+-		bootargs = "earlycon";
++		bootargs = "earlycon ubi.mtd=ubi_device ubi.block=0,ubi_r0 root=/dev/ubiblock0_2 oops=panic panic=3";
+ 	};
+ 
+ 	aliases {
+@@ -51,6 +51,45 @@
+ 			function = LED_FUNCTION_POWER;
+ 			gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+ 		};
++
++		internet_white: internet-white {
++			color = <LED_COLOR_ID_WHITE>;
++			function = LED_FUNCTION_WAN;
++			gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
++		};
++
++		internet_orange: internet-orange {
++			color = <LED_COLOR_ID_AMBER>;
++			function = LED_FUNCTION_WAN;
++			gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
++		};
++
++		wlan2g_white: wlan2g-white {
++			color = <LED_COLOR_ID_WHITE>;
++			function = LED_FUNCTION_WLAN_2GHZ;
++			gpios = <&gpio0 20 GPIO_ACTIVE_LOW>;
++		};
++
++		wlan5g_white: wlan5g-white {
++			color = <LED_COLOR_ID_WHITE>;
++			function = LED_FUNCTION_WLAN_5GHZ;
++			gpios = <&gpio0 21 GPIO_ACTIVE_LOW>;
++		};
++	};
++
++	reserved-memory {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		ramoops@e000000 {
++			compatible = "ramoops";
++			reg = <0x0e000000 0x100000>;
++			record-size = <0x20000>;
++			console-size = <0x40000>;
++			pmsg-size = <0x20000>;
++			ecc-size = <16>;
++		};
+ 	};
+ };
+ 
+@@ -139,7 +178,6 @@
+ 			partition@240000 {
+ 				label = "ubi_device";
+ 				reg = <0x240000 0x7b20000>;
+-				read-only;
+ 			};
+ 
+ 			partition@7d60000 {
+diff --git a/target/linux/realtek/image/rtl960x.mk b/target/linux/realtek/image/rtl960x.mk
+index 79f9769..d156061 100644
+--- a/target/linux/realtek/image/rtl960x.mk
++++ b/target/linux/realtek/image/rtl960x.mk
+@@ -24,15 +24,17 @@ define Device/buffalo_wsr-1500ax2s
+ endef
+ TARGET_DEVICES += buffalo_wsr-1500ax2s
+ 
+-# RC12 board probe, RAM only. No persistent image recipes.
+ define Device/dlink_r15-a1
+   SOC := rtl8198d
+   DEVICE_VENDOR := D-Link
+   DEVICE_MODEL := R15
+   DEVICE_VARIANT := A1
++  DEVICE_PACKAGES := flock
++  BLOCKSIZE := 128k
++  PAGESIZE := 2048
+   KERNEL_SIZE := 6144k
+   $(Device/kernel-lzma)
+   KERNEL := $$(KERNEL) | check-size $$(KERNEL_SIZE)
+-  IMAGES :=
++  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | sysupgrade-tar rootfs=$$$$@ | append-metadata
+ endef
+ TARGET_DEVICES += dlink_r15-a1
+diff --git a/target/linux/realtek/rtl960x/base-files/etc/diag.sh b/target/linux/realtek/rtl960x/base-files/etc/diag.sh
+new file mode 100644
+index 0000000..a6c47ba
+--- /dev/null
++++ b/target/linux/realtek/rtl960x/base-files/etc/diag.sh
+@@ -0,0 +1,67 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2006-2019 OpenWrt.org
++
++. /lib/functions/leds.sh
++
++# Early LED transitions can run before /tmp/sysinfo/board_name exists.
++r15_leds=0
++if [ -r /proc/device-tree/compatible ] &&
++   tr '\000' '\n' </proc/device-tree/compatible | grep -Fxq 'dlink,r15-a1'; then
++	r15_leds=1
++fi
++
++boot="$(get_dt_led boot)"
++failsafe="$(get_dt_led failsafe)"
++running="$(get_dt_led running)"
++upgrade="$(get_dt_led upgrade)"
++
++set_led_state() {
++	status_led="$boot"
++
++	case "$1" in
++	preinit)
++		[ "$r15_leds" -eq 1 ] && [ -n "$running" ] && [ "$running" != "$boot" ] && led_off "$running"
++		status_led_blink_preinit
++		;;
++	failsafe)
++		status_led_off
++		[ -n "$running" ] && {
++			status_led="$running"
++			status_led_off
++		}
++		status_led="$failsafe"
++		status_led_blink_failsafe
++		;;
++	preinit_regular)
++		if [ "$r15_leds" -eq 1 ] && [ -n "$running" ] && [ "$status_led" != "$running" ]; then
++			status_led_off
++			status_led="$running"
++		fi
++		status_led_blink_preinit_regular
++		;;
++	upgrade)
++		[ -n "$running" ] && {
++			status_led="$running"
++			status_led_off
++		}
++		status_led="$upgrade"
++		status_led_blink_preinit_regular
++		;;
++	done)
++		status_led_off
++		[ "$status_led" != "$running" ] && \
++			status_led_restore_trigger "boot"
++		[ -n "$running" ] && {
++			status_led="$running"
++			status_led_on
++		}
++		;;
++	esac
++}
++
++set_state() {
++	if [ -n "$boot" ] || [ -n "$failsafe" ] || [ -n "$running" ] || [ -n "$upgrade" ]; then
++		set_led_state "$1"
++	fi
++}
+diff --git a/target/linux/realtek/rtl960x/config-6.18 b/target/linux/realtek/rtl960x/config-6.18
+index 5742e84..bc32dce 100644
+--- a/target/linux/realtek/rtl960x/config-6.18
++++ b/target/linux/realtek/rtl960x/config-6.18
+@@ -305,3 +305,10 @@ CONFIG_ZSTD_COMPRESS=y
+ CONFIG_ZSTD_DECOMPRESS=y
+ CONFIG_PCIEPORTBUS=y
+ CONFIG_PCIEAER=y
++CONFIG_PSTORE=y
++CONFIG_PSTORE_CONSOLE=y
++CONFIG_PSTORE_PMSG=y
++CONFIG_PSTORE_RAM=y
++CONFIG_REED_SOLOMON=y
++CONFIG_REED_SOLOMON_DEC8=y
++CONFIG_REED_SOLOMON_ENC8=y
+-- 
+2.54.0 (Apple Git-157)
+

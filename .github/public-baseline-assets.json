@@ -1,0 +1,13 @@
+{
+  "releases/r15-a1/precheckv36/initramfs/config.buildinfo": "e56aee01ef0795516ae5c5fa57104fb1a3f02d7fc3c7d2838335a6b3a0110b7c",
+  "releases/r15-a1/precheckv36/initramfs/feeds.buildinfo": "475815ce9f844a434119032f3fa5e389cb0a3366f83ca0b09333a72a3e4d3bbe",
+  "releases/r15-a1/precheckv36/openwrt-realtek-rtl960x-dlink_r15-a1-initramfs-kernel.bin": "e99cfb69f1c12bf8bb35adbdbbfb93fa66060a44bd6fdc5b616a8b18ac071b36",
+  "releases/r15-a1/precheckv36/openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin": "f609e51493ace8bae6d0c930ac506fc68dcda813f2543345e5013e07653ff03b",
+  "releases/r15-a1/precheckv36/source/luci.tar.gz": "a28512fd5258cebe70f8f59dd918d5c67fd71fd756db9d869850fc4ea1cd3ee5",
+  "releases/r15-a1/precheckv36/source/openwrt.tar.gz": "e1450e2dba54b8bb739d3e82dac4bfec62f9a8543c09a5a10aab82902ccff48c",
+  "releases/r15-a1/precheckv36/source/packages.tar.gz": "76eb20803880ebf83f8ba4720757ea2964596e187885145dc1bc2707dc33419f",
+  "releases/r15-a1/precheckv36/source/r15-overlay.tar.gz": "c6e0fa3a84c7430d362587fae6baf6b919909454b1e0ba5c5ddc38ad6cdb9567",
+  "releases/r15-a1/precheckv36/squashfs/config.buildinfo": "919624d146694f1ee309b3ff22036fc899f00d9584d0a4f88db10e83e5b24cb9",
+  "releases/r15-a1/precheckv36/squashfs/feeds.buildinfo": "475815ce9f844a434119032f3fa5e389cb0a3366f83ca0b09333a72a3e4d3bbe",
+  "releases/r15-a1/precheckv36/squashfs/openwrt-realtek-rtl960x-dlink_r15-a1.manifest": "13e25eeb12f6b283c229a1b019ebed438bc63ea41cf12c921f98a8f2adac349a"
+}

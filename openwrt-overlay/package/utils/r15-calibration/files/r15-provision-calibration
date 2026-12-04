@@ -1,0 +1,45 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Called from preinit after mount_root, before normal module loading.
+set -eu
+umask 077
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = 'dlink,r15-a1' ] || exit 0
+base=/lib/firmware
+cal24=$base/rtlwifi/r15-8192fe-cal.bin
+cal5=$base/rtw89/r15-8852ae-efuse.bin
+
+if [ -f "$cal24" ] && [ ! -L "$cal24" ] && [ "$(wc -c <"$cal24")" -eq 124 ] &&
+   [ -f "$cal5" ] && [ ! -L "$cal5" ] && [ "$(wc -c <"$cal5")" -eq 1536 ]; then
+	exit 0
+fi
+
+# The running Bank-0 kernel already attached UBI to mount its root. Do not
+# attach arbitrary MTD devices or remount a volume already used by someone else.
+[ "$(cat /sys/class/ubi/ubi0/mtd_num)" = 5 ] &&
+[ "$(cat /sys/class/mtd/mtd5/name)" = ubi_device ] &&
+[ "$(cat /sys/class/ubi/ubi0_5/name)" = ubi_Config ] &&
+[ "$(cat /sys/class/ubi/ubi0_5/corrupted)" = 0 ] &&
+[ "$(cat /sys/class/ubi/ubi0_5/upd_marker)" = 0 ] || exit 1
+
+mnt= stage= mounted=0
+cleanup() {
+	if [ "$mounted" = 1 ]; then umount "$mnt" || :; fi
+	if [ -n "$mnt" ]; then rmdir "$mnt" || :; fi
+	if [ -n "$stage" ]; then rm -rf -- "$stage"; fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+mnt=$(mktemp -d /tmp/r15-factory.XXXXXX)
+# Stage on the merged firmware filesystem so publish is an atomic rename
+# per file. Never write directly into overlayfs's backing directory.
+[ ! -L "$base" ] && [ ! -L "$base/rtlwifi" ] && [ ! -L "$base/rtw89" ] || exit 1
+[ ! -d "$cal24" ] && [ ! -d "$cal5" ] || exit 1
+mkdir -p -m 0755 "$base/rtlwifi" "$base/rtw89"
+stage=$(mktemp -d "$base/.r15-cal.XXXXXX")
+mount -t ubifs -o ro,nodev,nosuid,noexec ubi0:ubi_Config "$mnt"
+mounted=1
+/usr/libexec/r15-calibration "$mnt/config_hs.xml" "$stage/cal24" "$stage/cal5"
+umount "$mnt"
+mounted=0
+mv -f "$stage/cal24" "$cal24"
+mv -f "$stage/cal5" "$cal5"

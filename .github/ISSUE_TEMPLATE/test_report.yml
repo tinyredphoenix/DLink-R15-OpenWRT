@@ -1,0 +1,58 @@
+name: Candidate Hardware Test
+description: Report physical hardware results against an exact firmware candidate
+labels: ["needs-hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: "Hardware evidence is welcome from everyone. Filing this issue does not publish firmware. Attach sanitized evidence only; never attach factory backups, calibration, credentials, serials or MACs."
+  - type: input
+    id: candidate
+    attributes:
+      label: Candidate Actions run URL and run attempt
+      description: Link the trusted candidate build, not an artifact built from an unmerged PR.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Full 40-character candidate Git commit
+    validations:
+      required: true
+  - type: input
+    id: digest
+    attributes:
+      label: Exact 64-character image SHA-256
+      description: Hash the file you actually put on the device.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware revision and starting firmware or build
+      placeholder: "D-Link R15 A1, starting from precheckv36"
+    validations:
+      required: true
+  - type: input
+    id: tested
+    attributes:
+      label: Test UTC time and linked issue(s)
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome for the tested scope
+      options:
+        - Pass
+        - Fail
+        - Blocked
+        - Partial
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Test cases and sanitized evidence
+      description: List each pass/fail/not-run result. Include the original bug reproduction, boot/wired access, and applicable update and regression checks.
+    validations:
+      required: true

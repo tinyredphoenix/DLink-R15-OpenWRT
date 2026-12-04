@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a crash, build failure, or hardware regression on dlink,r15-a1
+labels: ["needs-hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: "Report facts separately from hypotheses. Redact MAC addresses, PSKs, passwords, serials, and personal IPs. Never attach OEM backups, calibration blobs, or factory XML."
+  - type: input
+    id: kernel
+    attributes:
+      label: OpenWrt Commit / Kernel Version
+      placeholder: "e.g. openwrt/main + Linux 6.18.64"
+    validations:
+      required: true
+  - type: input
+    id: image_sha256
+    attributes:
+      label: Exact firmware SHA-256
+      description: Use the digest from the build that reproduced the issue, or write unknown if it was not recorded.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include hardware revision, network role, and exact steps. Do not include credentials.
+    validations:
+      required: true
+  - type: dropdown
+    id: antennas
+    attributes:
+      label: Antennas Attached
+      options:
+        - "Yes (both radios)"
+        - "No (RX-only / no RF)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Observed Behaviour & Expected Behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Serial / Netconsole / dmesg Excerpt
+    validations:
+      required: false

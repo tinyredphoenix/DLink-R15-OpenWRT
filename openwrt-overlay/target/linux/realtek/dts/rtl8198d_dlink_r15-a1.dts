@@ -1,0 +1,211 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+// Stage 1 Trial 1.2: pcie0+1, DSA lan1..3 + wan, read-only snand/ecc0 probe.
+/dts-v1/;
+
+#include "rtl9607c-va.dtsi"
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/leds/common.h>
+
+/ {
+	compatible = "dlink,r15-a1", "realtek,rtl8198d-soc", "realtek,rtl960x-soc";
+	model = "D-Link R15 A1";
+
+	chosen {
+		bootargs = "earlycon";
+	};
+
+	aliases {
+		led-boot = &power_orange;
+		led-failsafe = &power_orange;
+		led-running = &power_white;
+		led-upgrade = &power_orange;
+		r15-wifi5g = &r15_wifi5g;
+		r15-wifi2g = &r15_wifi2g;
+	};
+
+	keys {
+		compatible = "gpio-keys";
+
+		wps {
+			label = "wps";
+			gpios = <&gpio1 2 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WPS_BUTTON>;
+		};
+
+		reset {
+			label = "reset";
+			gpios = <&gpio1 5 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_RESTART>;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		power_white: power-white {
+			color = <LED_COLOR_ID_WHITE>;
+			function = LED_FUNCTION_POWER;
+			gpios = <&gpio1 4 GPIO_ACTIVE_LOW>;
+		};
+
+		power_orange: power-orange {
+			color = <LED_COLOR_ID_AMBER>;
+			function = LED_FUNCTION_POWER;
+			gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&mdio_ctrl {
+	PHY_C22(0, 0)
+	PHY_C22(1, 1)
+	PHY_C22(2, 2)
+	PHY_C22(3, 3)
+};
+
+&switch0 {
+	ethernet-ports {
+		SWITCH_PORT(0, 3, internal)
+		SWITCH_PORT(1, 2, internal)
+		SWITCH_PORT(2, 1, internal)
+
+		port@3 {
+			reg = <3>;
+			label = "wan";
+			phy-mode = "internal";
+			phy-handle = <&phy3>;
+			/* ODM+1 for wan UNVERIFIED against OEM ifconfig; +3 verified for 5G */
+			nvmem-cells = <&macaddr_odm 1>;
+			nvmem-cell-names = "mac-address";
+		};
+	};
+};
+
+&gmac0 {
+	status = "okay";
+	/* ODM+0 for eth0/lan UNVERIFIED against sticker/OEM; +3 verified for 5G */
+	nvmem-cells = <&macaddr_odm 0>;
+	nvmem-cell-names = "mac-address";
+};
+
+&ecc0 {
+	status = "okay";
+};
+
+&snand {
+	status = "okay";
+
+	flash@0 {
+		compatible = "spi-nand";
+		reg = <0>;
+
+		nand-ecc-engine = <&ecc0>;
+		nand-ecc-strength = <6>;
+		nand-ecc-step-size = <512>;
+		nand-ecc-algo = "bch";
+		nand-ecc-placement = "oob";
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "boot";
+				reg = <0x0 0x100000>;
+				read-only;
+			};
+
+			partition@100000 {
+				label = "u-boot-env";
+				reg = <0x100000 0x20000>;
+			};
+
+			partition@120000 {
+				label = "u-boot-env2";
+				reg = <0x120000 0x20000>;
+			};
+
+			partition@140000 {
+				label = "Config0";
+				reg = <0x140000 0x80000>;
+				read-only;
+			};
+
+			partition@1c0000 {
+				label = "Config1";
+				reg = <0x1c0000 0x80000>;
+				read-only;
+			};
+
+			partition@240000 {
+				label = "ubi_device";
+				reg = <0x240000 0x7b20000>;
+				read-only;
+			};
+
+			partition@7d60000 {
+				label = "ODM";
+				reg = <0x7d60000 0x20000>;
+				read-only;
+
+				nvmem-layout {
+					compatible = "fixed-layout";
+					#address-cells = <1>;
+					#size-cells = <1>;
+
+					macaddr_odm: macaddr@82 {
+						compatible = "mac-base";
+						reg = <0x82 0x6>;
+						#nvmem-cell-cells = <1>;
+					};
+				};
+			};
+		};
+	};
+};
+
+/ {
+	r15_8852ae_cal: r15-8852ae-cal {
+		compatible = "realtek,rtw89-firmware-nvmem";
+		firmware-name = "rtw89/r15-8852ae-efuse.bin";
+		expected-size = <0x600>;
+
+		nvmem-layout {
+			compatible = "fixed-layout";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			r15_8852ae_efuse: efuse@0 {
+				reg = <0x0 0x600>;
+			};
+		};
+	};
+};
+
+&pcie0 {
+	status = "okay";
+	#address-cells = <3>;
+	#size-cells = <2>;
+
+	r15_wifi5g: wifi@1,0 {
+		compatible = "pci10ec,8852";
+		reg = <0x0800 0 0 0 0>;
+		nvmem-cells = <&r15_8852ae_efuse>, <&macaddr_odm 3>, <&macaddr_odm 0>;
+		nvmem-cell-names = "efuse", "mac-address", "r15-mac-base";
+	};
+};
+
+&pcie1 {
+	status = "okay";
+	#address-cells = <3>;
+	#size-cells = <2>;
+
+	r15_wifi2g: wifi@1,0 {
+		compatible = "pci10ec,818c";
+		reg = <0x0800 0 0 0 0>;
+		/* ODM+2 for 2.4G UNVERIFIED against OEM; +3 verified for 5G */
+		nvmem-cells = <&macaddr_odm 2>, <&macaddr_odm 0>;
+		nvmem-cell-names = "mac-address", "r15-mac-base";
+	};
+};

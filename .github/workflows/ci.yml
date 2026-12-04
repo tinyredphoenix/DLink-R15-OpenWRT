@@ -1,0 +1,241 @@
+name: Repository CI
+
+on:
+  push:
+    branches: [main, community-candidate]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install host fixture dependencies
+        run: sudo apt-get update && sudo apt-get install -y libjson-c-dev pkg-config shellcheck
+
+      - name: Check tracked shell scripts and OpenWrt hooks
+        run: |
+          python3 - <<'PYCODE'
+          import os, pathlib, subprocess
+
+          for item in subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0"):
+              if not item:
+                  continue
+              path = pathlib.Path(os.fsdecode(item))
+              head = path.open("rb").readline()
+              if path.suffix == ".sh" or head.startswith((b"#!/bin/sh", b"#!/bin/bash")):
+                  shell = "bash" if b"bash" in head else "sh"
+                  subprocess.run([shell, "-n", str(path)], check=True)
+                  subprocess.run(["shellcheck", "-S", "error", "-s", shell, str(path)], check=True)
+          PYCODE
+
+      - name: Check Python scripts syntax and hygiene
+        run: |
+          git ls-files -z -- '*.py' | xargs -0 python3 -m py_compile
+          python3 stage2-cal/gen_8852ae_efuse.py --help >/dev/null
+          python3 stage2-cal/gen_8192fe_cal.py --help >/dev/null
+
+      - name: Validate patch headers and embedded shell scripts
+        run: |
+          python3 - << 'EOF'
+          import pathlib, subprocess, tempfile, sys
+          err = 0
+          embedded_dir = pathlib.Path(tempfile.mkdtemp(prefix="r15-emb-"))
+          extracted = []
+          for p in sorted(
+              [pathlib.Path("openwrt-overlay/openwrt-target.patch")]
+              + list(pathlib.Path("openwrt-overlay/patches").glob("*.patch"))
+              + list(pathlib.Path("openwrt-overlay/g6-draft").glob("*.patch"))
+          ):
+              txt = p.read_text()
+              if "Signed-off-by:" not in txt:
+                  print(f"ERROR: {p} missing Signed-off-by")
+                  err = 1
+              if not ("--- a/" in txt and "+++ b/" in txt):
+                  print(f"ERROR: {p} invalid unified diff headers")
+                  err = 1
+              res = subprocess.run(["git", "apply", "--numstat", str(p)], capture_output=True, text=True)
+              if res.returncode != 0:
+                  print(f"ERROR: git apply --numstat failed for {p}: {res.stderr}")
+                  err = 1
+              cur_name = None
+              cur_lines = None
+              is_new_file = False
+              def is_shell_path(rel_path: str, first_line: str) -> bool:
+                  if first_line.startswith("#!/bin/sh"):
+                      return True
+                  shell_dirs = ("/preinit/", "/uci-defaults/", "/hotplug.d/", "/etc/init.d/", "/etc/diag.sh", "/etc/board.d/", "/lib/upgrade/")
+                  return is_new_file and any(marker in rel_path for marker in shell_dirs)
+              def flush_candidate():
+                  if cur_name and cur_lines and is_shell_path(cur_name, cur_lines[0]):
+                      body = cur_lines if cur_lines[0].startswith("#!") else ["#!/bin/sh", *cur_lines]
+                      out = embedded_dir / f"{len(extracted)}_{pathlib.Path(cur_name).name}.sh"
+                      out.write_text("\n".join(body) + "\n")
+                      extracted.append(str(out))
+              for line in txt.splitlines():
+                  if line.startswith("+++ b/"):
+                      flush_candidate()
+                      cur_name = line[6:]
+                      cur_lines = []
+                  elif line.startswith("new file mode "):
+                      is_new_file = True
+                  elif cur_lines is not None and line.startswith("+") and not line.startswith("+++ "):
+                      cur_lines.append(line[1:])
+                  elif line.startswith("diff --git "):
+                      flush_candidate()
+                      cur_name = None
+                      cur_lines = None
+                      is_new_file = False
+              flush_candidate()
+          if extracted:
+              # Validate syntax & shellcheck (excluding OpenWrt platform/rc.common globals SC2034/SC2154/SC3043)
+              for s in extracted:
+                  if subprocess.run(["sh", "-n", s]).returncode != 0:
+                      print(f"ERROR: sh -n failed on embedded script {s}")
+                      err = 1
+              sc = subprocess.run(["shellcheck", "-S", "error", "-e", "SC2034,SC2154,SC3043,SC1090,SC1091", *extracted])
+              if sc.returncode != 0:
+                  err = 1
+          print(f"Patch header & {len(extracted)} embedded scripts check finished, errors={err}")
+          sys.exit(err)
+          EOF
+
+      - name: Regression checks for XML generators and R15 contracts
+        run: python3 tests/r15-calibration.py
+
+      - name: Check R15 Bank-0 upgrade procedure with host stubs
+        run: bash tests/r15-bank0.sh
+
+      - name: Check R15 role transactions with host stubs
+        run: |
+          python3 tests/r15-role-transaction.py
+          sh tests/r15-wds-role.sh
+          python3 tests/r15-role-verify.py
+
+      - name: Check RTL8192FE startup ordering with host stubs
+        run: |
+          python3 tests/rtl8192fe-startup.py
+          python3 tests/rtl8192fe-policy.py
+          python3 tests/rtl8192fe-join-status.py
+
+      - name: Check R15 firmware envelope with synthetic fixtures
+        run: python3 tests/r15-image-envelope.py
+
+      - name: Check R15 radio qualification with synthetic netifd and PCI
+        run: python3 tests/r15-qualification.py
+
+      - name: Check R15 benchmarks without generating traffic
+        run: python3 tests/r15-benchmark.py
+
+      - name: Check R15 soak scheduling and missing evidence with host stubs
+        run: python3 tests/r15-soak.py
+
+      - name: Check R15 WLAN5 endpoint, NVMEM and compiled C helpers
+        run: python3 tests/r15-wlan5.py
+
+      - name: Check R15 wired and radio factory MAC defaults
+        run: python3 tests/r15-board-mac.py
+
+      - name: Check RTL960X GMAC error handling with host stubs
+        run: python3 tests/r15-gmac.py
+
+      - name: Check R15 IRQ affinity against synthetic procfs
+        run: python3 tests/r15-irq-affinity.py
+
+      - name: Check R15 board boot and storage/port contracts
+        run: |
+          python3 tests/r15-boot-policy.py
+          python3 tests/r15-board-layout.py
+
+      - name: Check R15 preinit resource ownership and mount evidence
+        run: python3 tests/r15-preinit.py
+
+      - name: Apply current overlay to pinned upstream files
+        run: sh tests/check-pinned-patches.sh
+
+      - name: Build pinned host UCI and jsonfilter
+        run: |
+          test_tools=$(mktemp -d)
+          sh tests/build-fixture-tools.sh "$test_tools"
+          echo "$test_tools" >> "$GITHUB_PATH"
+          echo "R15_HOST_UCI=$test_tools/uci" >> "$GITHUB_ENV"
+
+      - name: Validate staged roles, FT, LED, logging and artifact inventory
+        run: |
+          python3 tests/r15-role-ownership.py
+          python3 tests/r15-roaming.py
+          python3 tests/r15-led.py
+          python3 tests/r15-logging.py
+          python3 tests/r15-release-gates.py
+
+      - name: Validate local markdown links and check for sensitive leaks
+        run: |
+          python3 - << 'EOF'
+          import pathlib, re, subprocess, sys
+
+          err = 0
+          link_re = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)")
+          for md in sorted(pathlib.Path(".").rglob("*.md")):
+              if ".git" in md.parts:
+                  continue
+              txt = md.read_text()
+              for target in link_re.findall(txt):
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      print(f"BROKEN_LINK: {md} -> {target}")
+                      err = 1
+
+          import hashlib, json
+          tracked = subprocess.check_output(["git", "ls-files"]).decode().splitlines()
+          allowed = json.loads(pathlib.Path(".github/public-baseline-assets.json").read_text())
+          for name, digest in allowed.items():
+              path = pathlib.Path(name)
+              if name not in tracked or not path.is_file() or path.is_symlink():
+                  print(f"MISSING_APPROVED_BASELINE_ASSET: {name}")
+                  err = 1
+                  continue
+              with path.open("rb") as source:
+                  actual = hashlib.file_digest(source, "sha256").hexdigest()
+              if actual != digest:
+                  print(f"BASELINE_ASSET_DIGEST_MISMATCH: {name}")
+                  err = 1
+          artifact = re.compile(r"(?:^|/)(?:local-private|stage0-backups|runs|reports|recovery-backups)/|\.(?:img|ipk|apk|pcapng?|tar\.gz|tar\.xz|xml|bin|ko(?:\.gz)?|log|manifest|buildinfo)$", re.I)
+          for rel in tracked:
+              if artifact.search(rel) and rel not in allowed:
+                  print(f"UNEXPECTED_LOCAL_ARTIFACT: {rel}")
+                  err = 1
+
+          # Decode banned strings dynamically so no literal substring appears in ci.yml
+          banned_a = bytes.fromhex("61627573657c677074").decode()
+          banned_b = bytes.fromhex("d0b1d180d0be").decode()
+          secret_res = [
+              ("abs_user_path", re.compile(r"/Users/|/home/")),
+              ("private_key", re.compile(r"BEGIN [A-Z ]*PRIVATE KEY")),
+              ("binary_ext", re.compile(r"\.(?:bin|ko|tar|tgz)$", re.I)),
+              ("banned_strings", re.compile(f"{banned_a}|{banned_b}")),
+          ]
+          for rel in tracked:
+              if rel in allowed and rel.endswith((".bin", ".tar.gz")):
+                  continue  # Approved immutable assets verified above.
+              p = pathlib.Path(rel)
+              txt = p.read_text(errors="replace")
+              for name, rx in secret_res:
+                  if name == "binary_ext" and rx.search(rel):
+                      print(f"LEAK({name}): {rel}")
+                      err = 1
+                  elif name != "binary_ext" and rx.search(txt):
+                      # Ignore regex string literal inside ci.yml itself
+                      if rel == ".github/workflows/ci.yml":
+                          continue
+                      print(f"LEAK({name}): {rel}")
+                      err = 1
+          sys.exit(err)
+          EOF

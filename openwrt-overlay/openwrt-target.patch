@@ -1,0 +1,49 @@
+realtek: add base D-Link R15 A1 target integration
+
+Signed-off-by: tinyredphoenix <tinyredphoenix@users.noreply.github.com>
+---
+diff --git a/target/linux/realtek/base-files/etc/board.d/02_network b/target/linux/realtek/base-files/etc/board.d/02_network
+index 8243389b2..b77be8bbf 100644
+--- a/target/linux/realtek/base-files/etc/board.d/02_network
++++ b/target/linux/realtek/base-files/etc/board.d/02_network
+@@ -27,7 +27,8 @@ realtek_setup_interfaces()
+ 	bt-pon,bt-g711ax)
+ 		ucidef_set_interface_lan "$lan_list"
+ 		;;
+-	buffalo,wsr-1500ax2s)
++	buffalo,wsr-1500ax2s|\
++	dlink,r15-a1)
+ 		ucidef_set_interfaces_lan_wan "$lan_list" "wan"
+ 		;;
+ 	*)
+diff --git a/target/linux/realtek/image/rtl960x.mk b/target/linux/realtek/image/rtl960x.mk
+index d128c7170..79f976994 100644
+--- a/target/linux/realtek/image/rtl960x.mk
++++ b/target/linux/realtek/image/rtl960x.mk
+@@ -23,3 +23,16 @@ define Device/buffalo_wsr-1500ax2s
+   IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | sysupgrade-tar rootfs=$$$$@ | append-metadata
+ endef
+ TARGET_DEVICES += buffalo_wsr-1500ax2s
++
++# RC12 board probe, RAM only. No persistent image recipes.
++define Device/dlink_r15-a1
++  SOC := rtl8198d
++  DEVICE_VENDOR := D-Link
++  DEVICE_MODEL := R15
++  DEVICE_VARIANT := A1
++  KERNEL_SIZE := 6144k
++  $(Device/kernel-lzma)
++  KERNEL := $$(KERNEL) | check-size $$(KERNEL_SIZE)
++  IMAGES :=
++endef
++TARGET_DEVICES += dlink_r15-a1
+diff --git a/target/linux/realtek/rtl960x/config-6.18 b/target/linux/realtek/rtl960x/config-6.18
+index 66f649c2e..5742e8427 100644
+--- a/target/linux/realtek/rtl960x/config-6.18
++++ b/target/linux/realtek/rtl960x/config-6.18
+@@ -303,3 +303,5 @@ CONFIG_ZLIB_INFLATE=y
+ CONFIG_ZSTD_COMMON=y
+ CONFIG_ZSTD_COMPRESS=y
+ CONFIG_ZSTD_DECOMPRESS=y
++CONFIG_PCIEPORTBUS=y
++CONFIG_PCIEAER=y

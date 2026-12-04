@@ -1,0 +1,74 @@
+name: R15 community candidate (sysupgrade only)
+
+on:
+  push:
+    branches: [community-candidate]
+
+# Produces test artifacts only. It cannot push a tag or publish a release.
+permissions:
+  contents: read
+
+concurrency:
+  group: r15-community-candidate
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    # Creating the staging branch does not rebuild the imported baseline.
+    if: ${{ !github.event.created }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc binutils bison bsdextrautils build-essential bzip2 ca-certificates \
+            clang cmake cpio curl diffutils file findutils flex gawk gettext git gzip \
+            libelf-dev libexpat1-dev libncurses-dev libssl-dev libzstd-dev ninja-build patch perl \
+            pkg-config python3 python3-dev python3-setuptools rsync swig tar time \
+            unzip util-linux wget xz-utils zlib1g-dev zstd
+
+      - name: Prepare exact source pins
+        id: pins
+        run: |
+          bash .github/scripts/r15-hosted-build.sh prepare
+          printf 'revisions=%s\n' "$(bash .github/scripts/r15-hosted-build.sh pins)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pinned source downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/r15-hosted/openwrt/dl
+          key: r15-community-dl-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-${{ hashFiles('openwrt-overlay/**') }}
+          restore-keys: r15-community-dl-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-
+
+      - name: Cache compiler results
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/r15-hosted/openwrt/.ccache
+          key: r15-community-ccache-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: r15-community-ccache-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-
+
+      - name: Build and verify the sysupgrade image
+        env:
+          R15_HOSTED_CCACHE: "1"
+          CCACHE_MAXSIZE: 768M
+          CCACHE_COMPILERCHECK: content
+        run: bash .github/scripts/r15-hosted-build.sh squashfs
+
+      - name: Record tested-image identity
+        env:
+          IMAGE_DIR: ${{ runner.temp }}/r15-hosted/artifact
+        run: python3 .github/scripts/r15-community-candidate.py
+
+      - name: Upload hardware test candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: r15-candidate-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r15-hosted/artifact/
+          if-no-files-found: error
+          retention-days: 30

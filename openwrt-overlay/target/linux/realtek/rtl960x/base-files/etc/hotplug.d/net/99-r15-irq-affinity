@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+. /lib/functions.sh
+
+[ "$(board_name)" = "dlink,r15-a1" ] || exit 0
+
+case "$ACTION" in
+add|move|ifup)
+	[ -x /etc/init.d/r15-irq-affinity ] || exit 1
+	if /etc/init.d/r15-irq-affinity start; then
+		exit 0
+	else
+		rc=$?
+		# Not-yet-present IRQs are retried on subsequent net events.
+		[ "$rc" -eq 3 ] || exit "$rc"
+	fi
+	;;
+esac
+
+exit 0

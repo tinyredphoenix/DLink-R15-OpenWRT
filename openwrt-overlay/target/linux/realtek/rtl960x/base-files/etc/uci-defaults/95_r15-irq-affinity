@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+. /lib/functions.sh
+
+[ "$(board_name)" = "dlink,r15-a1" ] || exit 0
+
+/etc/init.d/r15-irq-affinity enable || exit 1
+if /etc/init.d/r15-irq-affinity start; then
+	exit 0
+else
+	rc=$?
+	# Registration succeeded; a missing IRQ can appear after wlan boot.
+	[ "$rc" -eq 3 ] || exit "$rc"
+fi
+exit 0

@@ -1,0 +1,12 @@
+- name: good first issue
+  color: "7057ff"
+  description: Good starting task for new contributors (docs, CI, role testing)
+- name: needs-hardware
+  color: "d93f0b"
+  description: Requires physical D-Link R15 A1 or RTL8198D hardware to verify
+- name: help wanted
+  color: "008672"
+  description: Community testing, role validation, or driver contribution requested
+- name: upstream
+  color: "0e8a16"
+  description: Candidate patch series for openwrt/openwrt or linux-wireless

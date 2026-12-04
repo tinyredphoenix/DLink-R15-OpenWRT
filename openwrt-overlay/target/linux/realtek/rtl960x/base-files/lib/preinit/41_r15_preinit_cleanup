@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The stock 40 hook does not return to normal preinit in failsafe. Tear
+# down the temporary bridge before the regular boot starts mounting root.
+r15_preinit_cleanup() {
+	[ "$(board_name)" = "dlink,r15-a1" ] || return 0
+	[ "${FAILSAFE:-}" != true ] || return 0
+	r15_preinit_release
+}
+
+boot_hook_add preinit_main r15_preinit_cleanup

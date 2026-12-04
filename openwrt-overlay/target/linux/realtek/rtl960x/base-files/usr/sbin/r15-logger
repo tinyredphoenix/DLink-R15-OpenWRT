@@ -1,0 +1,160 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+
+. /lib/r15-log-common.sh
+
+export LC_ALL=C
+MAX_BYTES=262144
+MAX_CRIT_ARCHIVES=12
+MAX_AUTO_ATTEMPTS=12
+
+rotate_locked() {
+	# Shift only when current.log exists. Never truncate a path that could
+	# still refer to the current generation after a failed rename.
+	[ -f "$R15_RAM/current.log" ] || return 0
+	if [ -f "$R15_RAM/prev.1.log" ]; then
+		mv -f "$R15_RAM/prev.1.log" "$R15_RAM/prev.2.log" || return 1
+	fi
+	mv -f "$R15_RAM/current.log" "$R15_RAM/prev.1.log"
+}
+
+ring_locked() (
+	flock -x -w 2 9 || { r15_error 'RAM ring lock unavailable'; return 1; }
+	"$@"
+) 9>>"$R15_RAM/.ring.lock"
+
+append_locked() {
+	local line="$1" size=0 max_line=$((MAX_BYTES - 1))
+	local current="$R15_RAM/current.log"
+	# LC_ALL=C keeps this byte-based even for non-ASCII input.
+	if [ "${#line}" -gt "$max_line" ]; then
+		line=$(printf '%s' "$line" | cut -b "1-$((max_line - 12))") || return 1
+		line="$line [truncated]"
+	fi
+	if [ -f "$current" ]; then
+		size=$(wc -c < "$current") || return 1
+	fi
+	if [ "$((size + ${#line} + 1))" -gt "$MAX_BYTES" ]; then
+		rotate_locked || return 1
+	fi
+	printf '%s\n' "$line" >> "$current"
+}
+
+capture_ring_locked() {
+	local file
+	for file in "$R15_RAM/current.log" "$R15_RAM/prev.1.log" "$R15_RAM/prev.2.log"; do
+		[ -s "$file" ] || continue
+		tail -n 400 "$file"
+		return $?
+	done
+	r15_error 'RAM ring has no records'
+	return 1
+}
+
+auto_budget() {
+	local now last=0 attempts=0 expiry=0 state="$R15_RAM/.auto"
+	now=$(awk 'NR == 1 && $1 ~ /^[0-9]+\.[0-9]+$/ { printf "%d\n", $1 }' /proc/uptime) ||
+		return 1
+	[ -n "$now" ] || return 1
+	if [ -e "$state" ]; then
+		read -r last attempts < "$state" || return 1
+		case "$last:$attempts" in *[!0-9:]*|:*|*:) return 1 ;; esac
+		expiry=$((last + 120))
+	fi
+	[ "$now" -ge "$expiry" ] && [ "$attempts" -lt "$MAX_AUTO_ATTEMPTS" ] ||
+		return 2
+	# Account for attempts, including failures, to throttle low-space storms.
+	printf '%s %s\n' "$now" "$((attempts + 1))" > "$state"
+}
+
+save_critical() (
+	local reason="$1" mode="$2" rc
+	r15_stage= r15_destination=
+	flock -x -w 2 8 || { r15_error 'flash archive lock unavailable'; return 1; }
+	if [ "$mode" = auto ]; then
+		auto_budget
+		rc=$?
+		[ "$rc" -ne 2 ] || return 0
+		[ "$rc" -eq 0 ] || return 1
+	fi
+	r15_new_archive crit "$MAX_CRIT_ARCHIVES" || return 1
+	printf 'reason=%s\n' "$reason" > "$r15_stage/meta.txt" &&
+		uname -a >> "$r15_stage/meta.txt" &&
+		dmesg > "$r15_stage/dmesg.txt" && [ -s "$r15_stage/dmesg.txt" ] &&
+		ring_locked capture_ring_locked > "$r15_stage/ram-ring-tail.txt" &&
+		[ -s "$r15_stage/ram-ring-tail.txt" ] &&
+		cat /proc/meminfo /proc/interrupts > "$r15_stage/state.txt" &&
+		[ -s "$r15_stage/state.txt" ] ||
+		{ r15_error 'required critical snapshot collection failed'; return 1; }
+	r15_publish_archive crit "$MAX_CRIT_ARCHIVES"
+) 8>>"$R15_RAM/.archive.lock"
+
+run_daemon() {
+	local line rc
+	r15_reader_child=
+	exec 7>>"$R15_RAM/.daemon.lock" || return 1
+	flock -n -x 7 || { r15_error 'another RAM collector is running'; return 1; }
+	r15_reader_dir=$(mktemp -d "$R15_RAM/.reader.XXXXXX") || return 1
+	# Release FIFO, child and lifetime lock on stop as well as on logread EOF.
+	trap '[ -z "$r15_reader_child" ] || { kill "$r15_reader_child" 2>/dev/null; wait "$r15_reader_child" 2>/dev/null; }; rm -rf -- "$r15_reader_dir"' EXIT
+	trap 'exit 0' INT TERM
+	trap 'exit 1' HUP
+	mkfifo "$r15_reader_dir/logread" || return 1
+	logread -f 7>&- > "$r15_reader_dir/logread" &
+	r15_reader_child=$!
+	while IFS= read -r line; do
+		ring_locked append_locked "$line" ||
+			{ r15_error 'RAM ring append failed'; return 1; }
+		case "$line" in
+		*'r15 diagnostics:'*) ;;
+		*'Kernel panic'*|*'Oops:'*|*'BUG:'*|*'Call Trace:'*|*'Unhandled kernel'*|\
+		*'PCIe Bus Error'*|*'AER:'*|*'tx_timeout'*|*'TXBD readback mismatch'*|\
+		*'BAR inaccessible'*|*'drain timeout'*|*'RX tag mismatch'*|\
+		*'Out of memory'*|*'oom-killer'*|*watchdog*timeout*)
+			save_critical "$line" auto ||
+				r15_error 'automatic critical snapshot failed'
+			;;
+		esac
+	done < "$r15_reader_dir/logread"
+	wait "$r15_reader_child"
+	rc=$?
+	r15_reader_child=
+	r15_error "logread stopped (exit $rc)"
+	return 1
+}
+
+emit_telemetry() {
+	local mem ovl wdevs
+	mem=$(awk '/MemAvailable:/{print $2 "kB"}' /proc/meminfo)
+	ovl=$(df -Pk /overlay | awk 'NR==2{print $4 "kB"}')
+	wdevs=$(iw dev 2>/dev/null | awk '/Interface/{iface=$2} /channel/{print iface "@ch" $2; iface=""}' | tr '\n' ' ')
+	logger -t r15-telemetry "mem_avail=${mem:-?} overlay_free=${ovl:-?} wifi=[${wdevs:-none}]"
+}
+
+run_telemetry() {
+	local delay=2 sleeper=
+	trap '[ -z "$sleeper" ] || { kill "$sleeper" 2>/dev/null; wait "$sleeper" 2>/dev/null; }; exit 0' INT TERM HUP
+	while :; do
+		sleep "$delay" &
+		sleeper=$!
+		wait "$sleeper" || return 1
+		sleeper=
+		emit_telemetry
+		delay=300
+	done
+}
+
+r15_ram_ready || exit 1
+case "${1:-daemon}" in
+daemon) run_daemon ;;
+telemetry) run_telemetry ;;
+rotate) ring_locked rotate_locked ;;
+critdump) save_critical "${2:-manual-crit}" manual ;;
+status)
+	printf '=== RAM ring: %s ===\n' "$R15_RAM"
+	ls -la "$R15_RAM" || exit 1
+	printf '=== Saved flash logs: %s ===\n' "$R15_FLASH"
+	if [ -d "$R15_FLASH" ]; then ls -la "$R15_FLASH"; else printf '(empty)\n'; fi
+	;;
+*) printf 'Usage: %s {daemon|rotate|critdump [reason]|status}\n' "$0" >&2; exit 1 ;;
+esac

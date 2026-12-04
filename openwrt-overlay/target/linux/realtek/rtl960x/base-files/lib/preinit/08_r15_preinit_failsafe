@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: GPL-2.0-only
+. /lib/functions.sh
+
+r15_br=br-preinit
+r15_br_id=
+r15_preinit_raised=
+r15_preinit_saved_pi=
+r15_preinit_saved_if=
+r15_preinit_status=/tmp/failsafe-lan-status.txt
+r15_preinit_sysnet=/sys/class/net
+
+r15_preinit_led_early() {
+	[ "$(board_name)" = "dlink,r15-a1" ] || return 0
+	printf '%s\n' none 2>/dev/null >/sys/class/leds/white:power/trigger || :
+	printf '%s\n' 0 2>/dev/null >/sys/class/leds/white:power/brightness || :
+	printf '%s\n' none 2>/dev/null >/sys/class/leds/amber:power/trigger || :
+	printf '%s\n' 255 2>/dev/null >/sys/class/leds/amber:power/brightness || :
+}
+
+r15_preinit_raise() {
+	local port="$1" state
+
+	state=$(ip link show dev "$port") || return 1
+	# Capture the administrative UP flag, not carrier or LOWER_UP.
+	if printf '%s\n' "$state" | awk -F '[<>]' '
+		NR==1 {
+			n=split($2, flags, ",")
+			for (i=1; i<=n; i++) if (flags[i]=="UP") exit 0
+			exit 1
+		}
+	'; then
+		return 0
+	fi
+	ip link set dev "$port" up || return 1
+	r15_preinit_raised="$port $r15_preinit_raised"
+}
+
+r15_preinit_release() {
+	local actual port pending="" ret=0
+
+	[ -n "$r15_br_id" ] || return 0
+	actual=$(cat "$r15_preinit_sysnet/$r15_br/ifindex" 2>/dev/null) || actual=
+	if [ "$actual" != "$r15_br_id" ]; then
+		printf 'cleanup: bridge identity changed; leaving it and its ports untouched\n' >>"$r15_preinit_status"
+		return 1
+	fi
+
+	# Link deletion removes addresses and members of the owned bridge.
+	if ! ip link delete dev "$r15_br"; then
+		printf 'cleanup: could not remove the owned bridge\n' >>"$r15_preinit_status"
+		return 1
+	fi
+	r15_br_id=
+	for port in $r15_preinit_raised; do
+		if ! ip link set dev "$port" down; then
+			pending="$pending $port"
+			ret=1
+		fi
+	done
+	r15_preinit_raised=$pending
+	[ "${pi_ifname:-}" != "$r15_br" ] || pi_ifname=$r15_preinit_saved_pi
+	[ "${ifname:-}" != "$r15_br" ] || ifname=$r15_preinit_saved_if
+	if [ "$ret" -ne 0 ]; then
+		printf 'cleanup: could not restore administrative state:%s\n' "$pending" >>"$r15_preinit_status"
+	else
+		printf 'cleanup: owned bridge removed and prior link state restored\n' >>"$r15_preinit_status"
+	fi
+	return "$ret"
+}
+
+r15_preinit_setup_lan_bridge() {
+	local port joined="" failed="" result=failed
+
+	[ "$(board_name)" = "dlink,r15-a1" ] || return 0
+	[ "${pi_preinit_no_failsafe:-}" != "y" ] || return 0
+	: >"$r15_preinit_status" || return 1
+	r15_preinit_saved_pi=${pi_ifname-}
+	r15_preinit_saved_if=${ifname-}
+	if ! brctl addbr "$r15_br"; then
+		printf 'setup: did not create bridge; no links changed\n' >>"$r15_preinit_status"
+		return 1
+	fi
+	r15_br_id=$(cat "$r15_preinit_sysnet/$r15_br/ifindex" 2>/dev/null) || r15_br_id=
+	case "$r15_br_id" in
+		''|*[!0-9]*)
+			r15_br_id=
+			printf 'setup: cannot verify bridge identity\n' >>"$r15_preinit_status"
+			return 1 ;;
+	esac
+
+	if r15_preinit_raise eth0; then
+		for port in lan1 lan2 lan3; do
+			if [ ! -e "$r15_preinit_sysnet/$port/master" ] &&
+			   r15_preinit_raise "$port" && brctl addif "$r15_br" "$port"; then
+				joined="$joined $port"
+			else
+				failed="$failed $port"
+			fi
+		done
+		if [ -n "$joined" ] && ip link set dev "$r15_br" up; then
+			pi_ifname=$r15_br
+			ifname=$r15_br
+			result=ready
+			[ -z "$failed" ] || result=partial
+		fi
+	else
+		failed=" eth0"
+	fi
+	printf 'setup:%s\njoined:%s\nfailed:%s\n' "$result" "${joined:- none}" "${failed:- none}" >>"$r15_preinit_status"
+	[ "$result" != failed ] && return 0
+	r15_preinit_release || :
+	return 1
+}
+
+boot_hook_add preinit_main r15_preinit_led_early
+boot_hook_add preinit_main r15_preinit_setup_lan_bridge

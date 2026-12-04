@@ -1,0 +1,2 @@
+PASS: 32 synthetic XML fixtures; all 124 and 1536 bytes match the Python references
+PASS: 11 malformed, unsupported or oversized XML fixtures emitted no files

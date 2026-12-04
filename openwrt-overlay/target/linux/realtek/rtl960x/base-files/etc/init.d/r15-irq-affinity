@@ -1,0 +1,182 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+
+START=99
+extra_command "status" "Read requested and effective R15 IRQ affinity without changing it"
+
+proc_dir=/proc
+online_file=/sys/devices/system/cpu/online
+lock_file=/var/run/r15-irq-affinity.lock
+
+irq_note() {
+	case "$mode" in
+	status) printf '%s\n' "$*" ;;
+	*) logger -t r15-irq-affinity "$*" || : ;;
+	esac
+}
+
+irq_lookup() {
+	# The first action follows the controller metadata; any further
+	# actions are comma-separated. Match names, never regex substrings.
+	printf '%s\n' "$interrupts" | LC_ALL=C awk -F , -v name="$1" '
+		$1 ~ /^[[:space:]]*[0-9]+:/ {
+			first=$1
+			sub(/^[[:space:]]*/, "", first)
+			sub(/:.*/, "", first)
+			action=$1
+			sub(/[[:space:]]+$/, "", action)
+			sub(/^.*[[:space:]]/, "", action)
+			match_line=(action==name)
+			for (i=2; i<=NF; i++) {
+				action=$i
+				gsub(/^[[:space:]]+|[[:space:]]+$/, "", action)
+				if (action==name) match_line=1
+			}
+			if (match_line) {
+				found++
+				irq=first
+			}
+		}
+		END {
+			if (!found) exit 3
+			if (found!=1) exit 1
+			print irq
+		}
+	'
+}
+
+cpu_online() {
+	printf '%s\n' "$online" | LC_ALL=C awk -F , -v cpu="$1" '
+		NR!=1 { malformed=1 }
+		{
+			for (i=1; i<=NF; i++) {
+				if ($i !~ /^[0-9]+(-[0-9]+)?$/) { malformed=1; continue }
+				n=split($i, range, "-")
+				if (n==2 && range[1]+0 > range[2]+0) { malformed=1; continue }
+				if (n==1 ? cpu==range[1]+0 : cpu>=range[1]+0 && cpu<=range[2]+0)
+					present=1
+			}
+		}
+		END { if (malformed) exit 1; if (!present) exit 3 }
+	'
+}
+
+request_cpu() {
+	printf '%s\n' "$2" 2>/dev/null >"$proc_dir/irq/$1/smp_affinity_list"
+}
+
+irq_read_effective() {
+	cat "$proc_dir/irq/$1/effective_affinity_list" 2>/dev/null
+}
+
+verify_effective() {
+	local name="$1" irq="$2" owner="$3" eff i=0
+
+	while :; do
+		if ! eff=$(irq_read_effective "$irq") || [ -z "$eff" ]; then
+			irq_note "$name IRQ $irq requested CPU $owner; effective affinity unavailable"
+			return 3
+		fi
+		if [ "$eff" = "$owner" ]; then
+			irq_note "$name IRQ $irq requested/effective CPU $owner"
+			return 0
+		fi
+		[ "$mode" = apply ] && [ "$i" -lt 2 ] || break
+		i=$((i + 1))
+		sleep 1 || return 1
+	done
+	irq_note "$name IRQ $irq requested CPU $owner, effective CPU list $eff: mismatch"
+	return 1
+}
+
+set_irq_cpu() {
+	local name="$1" cpu="$2" irq owner request claim rc
+
+	irq=$(irq_lookup "$name") || {
+		rc=$?
+		if [ "$rc" -eq 3 ]; then
+			irq_note "$name: IRQ not present yet"
+			return 3
+		fi
+		irq_note "$name: ambiguous IRQ action"
+		return 1
+	}
+	for claim in $assigned; do
+		case "$claim" in
+			"$irq":*)
+				owner=${claim#*:}
+				irq_note "$name IRQ $irq shares line; keeping CPU $owner rather than $cpu"
+				verify_effective "$name" "$irq" "$owner"
+				return $?
+				;;
+		esac
+	done
+	cpu_online "$cpu" || {
+		rc=$?
+		if [ "$rc" -eq 3 ]; then
+			irq_note "$name IRQ $irq: target CPU $cpu is offline"
+			return 3
+		fi
+		irq_note "$name IRQ $irq: invalid CPU online list"
+		return 1
+	}
+	request=$(cat "$proc_dir/irq/$irq/smp_affinity_list" 2>/dev/null) || request=
+	if [ "$request" != "$cpu" ]; then
+		if [ "$mode" = status ]; then
+			irq_note "$name IRQ $irq expected CPU $cpu, requested ${request:-unreadable}; effective $(irq_read_effective "$irq" || printf unavailable)"
+			return 1
+		fi
+		if ! request_cpu "$irq" "$cpu"; then
+			irq_note "$name IRQ $irq: failed to request CPU $cpu"
+			return 1
+		fi
+		request=$(cat "$proc_dir/irq/$irq/smp_affinity_list" 2>/dev/null) || request=
+		if [ "$request" != "$cpu" ]; then
+			irq_note "$name IRQ $irq: request for CPU $cpu did not read back (requested=${request:-unreadable})"
+			return 1
+		fi
+	fi
+	# A confirmed requested mask owns a shared line. Missing effective
+	# evidence must not cause another driver to overwrite that request.
+	assigned="$assigned $irq:$cpu"
+	verify_effective "$name" "$irq" "$cpu"
+}
+
+run_affinity() {
+	local mode="$1" interrupts online assigned="" result=0 spec rc
+
+	interrupts=$(cat "$proc_dir/interrupts") && [ -n "$interrupts" ] || {
+		irq_note "cannot read IRQ actions"
+		return 1
+	}
+	online=$(cat "$online_file") && [ -n "$online" ] || {
+		irq_note "cannot read online CPUs"
+		return 1
+	}
+
+	for spec in eth0:1 rtw89_pci:2 rtl8192fe:3; do
+		set_irq_cpu "${spec%:*}" "${spec#*:}" && continue
+		rc=$?
+		if [ "$rc" -eq 3 ]; then
+			[ "$result" -ne 0 ] || result=3
+		else
+			result=1
+		fi
+	done
+	return "$result"
+}
+
+start() (
+	[ "$(board_name)" = "dlink,r15-a1" ] || exit 0
+	umask 077
+	exec 9>>"$lock_file"
+	# Serialize the boot start and net hotplug to prevent conflicting
+	# priority decisions on shared lines. Each effective retry is bounded.
+	flock 9 || exit 1
+	run_affinity apply
+)
+
+status() {
+	[ "$(board_name)" = "dlink,r15-a1" ] || return 0
+	run_affinity status
+}

@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: GPL-2.0-only
+. /lib/functions.sh
+
+r15_rec_mounts=/proc/mounts
+r15_rec_ubi=/sys/class/ubi
+r15_rec_pstore=/sys/fs/pstore
+r15_rec_rootro=/tmp/rootfs_data_ro
+
+# Return 0 for exactly the expected mount, 3 for no mount, 1 for a conflict
+# or unreadable mount table. Never mount over a conflicting path.
+r15_recovery_mount_check() {
+	[ -r "$r15_rec_mounts" ] || return 1
+	awk -v where="$1" -v fs="$2" -v source="$3" -v alt="$4" -v ro="$5" '
+		$2==where {
+			hits++
+			if ($3==fs && ($1==source || (alt!="" && $1==alt)) &&
+			    (!ro || $4 ~ /(^|,)ro(,|$)/)) good++
+		}
+		END { if (!hits) exit 3; if (hits!=1 || good!=1) exit 1 }
+	' "$r15_rec_mounts"
+}
+
+r15_recovery_mount_pstore() {
+	local rc
+	r15_recovery_mount_check "$r15_rec_pstore" pstore pstore "" 0 && return 0
+	rc=$?
+	[ "$rc" -eq 3 ] || return 1
+	mkdir -p "$r15_rec_pstore" &&
+		mount -t pstore pstore "$r15_rec_pstore" &&
+		r15_recovery_mount_check "$r15_rec_pstore" pstore pstore "" 0
+}
+
+r15_recovery_mount_overlay() {
+	local mtd actual dir name match="" rc
+
+	mtd=$(find_mtd_index ubi_device) || return 1
+	case "$mtd" in ''|*[!0-9]*) return 1 ;; esac
+	actual=$(cat "$r15_rec_ubi/ubi0/mtd_num" 2>/dev/null) || return 1
+	[ "$actual" = "$mtd" ] || return 1
+	for dir in "$r15_rec_ubi"/ubi0_[0-9]*; do
+		[ -r "$dir/name" ] || continue
+		name=$(cat "$dir/name") || return 1
+		[ "$name" = rootfs_data ] || continue
+		[ -z "$match" ] || return 1
+		match="/dev/${dir##*/}"
+	done
+	[ -n "$match" ] || return 1
+	r15_recovery_mount_check "$r15_rec_rootro" ubifs ubi0:rootfs_data "$match" 1 && return 0
+	rc=$?
+	[ "$rc" -eq 3 ] || return 1
+
+	# The boot path owns UBI attachment; this diagnostic never attaches it.
+	[ ! -L "$r15_rec_rootro" ] &&
+		mkdir -p "$r15_rec_rootro" &&
+		mount -t ubifs -o ro,noatime ubi0:rootfs_data "$r15_rec_rootro" &&
+		r15_recovery_mount_check "$r15_rec_rootro" ubifs ubi0:rootfs_data "$match" 1
+}
+
+r15_failsafe_prepare_logs() (
+	local dump dmesg_file="" pstore_copy="" overlay="" status=0
+
+	[ "$(board_name)" = "dlink,r15-a1" ] || exit 0
+	umask 077
+	dump=$(mktemp -d /tmp/r15-failsafe.XXXXXX) || exit 1
+
+	if dmesg >"$dump/dmesg.txt" && [ -s "$dump/dmesg.txt" ]; then
+		dmesg_file="$dump/dmesg.txt"
+	else
+		status=1
+	fi
+	if r15_recovery_mount_pstore && mkdir "$dump/pstore" &&
+	   cp -a "$r15_rec_pstore/." "$dump/pstore/"; then
+		pstore_copy="$dump/pstore"
+	else
+		status=1
+	fi
+	if r15_recovery_mount_overlay && [ -d "$r15_rec_rootro/upper" ]; then
+		overlay="$r15_rec_rootro/upper"
+	else
+		status=1
+	fi
+
+	{
+		printf 'dmesg=%s\npstore_copy=%s\nread_only_overlay=%s\n' \
+			"${dmesg_file:-unavailable}" "${pstore_copy:-unavailable}" "${overlay:-unavailable}"
+		if [ -r /tmp/failsafe-lan-status.txt ]; then cat /tmp/failsafe-lan-status.txt; fi
+	} >/tmp/failsafe-recovery-info.txt || exit 1
+	exit "$status"
+)
+
+boot_hook_add failsafe r15_failsafe_prepare_logs

@@ -1,0 +1,268 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Routed or bridged uplink, local AP operational state, no Internet claim.
+
+LED_SYS=/sys/class/leds
+NET_SYS=/sys/class/net
+LED_LOCK=/var/run/r15-led.lock
+
+led_select() {
+	local dir="$1" mode="$2" trigger
+	read -r trigger < "$dir/trigger" || return 1
+	case "$trigger" in
+	*"[${mode}]"*) return 0 ;;
+	esac
+	printf '%s\n' "$mode" > "$dir/trigger"
+}
+
+led_write_if_changed() {
+	local file="$1" value="$2" actual
+	read -r actual < "$file" || return 1
+	[ "$actual" = "$value" ] || printf '%s\n' "$value" > "$file"
+}
+
+led_apply() {
+	local dir="$LED_SYS/$1" mode="$2" value=0
+	case "$mode" in
+	blink)
+		led_select "$dir" timer &&
+			led_write_if_changed "$dir/delay_on" 500 &&
+			led_write_if_changed "$dir/delay_off" 500
+		;;
+	on|off)
+		if [ "$mode" = on ]; then
+			read -r value < "$dir/max_brightness" || return 1
+			case "$value" in ''|0|*[!0-9]*) return 1 ;; esac
+		fi
+		led_select "$dir" none && led_write_if_changed "$dir/brightness" "$value"
+		;;
+	*) return 1 ;;
+	esac
+}
+
+carrier_up() {
+	local state
+	[ -r "$NET_SYS/$1/carrier" ] &&
+		read -r state 2>/dev/null < "$NET_SYS/$1/carrier" &&
+		[ "$state" = 1 ]
+}
+
+configured_wan() {
+	local proto
+	[ "$(uci -q get "network.$1")" = interface ] || return 1
+	proto=$(uci -q get "network.$1.proto") || return 1
+	case "$proto" in ''|none) return 1 ;; esac
+}
+
+status_has_default() {
+	local status="$1" defaults row type
+	[ "$(printf '%s\n' "$status" | jsonfilter -e '@.up')" = true ] || return 1
+	defaults=$(printf '%s\n' "$status" | jsonfilter -e '@.route[@.mask=0]') || return 1
+	# Each value emitted by jsonfilter is one compact object. Ignore
+	# inactive routes and explicit non-unicast types (e.g. blackhole).
+	while IFS= read -r row; do
+		[ -n "$row" ] || continue
+		type=$(printf '%s\n' "$row" | jsonfilter -e '@.type')
+		case "$type" in ''|1) ;; *) continue ;; esac
+		case "$(printf '%s\n' "$row" | jsonfilter -e '@.target')" in
+		0.0.0.0|::) return 0 ;;
+		esac
+	done <<END_ROUTES
+$defaults
+END_ROUTES
+	return 1
+}
+
+wan_default_ready() {
+	local status
+	status=$(ubus -t 2 call "network.interface.$1" status 2>/dev/null) || return 1
+	status_has_default "$status"
+}
+
+# netifd names the actual station; do not assume a PHY index or count AP
+# carrier as a routed uplink. A route alone can outlive disassociation.
+observe_routed_station() {
+	local status iface field info link
+	configured_wan "$1" || return 1
+	status=$(ubus -t 2 call "network.interface.$1" status 2>/dev/null) || return 1
+	for field in l3_device device; do
+		iface=$(printf '%s\n' "$status" | jsonfilter -e "@.$field") || continue
+		case "$iface" in ''|*[!a-zA-Z0-9_.-]*|.|..) continue ;; esac
+		[ -e "$NET_SYS/$iface/phy80211" ] && carrier_up "$iface" || continue
+		info=$(iw dev "$iface" info 2>/dev/null) || continue
+		printf '%s\n' "$info" | grep -Eq '^[[:space:]]*type[[:space:]]+managed[[:space:]]*$' || continue
+		link=$(iw dev "$iface" link 2>/dev/null) || continue
+		printf '%s\n' "$link" | grep -q '^Connected to ' || continue
+		if status_has_default "$status"; then
+			printf '%s\n' routed-wifi-ready
+		else
+			printf '%s\n' routed-wifi-associated
+		fi
+		return 0
+	done
+	return 1
+}
+
+configured_wds() {
+	[ "$(uci -q get wireless.wwan_wds)" = wifi-iface ] &&
+		[ "$(uci -q get wireless.wwan_wds.mode)" = sta ] &&
+		[ "$(uci -q get wireless.wwan_wds.network)" = lan ] &&
+		[ "$(uci -q get wireless.wwan_wds.wds)" = 1 ] &&
+		[ "$(uci -q get wireless.wwan_wds.disabled || printf 0)" = 0 ]
+}
+
+wds_backhaul_ready() {
+	local radio json iface info link
+	radio=$(uci -q get wireless.wwan_wds.device) || return 1
+	case "$radio" in ''|*[!a-zA-Z0-9_]*) return 1 ;; esac
+	json=$(ubus -t 2 call network.wireless status 2>/dev/null) || return 1
+	iface=$(printf '%s\n' "$json" |
+		jsonfilter -e "@.$radio.interfaces[@.section=\"wwan_wds\"].ifname") || return 1
+	case "$iface" in ''|*[!a-zA-Z0-9_.-]*|.|..) return 1 ;; esac
+	[ -e "$NET_SYS/br-lan/brif/$iface" ] && carrier_up "$iface" || return 1
+	info=$(iw dev "$iface" info 2>/dev/null) || return 1
+	printf '%s\n' "$info" | grep -Eq '^[[:space:]]*4addr:[[:space:]]+on$' || return 1
+	link=$(iw dev "$iface" link 2>/dev/null) || return 1
+	printf '%s\n' "$link" | grep -q '^Connected to '
+}
+
+observe_uplink() {
+	local wan=0 wan6=0 wds=0 wired=0 member wifi= pending= observed
+	configured_wan wan && wan=1
+	configured_wan wan6 && wan6=1
+	configured_wds && wds=1
+	for member in "$NET_SYS"/br-lan/brif/wan "$NET_SYS"/br-lan/brif/wan.*; do
+		[ -e "$member" ] && wired=1
+	done
+
+	for member in wwan wwan6; do
+		observed=$(observe_routed_station "$member") || continue
+		case "$observed" in
+		routed-wifi-ready) wifi="$observed"; break ;;
+		routed-wifi-associated) pending="$observed" ;;
+		esac
+	done
+	wifi=${wifi:-$pending}
+
+	if { [ "$wan" = 1 ] || [ "$wan6" = 1 ] || [ -n "$wifi" ]; } &&
+	   { [ "$wds" = 1 ] || [ "$wired" = 1 ]; }; then
+		printf '%s\n' conflicting-topology
+	elif { [ "$wan" = 1 ] || [ "$wan6" = 1 ]; } && carrier_up wan &&
+	     { { [ "$wan" = 1 ] && wan_default_ready wan; } ||
+	       { [ "$wan6" = 1 ] && wan_default_ready wan6; }; }; then
+		printf '%s\n' routed-ready
+	elif [ -n "$wifi" ]; then
+		printf '%s\n' "$wifi"
+	elif { [ "$wan" = 1 ] || [ "$wan6" = 1 ]; } && carrier_up wan; then
+		printf '%s\n' routed-carrier-only
+	elif [ "$wds" = 1 ]; then
+		if [ "$wired" = 1 ]; then
+			printf '%s\n' conflicting-topology
+		elif wds_backhaul_ready; then
+			printf '%s\n' wds-associated
+		else
+			printf '%s\n' no-uplink
+		fi
+	elif [ -e "$NET_SYS/br-lan/brif/wan" ] && carrier_up wan; then
+		printf '%s\n' wired-carrier
+	else
+		printf '%s\n' no-uplink
+	fi
+}
+
+observe_aps() {
+	local path iface info band have2=off have5=off
+	for path in "$NET_SYS"/*/phy80211; do
+		[ -e "$path" ] || continue
+		iface=${path%/phy80211}
+		iface=${iface##*/}
+		carrier_up "$iface" || continue
+		info=$(iw dev "$iface" info 2>/dev/null) || continue
+		band=$(printf '%s\n' "$info" | awk '
+			$1 == "type" && $2 == "AP" && NF == 2 { ap=1 }
+			$1 == "channel" && $4 ~ /^MHz\),?$/ && $3 ~ /^\([0-9]+$/ {
+				f=substr($3, 2)+0
+			}
+			END {
+				if (ap && f >= 2400 && f < 2500) print "2g"
+				if (ap && f >= 4900 && f < 5925) print "5g"
+			}')
+		case "$band" in
+		2g) have2=on ;;
+		5g) have5=on ;;
+		esac
+	done
+	printf '%s %s\n' "$have2" "$have5"
+}
+
+reconcile_uplink() {
+	case "$1" in
+	routed-ready|routed-wifi-ready|wired-carrier|wds-associated)
+		led_apply amber:wan off && led_apply white:wan on
+		;;
+	routed-carrier-only|routed-wifi-associated)
+		led_apply white:wan off && led_apply amber:wan on
+		;;
+	*)
+		led_apply white:wan off && led_apply amber:wan blink
+		;;
+	esac
+}
+
+# A change must be observed on two successive polls. Trigger/brightness
+# reconciliation still runs when the desired state has not changed.
+debounce_uplink() {
+	if [ "$1" = "$previous_uplink" ]; then
+		shown_uplink="$1"
+	fi
+	previous_uplink="$1"
+}
+
+run_daemon() {
+	local candidate aps failed=0 rc
+	local previous_uplink= shown_uplink=no-uplink
+	local led_sleep=
+	exec 7>>"$LED_LOCK" || return 1
+	flock -x -n 7 || return 1
+	trap '[ -z "$led_sleep" ] || { kill "$led_sleep" 2>/dev/null; wait "$led_sleep" 2>/dev/null; }; exit 0' HUP INT TERM
+	while :; do
+		candidate=$(observe_uplink)
+		aps=$(observe_aps)
+		debounce_uplink "$candidate"
+		rc=0
+		reconcile_uplink "$shown_uplink" || rc=1
+		led_apply white:wlan-2ghz "${aps%% *}" || rc=1
+		led_apply white:wlan-5ghz "${aps##* }" || rc=1
+		if [ "$rc" = 0 ]; then
+			failed=0
+		else
+			[ "$failed" = 1 ] || printf '%s\n' 'r15-led: cannot reconcile front-panel sysfs' >&2
+			failed=1
+		fi
+		sleep 5 &
+		led_sleep=$!
+		wait "$led_sleep" || return 1
+		led_sleep=
+	done
+}
+
+report_state() {
+	local l state aps missing=0
+	state=$(observe_uplink)
+	aps=$(observe_aps)
+	printf 'uplink=%s ap2=%s ap5=%s (not an Internet reachability test)\n' \
+		"$state" "${aps%% *}" "${aps##* }"
+	for l in white:power amber:power white:wan amber:wan white:wlan-2ghz white:wlan-5ghz; do
+		printf '%s:\n' "$l"
+		cat "$LED_SYS/$l/trigger" "$LED_SYS/$l/brightness" || missing=1
+	done
+	return "$missing"
+}
+
+. /lib/functions.sh
+[ "$(board_name)" = dlink,r15-a1 ] || exit 1
+case "${1:-daemon}" in
+daemon) run_daemon ;;
+status) report_state ;;
+*) printf 'Usage: %s {daemon|status}\n' "$0" >&2; exit 2 ;;
+esac

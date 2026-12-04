@@ -1,0 +1,43 @@
+From: tinyredphoenix <tinyredphoenix@github>
+Date: Wed, 2 Dec 2026 15:32:00 +0530
+Subject: [PATCH] DEBUG ONLY (do not upstream): wifi: rtw89: add nohwcrypt module parameter for SW fallback
+
+DEBUG ONLY — DO NOT UPSTREAM.
+
+Allow disabling hardware security CAM offloading via rtw89_core.nohwcrypt=1
+so mac80211 falls back to software encryption for diagnostics and A/B
+comparison.
+
+Signed-off-by: tinyredphoenix <tinyredphoenix@github>
+---
+--- a/drivers/net/wireless/realtek/rtw89/cam.c.orig	2026-12-02 10:02:38.066841881 +0000
++++ b/drivers/net/wireless/realtek/rtw89/cam.c	2026-12-02 10:02:38.073658787 +0000
+@@ -2,12 +2,18 @@
+ /* Copyright(c) 2019-2020  Realtek Corporation
+  */
+ 
++#include <linux/moduleparam.h>
++
+ #include "cam.h"
+ #include "debug.h"
+ #include "fw.h"
+ #include "mac.h"
+ #include "ps.h"
+ 
++static bool rtw89_nohwcrypt;
++module_param_named(nohwcrypt, rtw89_nohwcrypt, bool, 0644);
++MODULE_PARM_DESC(nohwcrypt, "Set Y to disable hardware encryption");
++
+ static struct sk_buff *
+ rtw89_cam_get_sec_key_cmd(struct rtw89_dev *rtwdev,
+ 			  struct rtw89_sec_cam_entry *sec_cam,
+@@ -472,6 +478,9 @@
+ 	bool ext_key = false;
+ 	int ret;
+ 
++	if (rtw89_nohwcrypt)
++		return -EOPNOTSUPP;
++
+ 	if (ieee80211_vif_is_mld(vif) && !chip->hw_mlo_bmc_crypto &&
+ 	    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+ 		return -EOPNOTSUPP;

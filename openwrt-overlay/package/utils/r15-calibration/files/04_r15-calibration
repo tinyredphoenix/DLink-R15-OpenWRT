@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+
+/usr/libexec/r15-provision-calibration || exit 1
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = 'dlink,r15-a1' ] || exit 0
+
+# S10boot loads modules just before uci-defaults. If only this second attempt
+# succeeded, reprobe an unbound R15 firmware NVMEM provider. Its successful
+# probe also triggers deferred rtw89 PCI probes.
+for dev in /sys/bus/platform/devices/*; do
+	[ -r "$dev/of_node/compatible" ] && [ ! -L "$dev/driver" ] || continue
+	tr '\000' '\n' <"$dev/of_node/compatible" |
+		grep -Fxq realtek,rtw89-firmware-nvmem || continue
+	printf '%s\n' "${dev##*/}" >/sys/bus/platform/drivers_probe || exit 1
+	[ -L "$dev/driver" ] || exit 1
+done
+exit 0
