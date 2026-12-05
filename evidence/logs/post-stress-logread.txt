@@ -1,0 +1,1259 @@
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.126255] rcu: Hierarchical SRCU implementation.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.131709] rcu: 	Max phase no-delay instances is 1000.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.139398] smp: Bringing up secondary CPUs ...
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.145872] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.145913] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    0.145927] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.146043] CPU1 revision is: 0001a120 (MIPS interAptiv (multi))
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.168375] Counter synchronization [CPU#0 -> CPU#1]: passed
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.206873] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.206917] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    0.206931] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.207005] CPU2 revision is: 0001a120 (MIPS interAptiv (multi))
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.237989] Counter synchronization [CPU#0 -> CPU#2]: passed
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.275511] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.275545] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    0.275559] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.275645] CPU3 revision is: 0001a120 (MIPS interAptiv (multi))
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.309096] Counter synchronization [CPU#0 -> CPU#3]: passed
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.345076] smp: Brought up 1 node, 4 CPUs
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.351919] Memory: 243848K/262144K available (8932K kernel code, 658K rwdata, 1948K rodata, 1320K init, 245K bss, 16916K reserved, 0K cma-reserved, 0K highmem)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.373619] posixtimers hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.382175] futex hash table entries: 1024 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.398103] pinctrl core: initialized pinctrl subsystem
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.407391] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.414939] thermal_sys: Registered thermal governor 'step_wise'
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    0.415356] FPU Affinity set after 11940 emulations
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.480498] printk: legacy console [ramoops0] enabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.499206] pstore: Registered ramoops as persistent store backend
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.506336] ramoops: using 0x100000@0xe000000, ecc: 16
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.540761] clocksource: Switched to clocksource realtek_otto_timer
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.558234] NET: Registered PF_INET protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.564199] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.574341] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.583898] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.592824] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.601680] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.609919] TCP: Hash tables configured (established 2048 bind 2048)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.618127] MPTCP token hash table entries: 256 (order: 0, 4096 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.626955] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.634593] UDP-Lite hash table entries: 256 (order: 2, 14336 bytes, linear)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.643999] NET: Registered PF_UNIX/PF_LOCAL protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.650539] PCI: CLS 0 bytes, default 32
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.658084] workingset: timestamp_bits=14 max_order=16 bucket_order=2
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.668781] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.675599] jffs2: version 2.2 (NAND) (SUMMARY) (ZLIB) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.700360] realtek-pcie 18b20000.pcie: host bridge /pcie@18b20000 ranges:
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.708342] realtek-pcie 18b20000.pcie:      MEM 0x001a000000..0x001affffff -> 0x001a000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.717973] realtek-pcie 18b20000.pcie:       IO 0x0018e00000..0x0018e0ffff -> 0x0000000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.727836] realtek-pcie 18b00000.pcie: host bridge /pcie@18b00000 ranges:
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.735728] realtek-pcie 18b00000.pcie:      MEM 0x0019000000..0x0019ffffff -> 0x0019000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.745306] realtek-pcie 18b00000.pcie:       IO 0x0018c00000..0x0018c0ffff -> 0x0000000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.756919] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.800282] brd: module loaded
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.824373] rtl960x-gmac 18012000.ethernet eth0: RTL960X GMAC [mem 0x18012000-0x18013fff] irq 24
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.834890] i2c_dev: i2c /dev entries driver
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.848702] NET: Registered PF_INET6 protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.858692] Segment Routing with IPv6
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.863349] In-situ OAM (IOAM) with IPv6
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.868021] NET: Registered PF_PACKET protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.874547] 8021q: 802.1Q VLAN Support v1.8
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.935890] realtek-pcie 18b20000.pcie: host bridge /pcie@18b20000 ranges:
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.943910] realtek-pcie 18b20000.pcie:      MEM 0x001a000000..0x001affffff -> 0x001a000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    0.953581] realtek-pcie 18b20000.pcie:       IO 0x0018e00000..0x0018e0ffff -> 0x0000000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.212777] realtek-pcie 18b20000.pcie: link up, 5.0 GT/s PCIe
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.219814] realtek-pcie 18b20000.pcie: PCI host bridge to bus 0000:00
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.227423] pci_bus 0000:00: root bus resource [bus 00-ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.233728] pci_bus 0000:00: root bus resource [mem 0x1a000000-0x1affffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.241650] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.248822] pci 0000:00:00.0: [10ec:8196] type 01 class 0x060400 PCIe Root Port
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.257139] pci 0000:00:00.0: PCI bridge to [bus 00]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.262941] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.269866] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.277671] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.285993] pci 0000:00:00.0: supports D1
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.290763] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.297711] pci 0000:00:01.0: [10ec:8852] type 00 class 0x028000 PCIe Endpoint
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.306127] pci 0000:00:01.0: BAR 0 [io  0x0000-0x00ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.312135] pci 0000:00:01.0: BAR 2 [mem 0x00000000-0x000fffff 64bit]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.319663] pci 0000:00:01.0: supports D1 D2
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.324586] pci 0000:00:01.0: PME# supported from D0 D1 D2 D3hot D3cold
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.334123] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.343705] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.349704] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.357345] pci 0000:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff pref] to [bus 01] (unused)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.368470] pci 0000:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff] to [bus 01] (unused)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.379034] pci 0000:00:01.0: BAR 2 [mem 0x1a000000-0x1a0fffff 64bit]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.387459] pci 0000:00:00.0: bridge window [io  0x0000-0x0fff]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.395287] pci 0000:00:01.0: BAR 0 [io  0x1000-0x10ff]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.402244] pci 0000:00:00.0: PCI bridge to [bus 01]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.408009] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.414949] pci_bus 0000:00: resource 4 [mem 0x1a000000-0x1affffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.422191] pci_bus 0000:00: resource 5 [io  0x0000-0xffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.428537] pci_bus 0000:01: resource 0 [io  0x0000-0x0fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.434992] pci_bus 0000:01: resource 1 [mem 0x00000000-0x000fffff disabled]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.443021] pci_bus 0000:01: resource 2 [mem 0x00000000-0x000fffff pref disabled]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.452801] realtek-pcie 18b00000.pcie: host bridge /pcie@18b00000 ranges:
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.460944] realtek-pcie 18b00000.pcie:      MEM 0x0019000000..0x0019ffffff -> 0x0019000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.470507] realtek-pcie 18b00000.pcie:       IO 0x0018c00000..0x0018c0ffff -> 0x0000000000
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.732760] realtek-pcie 18b00000.pcie: link up, 2.5 GT/s PCIe
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.739780] realtek-pcie 18b00000.pcie: PCI host bridge to bus 0001:00
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.747243] pci_bus 0001:00: root bus resource [bus 00-ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.753623] pci_bus 0001:00: root bus resource [mem 0x19000000-0x19ffffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.761443] pci_bus 0001:00: root bus resource [io  0x10000-0x1ffff] (bus address [0x0000-0xffff])
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.771740] pci 0001:00:00.0: [10ec:8196] type 01 class 0x060400 PCIe Root Port
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.780131] pci 0001:00:00.0: PCI bridge to [bus 00]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.785823] pci 0001:00:00.0:   bridge window [io  0x10000-0x10fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.793056] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.800777] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.809122] pci 0001:00:00.0: supports D1
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.813729] pci 0001:00:00.0: PME# supported from D0 D1 D3hot
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.820905] pci 0001:00:01.0: [10ec:818c] type 00 class 0x028000 PCIe Endpoint
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.829241] pci 0001:00:01.0: BAR 0 [io  0x10000-0x100ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.835545] pci 0001:00:01.0: BAR 2 [mem 0x00000000-0x0000ffff 64bit]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.843131] pci 0001:00:01.0: supports D1 D2
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.848016] pci 0001:00:01.0: PME# supported from D0 D1 D2 D3hot D3cold
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.857502] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.867017] pci 0001:00:00.0: PCI bridge to [bus 01-ff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.873183] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.880765] pci 0001:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff pref] to [bus 01] (unused)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.891881] pci 0001:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff] to [bus 01] (unused)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.902539] pci 0001:00:01.0: BAR 2 [mem 0x19000000-0x1900ffff 64bit]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.910961] pci 0001:00:00.0: bridge window [io  0x10000-0x10fff]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.918857] pci 0001:00:01.0: BAR 0 [io  0x11000-0x110ff]: assigned
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.926086] pci 0001:00:00.0: PCI bridge to [bus 01]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.931772] pci 0001:00:00.0:   bridge window [io  0x10000-0x10fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.938989] pci_bus 0001:00: resource 4 [mem 0x19000000-0x19ffffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.946113] pci_bus 0001:00: resource 5 [io  0x10000-0x1ffff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.952771] pci_bus 0001:01: resource 0 [io  0x10000-0x10fff]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.959309] pci_bus 0001:01: resource 1 [mem 0x00000000-0x000fffff disabled]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.967408] pci_bus 0001:01: resource 2 [mem 0x00000000-0x000fffff pref disabled]
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.977648] printk: legacy console [ttyS0] disabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.983963] 18002000.uart: ttyS0 at MMIO 0x18002000 (irq = 28, base_baud = 12500000) is a 16550A
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    1.994150] printk: legacy console [ttyS0] enabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.005010] printk: legacy bootconsole [early0] disabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.017398] printk: legacy bootconsole [ns16550a0] disabled
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.032895] spi-nand spi0.0: Macronix SPI NAND was found.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.039173] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.048815] 7 fixed-partitions partitions found on MTD device spi0.0
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.056217] Creating 7 MTD partitions on "spi0.0":
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.061711] 0x000000000000-0x000000100000 : "boot"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.069286] 0x000000100000-0x000000120000 : "u-boot-env"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.076572] 0x000000120000-0x000000140000 : "u-boot-env2"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.084827] 0x000000140000-0x0000001c0000 : "Config0"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.092174] 0x0000001c0000-0x000000240000 : "Config1"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.100900] 0x000000240000-0x000007d60000 : "ubi_device"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.208700] 0x000007d60000-0x000007d80000 : "ODM"
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.241176] rtl960x-switch 1b000000.ethernet-switch: configuring for fixed/internal link mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.251617] rtl960x-switch 1b000000.ethernet-switch: Link is Up - 1Gbps/Full - flow control off
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.260932] rtl960x-switch 1b000000.ethernet-switch lan3 (uninitialized): PHY [realtek-mdio-int:00] driver [Generic PHY] (irq=POLL)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.278251] rtl960x-switch 1b000000.ethernet-switch lan2 (uninitialized): PHY [realtek-mdio-int:01] driver [Generic PHY] (irq=POLL)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.294563] rtl960x-switch 1b000000.ethernet-switch lan1 (uninitialized): PHY [realtek-mdio-int:02] driver [Generic PHY] (irq=POLL)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.312063] rtl960x-switch 1b000000.ethernet-switch wan (uninitialized): PHY [realtek-mdio-int:03] driver [Generic PHY] (irq=POLL)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.327100] rtl960x-gmac 18012000.ethernet eth0: entered promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    2.335212] DSA: tree 0 setup
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    2.340374] ubi0: attaching mtd5
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.270806] random: crng init done
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.299882] ubi0: scanning is finished
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.353580] ubi0: attached mtd5 (name "ubi_device", size 123 MiB)
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.360867] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.368683] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.376510] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.384421] ubi0: good PEBs: 985, bad PEBs: 0, corrupted PEBs: 0
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.391365] ubi0: user volume: 8, internal volumes: 1, max. volumes count: 128
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.399634] ubi0: max/mean erase counter: 90/16, WL threshold: 4096, image sequence number: 356528624
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.410055] ubi0: available PEBs: 0, total reserved PEBs: 985, PEBs reserved for bad PEB handling: 20
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [    3.420643] ubi0: background thread "ubi_bgt0d" started, PID 471
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    3.422082] block ubiblock0_2: created from ubi0:2(ubi_r0)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    3.434386] clk: Disabling unused clocks
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [    3.439627] check access for rdinit=/init failed: -2, ignoring
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    3.453042] VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    3.467376] Freeing unused kernel image (initmem) memory: 1320K
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [    3.474164] This architecture does not have kernel memory protection.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    3.481608] Run /sbin/init as init process
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    3.486283]   with arguments:
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    3.489697]     /sbin/init
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    3.492951]   with environment:
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    3.496561]     HOME=/
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [    3.499296]     TERM=linux
+Fri Nov 27 20:24:33 2026 user.info kernel: [    4.166002] init: Console is alive
+Fri Nov 27 20:24:33 2026 user.info kernel: [    4.170506] init: - watchdog -
+Fri Nov 27 20:24:33 2026 user.info kernel: [    5.257486] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [    5.318743] gpio_button_hotplug: loading out-of-tree module taints kernel.
+Fri Nov 27 20:24:33 2026 user.info kernel: [    5.331260] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+Fri Nov 27 20:24:33 2026 user.info kernel: [    5.347307] init: - preinit -
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.464670] rtl960x-gmac 18012000.ethernet eth0: datapath up (RX ring 1024, TX ring 2048)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.499363] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.515715] br-preinit: port 1(lan1) entered blocking state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.522245] br-preinit: port 1(lan1) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.528740] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.537487] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.545901] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.575703] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.592003] br-preinit: port 2(lan2) entered blocking state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.598488] br-preinit: port 2(lan2) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.604935] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.614213] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.643768] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.659849] br-preinit: port 3(lan3) entered blocking state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.666409] br-preinit: port 3(lan3) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.672855] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    6.682152] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    8.560915] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    8.571936] br-preinit: port 1(lan1) entered blocking state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [    8.578294] br-preinit: port 1(lan1) entered forwarding state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.043801] rtl960x-switch 1b000000.ethernet-switch lan3: left allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.052273] rtl960x-switch 1b000000.ethernet-switch lan3: left promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.060955] br-preinit: port 3(lan3) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.068228] rtl960x-switch 1b000000.ethernet-switch lan2: left allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.076815] rtl960x-switch 1b000000.ethernet-switch lan2: left promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.085430] br-preinit: port 2(lan2) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.092745] rtl960x-switch 1b000000.ethernet-switch lan1: left allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.101339] rtl960x-gmac 18012000.ethernet eth0: left allmulticast mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.108841] rtl960x-switch 1b000000.ethernet-switch lan1: left promiscuous mode
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.117424] br-preinit: port 1(lan1) entered disabled state
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   17.249656] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Down
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.477153] UBIFS (ubi0:0): Mounting in unauthenticated mode
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.484155] UBIFS (ubi0:0): background thread "ubifs_bgt0_0" started, PID 641
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.545616] UBIFS (ubi0:0): recovery needed
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.756524] UBIFS (ubi0:0): recovery completed
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.761859] UBIFS (ubi0:0): UBIFS: mounted UBI device 0, volume 0, name "rootfs_data"
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.770867] UBIFS (ubi0:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.782169] UBIFS (ubi0:0): FS size: 40505344 bytes (38 MiB, 319 LEBs), max 329 LEBs, journal size 2031616 bytes (1 MiB, 16 LEBs)
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.795413] UBIFS (ubi0:0): reserved for root: 1913167 bytes (1868 KiB)
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   17.802935] UBIFS (ubi0:0): media format: w5/r0 (latest is w5/r0), UUID 10EB3578-8F91-4BE0-9586-1C3DB08C1C0A, small LPT model
+Fri Nov 27 20:24:33 2026 user.info kernel: [   17.817453] mount_root: overlay filesystem has not been fully initialized yet
+Fri Nov 27 20:24:33 2026 user.info kernel: [   17.826799] mount_root: switching to ubifs overlay
+Fri Nov 27 20:24:33 2026 user.debug kernel: [   17.846814] urandom-seed: Seed file not found (/etc/urandom.seed)
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [   18.809449] mtdblock: MTD device 'ODM' is NAND, please consider using UBI block devices instead.
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.296027] UBIFS (ubi0:5): Mounting in unauthenticated mode
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.408734] UBIFS (ubi0:5): UBIFS: mounted UBI device 0, volume 5, name "ubi_Config", R/O mode
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.418700] UBIFS (ubi0:5): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.430020] UBIFS (ubi0:5): FS size: 4063232 bytes (3 MiB, 32 LEBs), max 42 LEBs, journal size 1015809 bytes (0 MiB, 6 LEBs)
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.442797] UBIFS (ubi0:5): reserved for root: 191915 bytes (187 KiB)
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.450098] UBIFS (ubi0:5): media format: w4/r0 (latest is w5/r0), UUID E0C56B7C-8E61-473D-B851-479ABFF16FD4, small LPT model
+Fri Nov 27 20:24:33 2026 kern.notice kernel: [   20.623369] UBIFS (ubi0:5): un-mount UBI device 0
+Fri Nov 27 20:24:33 2026 user.info kernel: [   20.673406] procd: - early -
+Fri Nov 27 20:24:33 2026 user.info kernel: [   20.677124] procd: - watchdog -
+Fri Nov 27 20:24:33 2026 user.info kernel: [   21.382774] procd: - watchdog -
+Fri Nov 27 20:24:33 2026 user.info kernel: [   21.387625] procd: - ubus -
+Fri Nov 27 20:24:33 2026 user.info kernel: [   21.559402] procd: - init -
+Fri Nov 27 20:24:33 2026 user.info kernel: [   23.007036] kmodloader: loading kernel modules from /etc/modules.d/*
+Fri Nov 27 20:24:33 2026 user.info kernel: [   23.695039] urngd: v1.0.2 started.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   23.994906] GACT probability on
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.001070] Mirror/redirect action on
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.021202] u32 classifier
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.024603]     input device check on
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.028860]     Actions configured
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.069115] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.077673] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.109751] r15-efuse-nvmem r15-8852ae-cal: registered 1536-byte NVMEM from rtw89/r15-8852ae-efuse.bin (both TSSI paths present)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.409142] PPP generic driver version 2.4.2
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.418384] NET: Registered PF_PPPOX protocol family
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.430112] rtl8192fe 0001:00:01.0: enabling device (0000 -> 0003)
+Fri Nov 27 20:24:33 2026 kern.debug kernel: [   24.441365] ieee80211 phy0: Selected rate control algorithm 'minstrel_ht'
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.450053] rtl8192fe 0001:00:01.0: registered rtl8192fe mac80211 radio (mac=[MAC_OMITTED])
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.617429] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   24.626683] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [   24.699342] rtw89_8852ae 0000:00:01.0: Direct firmware load for rtw89/rtw8852a_fw-1.bin failed with error -2
+Fri Nov 27 20:24:33 2026 kern.warn kernel: [   24.710667] rtw89_8852ae 0000:00:01.0: Falling back to sysfs fallback for: rtw89/rtw8852a_fw-1.bin
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.338725] rtw89_8852ae 0000:00:01.0: loaded firmware rtw89/rtw8852a_fw.bin
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.348704] rtw89_8852ae 0000:00:01.0: enabling device (0000 -> 0003)
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.382849] rtw89_8852ae 0000:00:01.0: Firmware version 0.13.36.2 (52acc807), cmd version 0, type 1
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.393250] rtw89_8852ae 0000:00:01.0: Firmware version 0.13.36.2 (52acc807), cmd version 0, type 3
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.420550] rtw89_8852ae 0000:00:01.0: R15 NVMEM calibration applied, TSSI coverage A=14/14 B=13/14
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.433715] rtw89_8852ae 0000:00:01.0: chip info CID: 0, CV: 1, AID: 0, ACV: 0, RFE: 50
+Fri Nov 27 20:24:33 2026 kern.info kernel: [   25.446002] rtw89_8852ae 0000:00:01.0: rfkill hardware state changed to enable
+Fri Nov 27 20:24:33 2026 user.info kernel: [   25.457993] kmodloader: done loading kernel modules from /etc/modules.d/*
+Fri Nov 27 20:24:33 2026 daemon.notice procd: /etc/rc.d/S13r15-crashlog: /etc/rc.common: line 18: stat: not found
+Fri Nov 27 20:24:33 2026 daemon.notice procd: /etc/rc.d/S13r15-crashlog: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:24:34 2026 user.notice dnsmasq: DNS rebinding protection is active, will discard upstream RFC1918 responses!
+Fri Nov 27 20:24:34 2026 user.notice dnsmasq: Allowing 127.0.0.0/8 responses
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: started, version 2.93 cachesize 1000
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: DNS service limited to local subnets
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP no-DHCPv6 no-Lua TFTP no-conntrack no-ipset no-nftset no-auth no-DNSSEC no-ID loop-detect inotify dumpfile
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: UBus support enabled: connected to system bus
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Nov 27 20:24:35 2026 daemon.warn dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:24:35 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+Fri Nov 27 20:24:45 2026 authpriv.info dropbear[1697]: Not backgrounding
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: vrf
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: bonding
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: 8021ad
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: 8021q
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: macvlan
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: veth
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: bridge
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: Network device
+Fri Nov 27 20:24:48 2026 user.notice : Added device handler type: tunnel
+Fri Nov 27 20:24:48 2026 daemon.notice wpa_supplicant[1822]: Successfully initialized wpa_supplicant
+Fri Nov 27 20:24:50 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:24:50 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:24:50 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:24:50 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.369995] rtl960x-gmac 18012000.ethernet eth0: datapath up (RX ring 1024, TX ring 2048)
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.387977] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.400909] br-lan: port 1(lan1) entered blocking state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.407183] br-lan: port 1(lan1) entered disabled state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.413890] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.423156] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.432614] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'lan' is enabled
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'lan' is setting up now
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'lan' is now up
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.492604] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.505143] br-lan: port 2(lan2) entered blocking state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.511710] br-lan: port 2(lan2) entered disabled state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.517924] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.527825] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.555216] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.567497] br-lan: port 3(lan3) entered blocking state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.573995] br-lan: port 3(lan3) entered disabled state
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.580169] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.590259] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'loopback' is enabled
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'loopback' is setting up now
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'loopback' is now up
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'wan' is enabled
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'wan6' is enabled
+Fri Nov 27 20:24:50 2026 kern.info kernel: [   46.625605] rtl960x-switch 1b000000.ethernet-switch wan: configuring for phy/internal link mode
+Fri Nov 27 20:24:50 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Network device 'eth0' link is up
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Network device 'lo' link is up
+Fri Nov 27 20:24:50 2026 daemon.notice netifd: Interface 'loopback' has link connectivity
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: eth0 IRQ 24: failed to request CPU 1
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:51 2026 daemon.notice netifd: radio0 (2191): wifi-scripts: Starting
+Fri Nov 27 20:24:51 2026 daemon.notice hostapd: Set new config for phy phy0:
+Fri Nov 27 20:24:51 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy0
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:51 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:51 2026 kern.info kernel: [   47.499591] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+Fri Nov 27 20:24:51 2026 kern.info kernel: [   47.511278] br-lan: port 1(lan1) entered blocking state
+Fri Nov 27 20:24:51 2026 kern.info kernel: [   47.517650] br-lan: port 1(lan1) entered forwarding state
+Fri Nov 27 20:24:51 2026 daemon.notice netifd: Network device 'lan1' link is up
+Fri Nov 27 20:24:51 2026 daemon.notice netifd: bridge 'br-lan' link is up
+Fri Nov 27 20:24:51 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Fri Nov 27 20:24:52 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy0
+Fri Nov 27 20:24:52 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:24:52 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 0 names
+Fri Nov 27 20:24:52 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Fri Nov 27 20:24:52 2026 daemon.notice hostapd: Set new config for phy phy0:
+Fri Nov 27 20:24:52 2026 daemon.notice netifd: radio0 (2191): wifi-scripts: Configuring 'phy0' distance: 0
+Fri Nov 27 20:24:52 2026 daemon.notice netifd: radio0 (2191): wifi-scripts: Setting antenna for 'phy0' txantenna: 4294967295, rxantenna: 4294967295
+Fri Nov 27 20:24:52 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:52 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:52 2026 daemon.notice netifd: radio1 (2399): wifi-scripts: Starting
+Fri Nov 27 20:24:52 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:52 2026 daemon.notice hostapd: Set new config for phy phy1:
+Fri Nov 27 20:24:52 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:24:53 2026 daemon.notice procd: /etc/rc.d/S50uhttpd: 4+0 records in
+Fri Nov 27 20:24:53 2026 daemon.notice procd: /etc/rc.d/S50uhttpd: 4+0 records out
+Fri Nov 27 20:24:53 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:24:53 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:53 2026 daemon.notice hostapd: Set new config for phy phy1:
+Fri Nov 27 20:24:53 2026 daemon.notice netifd: radio1 (2399): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Nov 27 20:24:53 2026 daemon.notice netifd: radio1 (2399): wifi-scripts: Setting antenna for 'phy1' txantenna: 4294967295, rxantenna: 4294967295
+Fri Nov 27 20:24:53 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Nov 27 20:24:53 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:53 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:54 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:54 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:54 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:54 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:54 2026 user.notice firewall: Reloading firewall due to ifup of lan (br-lan)
+Fri Nov 27 20:24:54 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:55 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/luci-splash reload dependency on /etc/config/firewall
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/qos reload dependency on /etc/config/firewall
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/miniupnpd reload dependency on /etc/config/firewall
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/odhcpd reload dependency on /etc/config/dhcp
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/network
+Fri Nov 27 20:24:55 2026 user.notice ucitrack: Setting up /etc/config/network reload dependency on /etc/config/wireless
+Fri Nov 27 20:24:56 2026 user.notice ucitrack: Setting up non-init /etc/config/fstab reload handler: /sbin/block mount
+Fri Nov 27 20:24:56 2026 user.notice ucitrack: Setting up /etc/config/system reload trigger for non-procd /etc/init.d/led
+Fri Nov 27 20:24:56 2026 user.notice ucitrack: Setting up /etc/config/luci_statistics reload dependency on /etc/config/system
+Fri Nov 27 20:24:56 2026 user.notice ucitrack: Setting up /etc/config/dhcp reload dependency on /etc/config/system
+Fri Nov 27 20:24:56 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:56 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:56 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:57 2026 daemon.notice procd: /etc/rc.d/S96led: setting up led POWER
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: exiting on receipt of SIGTERM
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq: jail (1648) exited with exit: 0
+Fri Nov 27 20:24:58 2026 daemon.err r15-logger[3468]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:24:58 2026 daemon.err r15-logger[3468]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:24:58 2026 daemon.err r15-logger[3467]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:24:58 2026 daemon.err r15-logger[3467]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: started, version 2.93 cachesize 1000
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: DNS service limited to local subnets
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP no-DHCPv6 no-Lua TFTP no-conntrack no-ipset no-nftset no-auth no-DNSSEC no-ID loop-detect inotify dumpfile
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: UBus support enabled: connected to system bus
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq-dhcp[1]: DHCP, IP range 192.168.1.100 -- 192.168.1.249, lease time 12h
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Nov 27 20:24:58 2026 daemon.warn dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Fri Nov 27 20:24:58 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:24:59 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:25:00 2026 daemon.info procd: - init complete -
+Fri Nov 27 20:25:00 2026 daemon.info urandom_seed[3934]: Seed saved (/etc/urandom.seed)
+Fri Nov 27 20:25:03 2026 daemon.err r15-logger[4039]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:03 2026 daemon.err r15-logger[4039]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.1.122 [MAC_OMITTED]
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Nov 27 20:25:03 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.1.122 [MAC_OMITTED]
+Fri Nov 27 20:25:03 2026 daemon.err r15-logger[4041]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:03 2026 daemon.err r15-logger[4041]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:04 2026 daemon.info dnsmasq-dhcp[1]: DHCPREQUEST(br-lan) 192.168.1.122 [MAC_OMITTED]
+Fri Nov 27 20:25:04 2026 daemon.info dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.122 [MAC_OMITTED] Namans-Air
+Fri Nov 27 20:25:08 2026 daemon.err r15-logger[4077]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:08 2026 daemon.err r15-logger[4077]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:08 2026 daemon.err r15-logger[4079]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:08 2026 daemon.err r15-logger[4079]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:08 2026 authpriv.info dropbear[4107]: Child connection from 192.168.1.122:64873
+Fri Nov 27 20:25:08 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Nov 27 20:25:08 2026 daemon.warn odhcpd[2040]: rfc9096: br-lan: piofile updated
+Fri Nov 27 20:25:09 2026 authpriv.notice dropbear[4107]: Auth succeeded with blank password for 'root' from 192.168.1.122:64873
+Fri Nov 27 20:25:09 2026 authpriv.info dropbear[4107]: Exit (root) from <192.168.1.122:64873>: Disconnect received
+Fri Nov 27 20:25:13 2026 daemon.err r15-logger[4124]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:13 2026 daemon.err r15-logger[4124]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:13 2026 daemon.err r15-logger[4125]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:13 2026 daemon.err r15-logger[4125]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:18 2026 daemon.err r15-logger[4163]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:18 2026 daemon.err r15-logger[4163]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:18 2026 daemon.err r15-logger[4162]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:18 2026 daemon.err r15-logger[4162]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:23 2026 daemon.err r15-logger[4201]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:23 2026 daemon.err r15-logger[4200]: /usr/sbin/r15-logger: line 18: stat: not found
+Fri Nov 27 20:25:23 2026 daemon.err r15-logger[4200]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:23 2026 daemon.info procd: Instance r15-logger::telemetry s in a crash loop 6 crashes, 0 seconds since last crash
+Fri Nov 27 20:25:23 2026 daemon.err r15-logger[4201]: r15 diagnostics: not a private root-owned log directory: /tmp/r15-logs
+Fri Nov 27 20:25:23 2026 daemon.info procd: Instance r15-logger::ring s in a crash loop 6 crashes, 0 seconds since last crash
+Fri Nov 27 20:25:24 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Nov 27 20:25:40 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Nov 27 20:26:24 2026 authpriv.info dropbear[4326]: Child connection from 192.168.1.122:64887
+Fri Nov 27 20:26:24 2026 authpriv.notice dropbear[4326]: Auth succeeded with blank password for 'root' from 192.168.1.122:64887
+Fri Nov 27 20:26:24 2026 authpriv.info dropbear[4326]: Exit (root) from <192.168.1.122:64887>: Disconnect received
+Fri Nov 27 20:26:34 2026 authpriv.info dropbear[4354]: Child connection from 192.168.1.122:64891
+Fri Nov 27 20:26:34 2026 authpriv.notice dropbear[4354]: Auth succeeded with blank password for 'root' from 192.168.1.122:64891
+Fri Nov 27 20:26:34 2026 kern.info kernel: [  150.053075] rtl8192fe 0001:00:01.0: loaded rtlwifi/r15-8192fe-cal.bin (RFE=3 ther=34 xcap=33 tx2path=1)
+Fri Nov 27 20:26:34 2026 kern.info kernel: [  150.228674] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=20 ms)
+Fri Nov 27 20:26:34 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:26:34 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:26:34 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:26:35 2026 kern.info kernel: [  150.851040] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x107/0x5 RX0=0xf8/0x3f7 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050107 0xc88=0x403a00ff
+Fri Nov 27 20:26:35 2026 kern.info kernel: [  150.865930] rtl8192fe 0001:00:01.0: PHY init done ch=6 RF_A_18=0x03c06 RF_B_18=0x03c06
+Fri Nov 27 20:26:35 2026 kern.info kernel: [  150.875270] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=6)
+Fri Nov 27 20:26:37 2026 kern.info kernel: [  152.855962] rtl8192fe 0001:00:01.0: stopped irq=23 rx_ok=12 tx_dma_reclaimed=11 bcn_ok=0 tag_err=0
+Fri Nov 27 20:26:37 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:26:37 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:26:37 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:26:41 2026 authpriv.info dropbear[4354]: Exit (root) from <192.168.1.122:64891>: Disconnect received
+Fri Nov 27 20:26:51 2026 authpriv.info dropbear[4538]: Child connection from 192.168.1.122:64893
+Fri Nov 27 20:26:51 2026 authpriv.notice dropbear[4538]: Auth succeeded with blank password for 'root' from 192.168.1.122:64893
+Fri Nov 27 20:26:51 2026 kern.info kernel: [  167.295351] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=15 ms)
+Fri Nov 27 20:26:51 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:26:51 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:26:51 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:26:52 2026 kern.info kernel: [  168.050821] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x106/0x5 RX0=0xf7/0x3f6 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050106 0xc88=0x403a00ff
+Fri Nov 27 20:26:52 2026 kern.info kernel: [  168.065587] rtl8192fe 0001:00:01.0: PHY init done ch=1 RF_A_18=0x03c01 RF_B_18=0x03c01
+Fri Nov 27 20:26:52 2026 kern.info kernel: [  168.074761] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=1)
+Fri Nov 27 20:26:54 2026 kern.info kernel: [  170.065856] rtl8192fe 0001:00:01.0: stopped irq=45 rx_ok=23 tx_dma_reclaimed=22 bcn_ok=0 tag_err=0
+Fri Nov 27 20:26:54 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:26:54 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:26:54 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:26:58 2026 authpriv.info dropbear[4538]: Exit (root) from <192.168.1.122:64893>: Disconnect received
+Fri Nov 27 20:27:51 2026 authpriv.info dropbear[4782]: Child connection from 192.168.1.122:64917
+Fri Nov 27 20:27:51 2026 authpriv.notice dropbear[4782]: Auth succeeded with blank password for 'root' from 192.168.1.122:64917
+Fri Nov 27 20:27:52 2026 authpriv.info dropbear[4782]: Exit (root) from <192.168.1.122:64917>: Disconnect received
+Fri Nov 27 20:28:05 2026 authpriv.info dropbear[4804]: Child connection from 192.168.1.122:64923
+Fri Nov 27 20:28:05 2026 authpriv.notice dropbear[4804]: Auth succeeded with blank password for 'root' from 192.168.1.122:64923
+Fri Nov 27 20:28:06 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:28:06 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:28:06 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:28:06 2026 authpriv.info dropbear[4804]: Exit (root) from <192.168.1.122:64923>: Disconnect received
+Fri Nov 27 20:28:07 2026 daemon.notice netifd: radio1 (4860): wifi-scripts: Starting
+Fri Nov 27 20:28:07 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:28:07 2026 daemon.notice hostapd: Set new config for phy phy1:
+Fri Nov 27 20:28:07 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:28:07 2026 daemon.notice netifd: radio1 (4860): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Nov 27 20:28:07 2026 daemon.notice netifd: radio1 (4860): wifi-scripts: Preparing interface: phy1-sta0
+Fri Nov 27 20:28:07 2026 daemon.notice netifd: Interface 'wwan' is enabled
+Fri Nov 27 20:28:07 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:28:07 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Nov 27 20:28:07 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:28:07 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.309201] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.318960] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.327978] phy1-sta0: authenticated
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.340933] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.349693] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=17 aid=2)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.359166] phy1-sta0: [MAC_OMITTED] denied association (code=17)
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-ASSOC-REJECT bssid=[MAC_OMITTED] status_code=17
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Deauth request to the driver failed
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Added BSSID [MAC_OMITTED] into ignore list, ignoring for 10 seconds
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.530467] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.540216] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.548815] phy1-sta0: authenticated
+Fri Nov 27 20:28:10 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.560937] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.690762] phy1-sta0: associate with [MAC_OMITTED] (try 2/3)
+Fri Nov 27 20:28:10 2026 kern.info kernel: [  246.723208] phy1-sta0: associate with [MAC_OMITTED] (try 3/3)
+Fri Nov 27 20:28:11 2026 kern.info kernel: [  246.752489] phy1-sta0: association with [MAC_OMITTED] timed out
+Fri Nov 27 20:28:11 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Added BSSID [MAC_OMITTED] into ignore list, ignoring for 10 seconds
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-REGDOM-BEACON-HINT before freq=5785 max_tx_power=2000 no_ir=1
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-REGDOM-BEACON-HINT after freq=5785 max_tx_power=2000
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Removed BSSID [MAC_OMITTED] from ignore list (clear)
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Removed BSSID [MAC_OMITTED] from ignore list (clear)
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:13 2026 kern.info kernel: [  249.596520] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Nov 27 20:28:13 2026 kern.info kernel: [  249.606255] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:13 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Nov 27 20:28:13 2026 kern.info kernel: [  249.614795] phy1-sta0: authenticated
+Fri Nov 27 20:28:13 2026 kern.info kernel: [  249.630886] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Nov 27 20:28:13 2026 kern.info kernel: [  249.640054] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+Fri Nov 27 20:28:14 2026 kern.info kernel: [  249.781036] phy1-sta0: associated
+Fri Nov 27 20:28:14 2026 kern.debug kernel: [  249.785175] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+Fri Nov 27 20:28:14 2026 daemon.notice netifd: Network device 'phy1-sta0' link is up
+Fri Nov 27 20:28:14 2026 daemon.notice netifd: Interface 'wwan' has link connectivity
+Fri Nov 27 20:28:14 2026 daemon.notice netifd: Interface 'wwan' is setting up now
+Fri Nov 27 20:28:14 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Associated with [MAC_OMITTED]
+Fri Nov 27 20:28:14 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Fri Nov 27 20:28:14 2026 daemon.notice netifd: wwan (4951): udhcpc: started, v1.38.0
+Fri Nov 27 20:28:14 2026 daemon.notice netifd: wwan (4951): udhcpc: broadcasting discover
+Fri Nov 27 20:28:14 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: WPA: Key negotiation completed with [MAC_OMITTED] [PTK=CCMP GTK=CCMP]
+Fri Nov 27 20:28:14 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-CONNECTED - Connection to [MAC_OMITTED] completed [id=0 id_str=]
+Fri Nov 27 20:28:17 2026 daemon.notice netifd: wwan (4951): udhcpc: broadcasting discover
+Fri Nov 27 20:28:18 2026 authpriv.info dropbear[4977]: Child connection from 192.168.1.122:64924
+Fri Nov 27 20:28:18 2026 authpriv.notice dropbear[4977]: Auth succeeded with blank password for 'root' from 192.168.1.122:64924
+Fri Nov 27 20:28:19 2026 authpriv.info dropbear[4977]: Exit (root) from <192.168.1.122:64924>: Disconnect received
+Fri Nov 27 20:28:20 2026 daemon.notice netifd: wwan (4951): udhcpc: broadcasting discover
+Fri Nov 27 20:28:20 2026 daemon.notice netifd: wwan (4951): udhcpc: broadcasting select for 192.168.1.105, server 192.168.1.1
+Fri Nov 27 20:28:21 2026 daemon.notice netifd: wwan (4951): udhcpc: lease of 192.168.1.105 obtained from 192.168.1.1, lease time 43200
+Fri Nov 27 20:28:21 2026 daemon.notice netifd: Interface 'wwan' is now up
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Fri Nov 27 20:28:21 2026 daemon.warn dnsmasq[1]: ignoring nameserver 192.168.1.1 - local interface
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Nov 27 20:28:21 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Nov 27 20:28:21 2026 user.notice firewall: Reloading firewall due to ifup of wwan (phy1-sta0)
+Fri Nov 27 20:28:22 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Nov 27 20:28:23 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:28:23 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:28:23 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:28:27 2026 authpriv.info dropbear[5306]: Child connection from 192.168.1.122:64925
+Fri Nov 27 20:28:27 2026 authpriv.notice dropbear[5306]: Auth succeeded with blank password for 'root' from 192.168.1.122:64925
+Fri Nov 27 20:28:28 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:28:28 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:28:28 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Nov 27 20:28:36 2026 authpriv.info dropbear[5306]: Exit (root) from <192.168.1.122:64925>: Disconnect received
+Fri Nov 27 20:29:37 2026 authpriv.info dropbear[5491]: Child connection from 192.168.1.122:64949
+Fri Nov 27 20:29:37 2026 authpriv.notice dropbear[5491]: Auth succeeded with blank password for 'root' from 192.168.1.122:64949
+Fri Nov 27 20:29:37 2026 authpriv.info dropbear[5491]: Exit (root) from <192.168.1.122:64949>: Disconnect received
+Fri Nov 27 20:29:54 2026 authpriv.info dropbear[5544]: Child connection from 192.168.1.122:64962
+Fri Nov 27 20:29:54 2026 authpriv.notice dropbear[5544]: Auth succeeded with blank password for 'root' from 192.168.1.122:64962
+Fri Nov 27 20:29:54 2026 authpriv.info dropbear[5544]: Exit (root) from <192.168.1.122:64962>: Disconnect received
+Fri Nov 27 20:29:56 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:29:56 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' is now down
+Fri Nov 27 20:29:56 2026 daemon.warn odhcpd[2040]: rfc9096: br-lan: stale fd76:221a:a42f::1/60
+Fri Nov 27 20:29:56 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Nov 27 20:29:56 2026 daemon.err odhcpd[2040]: Failed to send to ff02::1%lan@br-lan (Invalid argument)
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.757121] br-lan: port 1(lan1) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.769207] rtl960x-switch 1b000000.ethernet-switch lan1: left allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.778006] rtl960x-switch 1b000000.ethernet-switch lan1: left promiscuous mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.787169] br-lan: port 1(lan1) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.795766] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Down
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.805702] rtl960x-switch 1b000000.ethernet-switch lan2: left allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.814564] rtl960x-switch 1b000000.ethernet-switch lan2: left promiscuous mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.823750] br-lan: port 2(lan2) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.851184] rtl960x-switch 1b000000.ethernet-switch lan3: left allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.859616] rtl960x-gmac 18012000.ethernet eth0: left allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.867484] rtl960x-switch 1b000000.ethernet-switch lan3: left promiscuous mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.876462] br-lan: port 3(lan3) entered disabled state
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' is disabled
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' has link connectivity loss
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.978568] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.991262] br-lan: port 1(lan1) entered blocking state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  351.997375] br-lan: port 1(lan1) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.003859] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.012792] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.022477] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.041470] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.054600] br-lan: port 2(lan2) entered blocking state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.061033] br-lan: port 2(lan2) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.067133] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.077447] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.090383] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.102466] br-lan: port 3(lan3) entered blocking state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.108482] br-lan: port 3(lan3) entered disabled state
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.114783] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+Fri Nov 27 20:29:56 2026 kern.info kernel: [  352.124924] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' is enabled
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: bridge 'br-lan' link is down
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' has link connectivity loss
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' is setting up now
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Interface 'lan' is now up
+Fri Nov 27 20:29:56 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: Network device 'lan1' link is down
+Fri Nov 27 20:29:56 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:29:56 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Nov 27 20:29:56 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Nov 27 20:29:56 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:29:56 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:29:56 2026 daemon.notice netifd: radio0 (5633): wifi-scripts: Starting
+Fri Nov 27 20:29:57 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy0
+Fri Nov 27 20:29:57 2026 daemon.notice hostapd: Set new config for phy phy0: /var/run/hostapd-phy0.conf
+Fri Nov 27 20:29:57 2026 daemon.notice hostapd: Restart interface for phy phy0
+Fri Nov 27 20:29:57 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy0) --> new PHY
+Fri Nov 27 20:29:57 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Nov 27 20:29:57 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Nov 27 20:29:57 2026 daemon.notice netifd: radio0 (5633): wifi-scripts: Configuring 'phy0' distance: 0
+Fri Nov 27 20:29:57 2026 daemon.notice netifd: radio0 (5633): wifi-scripts: Preparing interface: phy0-ap0
+Fri Nov 27 20:29:57 2026 kern.info kernel: [  353.237112] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=10 ms)
+Fri Nov 27 20:29:57 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:29:57 2026 daemon.notice netifd: radio1 (5742): wifi-scripts: Starting
+Fri Nov 27 20:29:57 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:29:57 2026 user.notice r15-irq-affinity: rtl8192fe: IRQ not present yet
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.871719] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x107/0x5 RX0=0xf7/0x3f6 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050107 0xc88=0x403a00ff
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.886850] rtl8192fe 0001:00:01.0: PHY init done ch=1 RF_A_18=0x03c01 RF_B_18=0x03c01
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.896310] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=1)
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.932731] br-lan: port 4(phy0-ap0) entered blocking state
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.939342] br-lan: port 4(phy0-ap0) entered disabled state
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.946538] rtl8192fe 0001:00:01.0 phy0-ap0: entered allmulticast mode
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  353.955106] rtl8192fe 0001:00:01.0 phy0-ap0: entered promiscuous mode
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  354.081164] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  354.092592] br-lan: port 1(lan1) entered blocking state
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  354.098715] br-lan: port 1(lan1) entered forwarding state
+Fri Nov 27 20:29:58 2026 daemon.notice netifd: Network device 'lan1' link is up
+Fri Nov 27 20:29:58 2026 daemon.notice netifd: bridge 'br-lan' link is up
+Fri Nov 27 20:29:58 2026 daemon.notice netifd: Interface 'lan' has link connectivity
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  354.172144] br-lan: port 4(phy0-ap0) entered blocking state
+Fri Nov 27 20:29:58 2026 kern.info kernel: [  354.178744] br-lan: port 4(phy0-ap0) entered forwarding state
+Fri Nov 27 20:29:58 2026 daemon.notice netifd: Network device 'phy0-ap0' link is up
+Fri Nov 27 20:29:58 2026 user.info usteer: Creating local node hostapd.phy0-ap0
+Fri Nov 27 20:29:58 2026 user.notice firewall: Reloading firewall due to ifup of lan (br-lan)
+Fri Nov 27 20:29:58 2026 daemon.notice hostapd: phy0-ap0: interface state UNINITIALIZED->ENABLED
+Fri Nov 27 20:29:58 2026 daemon.notice hostapd: phy0-ap0: AP-ENABLED
+Fri Nov 27 20:29:58 2026 user.info usteer: Found nl80211 phy on wdev hostapd.phy0-ap0, ssid=R15-Test-2G
+Fri Nov 27 20:29:58 2026 user.info usteer: Connecting to local node hostapd.phy0-ap0
+Fri Nov 27 20:29:58 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:29:58 2026 daemon.notice hostapd: Set new config for phy phy1: /var/run/hostapd-phy1.conf
+Fri Nov 27 20:29:58 2026 daemon.notice hostapd: Restart interface for phy phy1
+Fri Nov 27 20:29:59 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy1) --> new PHY
+Fri Nov 27 20:29:59 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Nov 27 20:29:59 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Nov 27 20:29:59 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  354.830385] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  354.837292] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  354.844299] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  354.853376] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+Fri Nov 27 20:29:59 2026 daemon.notice netifd: radio1 (5742): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Nov 27 20:29:59 2026 daemon.notice netifd: radio1 (5742): wifi-scripts: Preparing interface: phy1-ap0
+Fri Nov 27 20:29:59 2026 daemon.notice netifd: radio1 (5742): wifi-scripts: Preparing interface: phy1-sta0
+Fri Nov 27 20:29:59 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Nov 27 20:29:59 2026 user.info usteer: Creating local node hostapd.phy1-ap0
+Fri Nov 27 20:29:59 2026 daemon.notice hostapd: phy1-ap0: interface state UNINITIALIZED->ENABLED
+Fri Nov 27 20:29:59 2026 daemon.notice hostapd: phy1-ap0: AP-ENABLED
+Fri Nov 27 20:29:59 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  355.251119] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Nov 27 20:29:59 2026 kern.info kernel: [  355.257859] br-lan: port 5(phy1-ap0) entered forwarding state
+Fri Nov 27 20:29:59 2026 daemon.notice netifd: Network device 'phy1-ap0' link is up
+Fri Nov 27 20:29:59 2026 user.info usteer: Found nl80211 phy on wdev hostapd.phy1-ap0, ssid=R15-Test-5G
+Fri Nov 27 20:29:59 2026 user.info usteer: Connecting to local node hostapd.phy1-ap0
+Fri Nov 27 20:29:59 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:29:59 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27: failed to request CPU 3
+Fri Nov 27 20:29:59 2026 daemon.warn dnsmasq-dhcp[1]: no address range available for DHCP request via br-lan
+Fri Nov 27 20:29:59 2026 daemon.info dnsmasq[1]: exiting on receipt of SIGTERM
+Fri Nov 27 20:29:59 2026 daemon.info dnsmasq: jail (3533) exited with exit: 0
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: started, version 2.93 cachesize 1000
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: DNS service limited to local subnets
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: compile time options: IPv6 GNU-getopt no-DBus UBus no-i18n no-IDN DHCP no-DHCPv6 no-Lua TFTP no-conntrack no-ipset no-nftset no-auth no-DNSSEC no-ID loop-detect inotify dumpfile
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: UBus support enabled: connected to system bus
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq-dhcp[1]: DHCP, IP range 192.168.10.100 -- 192.168.10.249, lease time 12h
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using nameserver 192.168.1.1#53
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Fri Nov 27 20:30:00 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Fri Nov 27 20:30:00 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Nov 27 20:30:00 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Nov 27 20:30:00 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq[1]: read /etc/hosts - 12 names
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq[1]: read /tmp/hosts/dhcp.cfg01411c - 4 names
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq[1]: read /tmp/hosts/odhcpd.hosts.lan - 0 names
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq-dhcp[1]: read /etc/ethers - 0 addresses
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq-dhcp[1]: DHCPREQUEST(br-lan) 192.168.1.122 [MAC_OMITTED]
+Fri Nov 27 20:30:02 2026 daemon.info dnsmasq-dhcp[1]: DHCPNAK(br-lan) 192.168.1.122 [MAC_OMITTED] wrong network
+Fri Nov 27 20:30:07 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Nov 27 20:30:07 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.10.122 [MAC_OMITTED]
+Fri Nov 27 20:30:07 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Nov 27 20:30:07 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.10.122 [MAC_OMITTED]
+Fri Nov 27 20:30:08 2026 daemon.info dnsmasq-dhcp[1]: DHCPREQUEST(br-lan) 192.168.10.122 [MAC_OMITTED]
+Fri Nov 27 20:30:08 2026 daemon.info dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.10.122 [MAC_OMITTED] Namans-Air
+Fri Nov 27 20:30:09 2026 authpriv.info dropbear[6597]: Child connection from 192.168.10.122:64966
+Fri Nov 27 20:30:10 2026 authpriv.notice dropbear[6597]: Auth succeeded with blank password for 'root' from 192.168.10.122:64966
+Fri Nov 27 20:30:12 2026 authpriv.info dropbear[6597]: Exit (root) from <192.168.10.122:64966>: Disconnect received
+Fri Nov 27 20:30:15 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:03:33 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:03:49 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:04:50 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:05:03 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:05:17 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:05:31 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:05:44 2026 authpriv.info dropbear[7231]: Child connection from 192.168.10.122:65016
+Fri Dec  4 19:05:45 2026 daemon.info hostapd: phy1-ap0: STA [MAC_OMITTED] IEEE 802.11: authenticated
+Fri Dec  4 19:05:45 2026 daemon.info hostapd: phy1-ap0: STA [MAC_OMITTED] IEEE 802.11: associated (aid 1)
+Fri Dec  4 19:05:45 2026 authpriv.notice dropbear[7231]: Auth succeeded with blank password for 'root' from 192.168.10.122:65016
+Fri Dec  4 19:05:45 2026 daemon.notice hostapd: phy1-ap0: AP-STA-CONNECTED [MAC_OMITTED] auth_alg=open
+Fri Dec  4 19:05:45 2026 daemon.info hostapd: phy1-ap0: STA [MAC_OMITTED] RADIUS: starting accounting session B02DB9B0EE36FBE4
+Fri Dec  4 19:05:45 2026 daemon.info hostapd: phy1-ap0: STA [MAC_OMITTED] WPA: pairwise key handshake completed (RSN)
+Fri Dec  4 19:05:45 2026 daemon.notice hostapd: phy1-ap0: EAPOL-4WAY-HS-COMPLETED [MAC_OMITTED]
+Fri Dec  4 19:05:45 2026 authpriv.info dropbear[7231]: Exit (root) from <192.168.10.122:65016>: Disconnect received
+Fri Dec  4 19:05:46 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.10.239 [MAC_OMITTED]
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPDISCOVER(br-lan) [MAC_OMITTED]
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPOFFER(br-lan) 192.168.10.239 [MAC_OMITTED]
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPREQUEST(br-lan) 192.168.10.239 [MAC_OMITTED]
+Fri Dec  4 19:05:48 2026 daemon.info dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.10.239 [MAC_OMITTED]
+Fri Dec  4 19:05:54 2026 authpriv.info dropbear[7285]: Child connection from 192.168.10.122:65018
+Fri Dec  4 19:05:54 2026 authpriv.notice dropbear[7285]: Auth succeeded with blank password for 'root' from 192.168.10.122:65018
+Fri Dec  4 19:05:54 2026 authpriv.info dropbear[7285]: Exit (root) from <192.168.10.122:65018>: Disconnect received
+Fri Dec  4 19:06:05 2026 authpriv.info dropbear[7333]: Child connection from 192.168.10.122:65020
+Fri Dec  4 19:06:05 2026 authpriv.notice dropbear[7333]: Auth succeeded with blank password for 'root' from 192.168.10.122:65020
+Fri Dec  4 19:06:05 2026 authpriv.info dropbear[7333]: Exit (root) from <192.168.10.122:65020>: Disconnect received
+Fri Dec  4 19:08:08 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:09:29 2026 authpriv.info dropbear[8140]: Child connection from 192.168.10.122:65074
+Fri Dec  4 19:09:29 2026 authpriv.notice dropbear[8140]: Auth succeeded with blank password for 'root' from 192.168.10.122:65074
+Fri Dec  4 19:09:30 2026 authpriv.info dropbear[8140]: Exit (root) from <192.168.10.122:65074>: Disconnect received
+Fri Dec  4 19:11:08 2026 authpriv.info dropbear[8540]: Child connection from 192.168.10.122:65091
+Fri Dec  4 19:11:08 2026 authpriv.notice dropbear[8540]: Auth succeeded with blank password for 'root' from 192.168.10.122:65091
+Fri Dec  4 19:11:08 2026 authpriv.info dropbear[8540]: Exit (root) from <192.168.10.122:65091>: Disconnect received
+Fri Dec  4 19:11:16 2026 authpriv.info dropbear[8584]: Child connection from 192.168.10.122:65092
+Fri Dec  4 19:11:16 2026 authpriv.notice dropbear[8584]: Auth succeeded with blank password for 'root' from 192.168.10.122:65092
+Fri Dec  4 19:11:24 2026 authpriv.info dropbear[8584]: Exit (root) from <192.168.10.122:65092>: Disconnect received
+Fri Dec  4 19:11:33 2026 authpriv.info dropbear[8648]: Child connection from 192.168.10.122:65096
+Fri Dec  4 19:11:33 2026 authpriv.notice dropbear[8648]: Auth succeeded with blank password for 'root' from 192.168.10.122:65096
+Fri Dec  4 19:11:39 2026 authpriv.info dropbear[8648]: Exit (root) from <192.168.10.122:65096>: Disconnect received
+Fri Dec  4 19:11:53 2026 authpriv.info dropbear[8748]: Child connection from 192.168.10.122:65098
+Fri Dec  4 19:11:53 2026 authpriv.notice dropbear[8748]: Auth succeeded with blank password for 'root' from 192.168.10.122:65098
+Fri Dec  4 19:11:53 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Dec  4 19:11:53 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:11:53 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:11:53 2026 daemon.notice netifd: radio1 (8755): wifi-scripts: Starting
+Fri Dec  4 19:11:53 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:11:53 2026 daemon.notice wpa_supplicant[1822]: Remove interface phy1-sta0
+Fri Dec  4 19:11:53 2026 daemon.notice netifd: Network device 'phy1-sta0' link is down
+Fri Dec  4 19:11:53 2026 daemon.notice netifd: Interface 'wwan' has link connectivity loss
+Fri Dec  4 19:11:53 2026 kern.info kernel: [  887.377208] phy1-sta0: deauthenticating from [MAC_OMITTED] by local choice (Reason: 3=DEAUTH_LEAVING)
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: wwan (4951): udhcpc: received SIGTERM
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: wwan (4951): udhcpc: unicasting a release of 192.168.1.105 to 192.168.1.1
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: wwan (4951): udhcpc: sending release
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: wwan (4951): udhcpc: entering released state
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: wwan (4951): Command failed: ubus call network.interface notify_proto { "action": 0, "link-up": false, "keep": false, "interface": "wwan" } (Permission denied)
+Fri Dec  4 19:11:54 2026 daemon.notice netifd: Interface 'wwan' is now down
+Fri Dec  4 19:11:54 2026 kern.info kernel: [  887.847049] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:54 2026 kern.info kernel: [  888.055813] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:54 2026 kern.info kernel: [  888.267041] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:55 2026 kern.info kernel: [  888.497064] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:55 2026 daemon.warn dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+Fri Dec  4 19:11:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DISCONNECTED bssid=[MAC_OMITTED] reason=3 locally_generated=1
+Fri Dec  4 19:11:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DSCP-POLICY clear_all
+Fri Dec  4 19:11:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DSCP-POLICY clear_all
+Fri Dec  4 19:11:55 2026 daemon.notice wpa_supplicant[1822]: nl80211: deinit ifname=phy1-sta0 disabled_11b_rates=0
+Fri Dec  4 19:11:55 2026 daemon.err wpa_supplicant[1822]: rmdir[ctrl_interface=/var/run/wpa_supplicant]: Permission denied
+Fri Dec  4 19:11:55 2026 daemon.notice netifd: Interface 'wwan' is disabled
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: Set new config for phy phy1:
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: Remove interface 'phy1'
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: phy1-ap0: interface state ENABLED->DISABLED
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: phy1-ap0: AP-STA-DISCONNECTED [MAC_OMITTED]
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: phy1-ap0: AP-DISABLED
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: phy1-ap0: CTRL-EVENT-TERMINATING
+Fri Dec  4 19:11:55 2026 daemon.err hostapd: rmdir[ctrl_interface=/var/run/hostapd]: Permission denied
+Fri Dec  4 19:11:55 2026 kern.info kernel: [  889.227276] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:55 2026 daemon.notice hostapd: nl80211: deinit ifname=phy1-ap0 disabled_11b_rates=0
+Fri Dec  4 19:11:55 2026 kern.info kernel: [  889.241346] rtw89_8852ae 0000:00:01.0 phy1-ap0: left allmulticast mode
+Fri Dec  4 19:11:55 2026 kern.info kernel: [  889.249082] rtw89_8852ae 0000:00:01.0 phy1-ap0: left promiscuous mode
+Fri Dec  4 19:11:55 2026 kern.info kernel: [  889.256826] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Dec  4 19:11:55 2026 daemon.notice netifd: Network device 'phy1-ap0' link is down
+Fri Dec  4 19:11:56 2026 kern.info kernel: [  889.777071] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:11:56 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:11:56 2026 daemon.notice netifd: radio1 (8755): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Dec  4 19:11:56 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Dec  4 19:11:57 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:11:57 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:11:58 2026 authpriv.info dropbear[8748]: Exit (root) from <192.168.10.122:65098>: Disconnect received
+Fri Dec  4 19:11:59 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:12:09 2026 authpriv.info dropbear[9085]: Child connection from 192.168.10.122:65099
+Fri Dec  4 19:12:09 2026 authpriv.notice dropbear[9085]: Auth succeeded with blank password for 'root' from 192.168.10.122:65099
+Fri Dec  4 19:12:09 2026 kern.info kernel: [  903.071852] rtw89_8852ae 0000:00:01.0 mon2g: entered promiscuous mode
+Fri Dec  4 19:12:10 2026 authpriv.info dropbear[9085]: Exit (root) from <192.168.10.122:65099>: Disconnect received
+Fri Dec  4 19:12:30 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:12:43 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:12:51 2026 authpriv.info dropbear[9220]: Child connection from 192.168.10.122:65101
+Fri Dec  4 19:12:51 2026 authpriv.notice dropbear[9220]: Auth succeeded with blank password for 'root' from 192.168.10.122:65101
+Fri Dec  4 19:12:51 2026 kern.info kernel: [  944.916679] rtw89_8852ae 0000:00:01.0 mon2g: left promiscuous mode
+Fri Dec  4 19:12:52 2026 authpriv.info dropbear[9220]: Exit (root) from <192.168.10.122:65101>: Disconnect received
+Fri Dec  4 19:12:52 2026 authpriv.info dropbear[9247]: Child connection from 192.168.10.122:65102
+Fri Dec  4 19:12:53 2026 authpriv.notice dropbear[9247]: Auth succeeded with blank password for 'root' from 192.168.10.122:65102
+Fri Dec  4 19:12:53 2026 authpriv.info dropbear[9247]: Exit (root) from <192.168.10.122:65102>: Disconnect received
+Fri Dec  4 19:12:53 2026 authpriv.info dropbear[9249]: Child connection from 192.168.10.122:65103
+Fri Dec  4 19:12:53 2026 authpriv.notice dropbear[9249]: Auth succeeded with blank password for 'root' from 192.168.10.122:65103
+Fri Dec  4 19:12:53 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Dec  4 19:12:53 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:12:53 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:12:53 2026 authpriv.info dropbear[9249]: Exit (root) from <192.168.10.122:65103>: Disconnect received
+Fri Dec  4 19:12:53 2026 daemon.notice netifd: radio1 (9268): wifi-scripts: Starting
+Fri Dec  4 19:12:54 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: Set new config for phy phy1: /var/run/hostapd-phy1.conf
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: Restart interface for phy phy1
+Fri Dec  4 19:12:54 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy1) --> new PHY
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Dec  4 19:12:54 2026 kern.info kernel: [  947.863965] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Dec  4 19:12:54 2026 kern.info kernel: [  947.870809] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Dec  4 19:12:54 2026 kern.info kernel: [  947.877685] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+Fri Dec  4 19:12:54 2026 kern.info kernel: [  947.886347] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+Fri Dec  4 19:12:54 2026 daemon.notice netifd: radio1 (9268): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Dec  4 19:12:54 2026 daemon.notice netifd: radio1 (9268): wifi-scripts: Preparing interface: phy1-ap0
+Fri Dec  4 19:12:54 2026 daemon.notice netifd: radio1 (9268): wifi-scripts: Preparing interface: phy1-sta0
+Fri Dec  4 19:12:54 2026 user.info usteer: Creating local node hostapd.phy1-ap0
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: phy1-ap0: interface state UNINITIALIZED->ENABLED
+Fri Dec  4 19:12:54 2026 daemon.notice hostapd: phy1-ap0: AP-ENABLED
+Fri Dec  4 19:12:54 2026 user.info usteer: Found nl80211 phy on wdev hostapd.phy1-ap0, ssid=
+Fri Dec  4 19:12:54 2026 user.info usteer: Connecting to local node hostapd.phy1-ap0
+Fri Dec  4 19:12:54 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:12:54 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:12:54 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:12:54 2026 daemon.notice netifd: Interface 'wwan' is enabled
+Fri Dec  4 19:12:54 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Dec  4 19:12:54 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:12:55 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:12:55 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:12:57 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.013965] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.023782] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.032558] phy1-sta0: authenticated
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.047142] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.057147] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+Fri Dec  4 19:12:58 2026 daemon.notice netifd: Network device 'phy1-sta0' link is up
+Fri Dec  4 19:12:58 2026 daemon.notice netifd: Interface 'wwan' has link connectivity
+Fri Dec  4 19:12:58 2026 daemon.notice netifd: Interface 'wwan' is setting up now
+Fri Dec  4 19:12:58 2026 kern.info kernel: [  952.187176] phy1-sta0: associated
+Fri Dec  4 19:12:58 2026 kern.debug kernel: [  952.191339] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Associated with [MAC_OMITTED]
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: WPA: Key negotiation completed with [MAC_OMITTED] [PTK=CCMP GTK=CCMP]
+Fri Dec  4 19:12:58 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-CONNECTED - Connection to [MAC_OMITTED] completed [id=1 id_str=]
+Fri Dec  4 19:12:58 2026 daemon.notice netifd: wwan (9428): udhcpc: started, v1.38.0
+Fri Dec  4 19:12:58 2026 daemon.notice netifd: wwan (9428): udhcpc: broadcasting discover
+Fri Dec  4 19:12:59 2026 daemon.notice netifd: Network device 'phy1-ap0' link is up
+Fri Dec  4 19:12:59 2026 kern.info kernel: [  952.491600] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Dec  4 19:12:59 2026 kern.info kernel: [  952.498062] br-lan: port 5(phy1-ap0) entered forwarding state
+Fri Dec  4 19:13:01 2026 authpriv.info dropbear[9433]: Child connection from 192.168.10.122:65104
+Fri Dec  4 19:13:01 2026 authpriv.notice dropbear[9433]: Auth succeeded with blank password for 'root' from 192.168.10.122:65104
+Fri Dec  4 19:13:01 2026 authpriv.info dropbear[9433]: Exit (root) from <192.168.10.122:65104>: Disconnect received
+Fri Dec  4 19:13:02 2026 daemon.notice netifd: wwan (9428): udhcpc: broadcasting discover
+Fri Dec  4 19:13:02 2026 daemon.notice netifd: wwan (9428): udhcpc: broadcasting select for 192.168.1.105, server 192.168.1.1
+Fri Dec  4 19:13:02 2026 daemon.notice netifd: wwan (9428): udhcpc: lease of 192.168.1.105 obtained from 192.168.1.1, lease time 43200
+Fri Dec  4 19:13:02 2026 daemon.notice netifd: Interface 'wwan' is now up
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using nameserver 192.168.1.1#53
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Dec  4 19:13:02 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Dec  4 19:13:03 2026 user.notice firewall: Reloading firewall due to ifup of wwan (phy1-sta0)
+Fri Dec  4 19:13:05 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:13:05 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:13:05 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:13:11 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:13:32 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:13:42 2026 authpriv.info dropbear[9895]: Child connection from 192.168.10.122:65105
+Fri Dec  4 19:13:42 2026 authpriv.notice dropbear[9895]: Auth succeeded with blank password for 'root' from 192.168.10.122:65105
+Fri Dec  4 19:13:42 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Dec  4 19:13:42 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:13:42 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:13:42 2026 daemon.notice netifd: radio1 (9902): wifi-scripts: Starting
+Fri Dec  4 19:13:43 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:13:43 2026 daemon.notice wpa_supplicant[1822]: Remove interface phy1-sta0
+Fri Dec  4 19:13:43 2026 kern.info kernel: [  996.535450] phy1-sta0: deauthenticating from [MAC_OMITTED] by local choice (Reason: 3=DEAUTH_LEAVING)
+Fri Dec  4 19:13:43 2026 kern.info kernel: [  996.966810] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:13:43 2026 kern.info kernel: [  997.175001] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:13:43 2026 kern.info kernel: [  997.386808] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:13:44 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DISCONNECTED bssid=[MAC_OMITTED] reason=3 locally_generated=1
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: Network device 'phy1-sta0' link is down
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: Interface 'wwan' has link connectivity loss
+Fri Dec  4 19:13:44 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DSCP-POLICY clear_all
+Fri Dec  4 19:13:44 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DSCP-POLICY clear_all
+Fri Dec  4 19:13:44 2026 daemon.notice wpa_supplicant[1822]: nl80211: deinit ifname=phy1-sta0 disabled_11b_rates=0
+Fri Dec  4 19:13:44 2026 daemon.err wpa_supplicant[1822]: rmdir[ctrl_interface=/var/run/wpa_supplicant]: Permission denied
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: SIOCGIFINDEX: No such device
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: received SIGTERM
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: unicasting a release of 192.168.1.105 to 192.168.1.1
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: sending release
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: can't bind to interface phy1-sta0: No such device
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: bindtodevice: No such device
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): udhcpc: entering released state
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: wwan (9428): Command failed: ubus call network.interface notify_proto { "action": 0, "link-up": false, "keep": false, "interface": "wwan" } (Permission denied)
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: Interface 'wwan' is now down
+Fri Dec  4 19:13:44 2026 daemon.warn dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: Set new config for phy phy1:
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: Remove interface 'phy1'
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: phy1-ap0: interface state ENABLED->DISABLED
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: phy1-ap0: AP-DISABLED
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: phy1-ap0: CTRL-EVENT-TERMINATING
+Fri Dec  4 19:13:44 2026 daemon.err hostapd: rmdir[ctrl_interface=/var/run/hostapd]: Permission denied
+Fri Dec  4 19:13:44 2026 daemon.notice hostapd: nl80211: deinit ifname=phy1-ap0 disabled_11b_rates=0
+Fri Dec  4 19:13:44 2026 kern.info kernel: [  998.269012] rtw89_8852ae 0000:00:01.0 phy1-ap0: left allmulticast mode
+Fri Dec  4 19:13:44 2026 kern.info kernel: [  998.277085] rtw89_8852ae 0000:00:01.0 phy1-ap0: left promiscuous mode
+Fri Dec  4 19:13:44 2026 kern.info kernel: [  998.284889] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Dec  4 19:13:44 2026 daemon.notice netifd: Network device 'phy1-ap0' link is down
+Fri Dec  4 19:13:45 2026 daemon.notice netifd: radio1 (9902): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Dec  4 19:13:45 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Dec  4 19:13:46 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:13:46 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:13:46 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:13:46 2026 kern.info kernel: [  999.860887] rtw89_8852ae 0000:00:01.0 mon2g: entered promiscuous mode
+Fri Dec  4 19:13:47 2026 authpriv.info dropbear[9895]: Exit (root) from <192.168.10.122:65105>: Disconnect received
+Fri Dec  4 19:13:47 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:14:01 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:14:16 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:14:30 2026 authpriv.info dropbear[10346]: Child connection from 192.168.10.122:65110
+Fri Dec  4 19:14:30 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:14:30 2026 authpriv.notice dropbear[10346]: Auth succeeded with blank password for 'root' from 192.168.10.122:65110
+Fri Dec  4 19:14:30 2026 kern.info kernel: [ 1043.817984] rtw89_8852ae 0000:00:01.0 mon2g: left promiscuous mode
+Fri Dec  4 19:14:31 2026 authpriv.info dropbear[10346]: Exit (root) from <192.168.10.122:65110>: Disconnect received
+Fri Dec  4 19:14:31 2026 authpriv.info dropbear[10370]: Child connection from 192.168.10.122:65111
+Fri Dec  4 19:14:32 2026 authpriv.notice dropbear[10370]: Auth succeeded with blank password for 'root' from 192.168.10.122:65111
+Fri Dec  4 19:14:32 2026 authpriv.info dropbear[10370]: Exit (root) from <192.168.10.122:65111>: Disconnect received
+Fri Dec  4 19:14:32 2026 authpriv.info dropbear[10372]: Child connection from 192.168.10.122:65112
+Fri Dec  4 19:14:32 2026 authpriv.notice dropbear[10372]: Auth succeeded with blank password for 'root' from 192.168.10.122:65112
+Fri Dec  4 19:14:32 2026 daemon.notice hostapd: Set MLD config: [ ]
+Fri Dec  4 19:14:32 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:14:32 2026 daemon.notice wpa_supplicant[1822]: Set MLD config: [ ]
+Fri Dec  4 19:14:32 2026 authpriv.info dropbear[10372]: Exit (root) from <192.168.10.122:65112>: Disconnect received
+Fri Dec  4 19:14:32 2026 daemon.notice netifd: radio1 (10391): wifi-scripts: Starting
+Fri Dec  4 19:14:33 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: Set new config for phy phy1: /var/run/hostapd-phy1.conf
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: Restart interface for phy phy1
+Fri Dec  4 19:14:33 2026 daemon.notice wpa_supplicant[1822]: Set new config for phy phy1
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: Configuration file: <inline> (phy phy1) --> new PHY
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: Configuration file: Reading configuration file '<inline>'
+Fri Dec  4 19:14:33 2026 kern.info kernel: [ 1046.863096] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Dec  4 19:14:33 2026 kern.info kernel: [ 1046.870086] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Dec  4 19:14:33 2026 kern.info kernel: [ 1046.876945] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+Fri Dec  4 19:14:33 2026 kern.info kernel: [ 1046.885918] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+Fri Dec  4 19:14:33 2026 user.info usteer: Creating local node hostapd.phy1-ap0
+Fri Dec  4 19:14:33 2026 daemon.notice netifd: radio1 (10391): wifi-scripts: Configuring 'phy1' distance: 0
+Fri Dec  4 19:14:33 2026 daemon.notice netifd: radio1 (10391): wifi-scripts: Preparing interface: phy1-ap0
+Fri Dec  4 19:14:33 2026 daemon.notice netifd: radio1 (10391): wifi-scripts: Preparing interface: phy1-sta0
+Fri Dec  4 19:14:33 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: phy1-ap0: interface state UNINITIALIZED->ENABLED
+Fri Dec  4 19:14:33 2026 daemon.notice hostapd: phy1-ap0: AP-ENABLED
+Fri Dec  4 19:14:33 2026 user.info usteer: Found nl80211 phy on wdev hostapd.phy1-ap0, ssid=
+Fri Dec  4 19:14:33 2026 user.info usteer: Connecting to local node hostapd.phy1-ap0
+Fri Dec  4 19:14:33 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:14:33 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:14:33 2026 daemon.notice wpa_supplicant[1822]: Start pending MLD interfaces
+Fri Dec  4 19:14:33 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:14:34 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:14:34 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.004257] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.014068] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.022885] phy1-sta0: authenticated
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.036808] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.046444] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+Fri Dec  4 19:14:38 2026 kern.info kernel: [ 1052.186920] phy1-sta0: associated
+Fri Dec  4 19:14:38 2026 kern.debug kernel: [ 1052.191051] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+Fri Dec  4 19:14:38 2026 daemon.notice netifd: Network device 'phy1-sta0' link is up
+Fri Dec  4 19:14:38 2026 daemon.notice netifd: Interface 'wwan' has link connectivity
+Fri Dec  4 19:14:38 2026 daemon.notice netifd: Interface 'wwan' is setting up now
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Associated with [MAC_OMITTED]
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: WPA: Key negotiation completed with [MAC_OMITTED] [PTK=CCMP GTK=CCMP]
+Fri Dec  4 19:14:38 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-CONNECTED - Connection to [MAC_OMITTED] completed [id=2 id_str=]
+Fri Dec  4 19:14:38 2026 daemon.notice netifd: wwan (10559): udhcpc: started, v1.38.0
+Fri Dec  4 19:14:39 2026 daemon.notice netifd: wwan (10559): udhcpc: broadcasting discover
+Fri Dec  4 19:14:39 2026 kern.info kernel: [ 1052.521880] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Dec  4 19:14:39 2026 kern.info kernel: [ 1052.528448] br-lan: port 5(phy1-ap0) entered forwarding state
+Fri Dec  4 19:14:39 2026 daemon.notice netifd: Network device 'phy1-ap0' link is up
+Fri Dec  4 19:14:39 2026 daemon.notice netifd: wwan (10559): udhcpc: broadcasting select for 192.168.1.105, server 192.168.1.1
+Fri Dec  4 19:14:39 2026 daemon.notice netifd: wwan (10559): udhcpc: lease of 192.168.1.105 obtained from 192.168.1.1, lease time 43200
+Fri Dec  4 19:14:39 2026 daemon.notice netifd: Interface 'wwan' is now up
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using nameserver 192.168.1.1#53
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Dec  4 19:14:39 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Dec  4 19:14:40 2026 user.notice firewall: Reloading firewall due to ifup of wwan (phy1-sta0)
+Fri Dec  4 19:14:41 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:14:41 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:14:41 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:14:48 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:15:02 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:15:18 2026 daemon.notice hostapd: phy0-ap0: STA [MAC_OMITTED] IEEE 802.11: did not acknowledge authentication response
+Fri Dec  4 19:16:46 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-BEACON-LOSS
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: Network device 'phy1-sta0' link is down
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: Interface 'wwan' has link connectivity loss
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: wwan (10559): udhcpc: received SIGTERM
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: wwan (10559): udhcpc: unicasting a release of 192.168.1.105 to 192.168.1.1
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: wwan (10559): udhcpc: sending release
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: wwan (10559): udhcpc: entering released state
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: wwan (10559): Command failed: ubus call network.interface notify_proto { "action": 0, "link-up": false, "keep": false, "interface": "wwan" } (Permission denied)
+Fri Dec  4 19:16:46 2026 daemon.notice netifd: Interface 'wwan' is now down
+Fri Dec  4 19:16:47 2026 kern.info kernel: [ 1180.640185] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:16:47 2026 kern.info kernel: [ 1180.850184] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+Fri Dec  4 19:16:47 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-DISCONNECTED bssid=[MAC_OMITTED] reason=4 locally_generated=1
+Fri Dec  4 19:16:47 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Added BSSID [MAC_OMITTED] into ignore list, ignoring for 10 seconds
+Fri Dec  4 19:16:47 2026 daemon.warn dnsmasq[1]: no servers found in /tmp/resolv.conf.d/resolv.conf.auto, will retry
+Fri Dec  4 19:16:47 2026 daemon.notice netifd: Network device 'phy1-ap0' link is down
+Fri Dec  4 19:16:47 2026 kern.info kernel: [ 1181.200368] br-lan: port 5(phy1-ap0) entered disabled state
+Fri Dec  4 19:16:51 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.947651] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.957395] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.966471] phy1-sta0: authenticated
+Fri Dec  4 19:16:51 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.980409] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.989356] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=17 aid=2)
+Fri Dec  4 19:16:51 2026 kern.info kernel: [ 1184.998848] phy1-sta0: [MAC_OMITTED] denied association (code=17)
+Fri Dec  4 19:16:51 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-ASSOC-REJECT bssid=[MAC_OMITTED] status_code=17
+Fri Dec  4 19:16:51 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Deauth request to the driver failed
+Fri Dec  4 19:16:51 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Added BSSID [MAC_OMITTED] into ignore list, ignoring for 10 seconds
+Fri Dec  4 19:16:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Removed BSSID [MAC_OMITTED] from ignore list (clear)
+Fri Dec  4 19:16:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Removed BSSID [MAC_OMITTED] from ignore list (clear)
+Fri Dec  4 19:16:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: SME: Trying to authenticate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.165356] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.175127] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.310294] phy1-sta0: send auth to [MAC_OMITTED] (try 2/3)
+Fri Dec  4 19:16:55 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Trying to associate with [MAC_OMITTED] (SSID='[UPSTREAM_SSID]' freq=5180 MHz)
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.332984] phy1-sta0: authenticated
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.340565] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+Fri Dec  4 19:16:55 2026 kern.info kernel: [ 1189.349874] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+Fri Dec  4 19:16:56 2026 kern.info kernel: [ 1189.480543] phy1-sta0: associated
+Fri Dec  4 19:16:56 2026 kern.debug kernel: [ 1189.484719] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: Network device 'phy1-sta0' link is up
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: Interface 'wwan' has link connectivity
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: Interface 'wwan' is setting up now
+Fri Dec  4 19:16:56 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: Associated with [MAC_OMITTED]
+Fri Dec  4 19:16:56 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+Fri Dec  4 19:16:56 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: WPA: Key negotiation completed with [MAC_OMITTED] [PTK=CCMP GTK=CCMP]
+Fri Dec  4 19:16:56 2026 daemon.notice wpa_supplicant[1822]: phy1-sta0: CTRL-EVENT-CONNECTED - Connection to [MAC_OMITTED] completed [id=2 id_str=]
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: wwan (11584): udhcpc: started, v1.38.0
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: wwan (11584): udhcpc: broadcasting discover
+Fri Dec  4 19:16:56 2026 kern.info kernel: [ 1189.788696] br-lan: port 5(phy1-ap0) entered blocking state
+Fri Dec  4 19:16:56 2026 kern.info kernel: [ 1189.795152] br-lan: port 5(phy1-ap0) entered forwarding state
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: Network device 'phy1-ap0' link is up
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: wwan (11584): udhcpc: broadcasting select for 192.168.1.105, server 192.168.1.1
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: wwan (11584): udhcpc: lease of 192.168.1.105 obtained from 192.168.1.1, lease time 43200
+Fri Dec  4 19:16:56 2026 daemon.notice netifd: Interface 'wwan' is now up
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: reading /tmp/resolv.conf.d/resolv.conf.auto
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using nameserver 192.168.1.1#53
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for test
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for onion
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for localhost
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for local
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for invalid
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for bind
+Fri Dec  4 19:16:56 2026 daemon.info dnsmasq[1]: using only locally-known addresses for lan
+Fri Dec  4 19:16:57 2026 user.notice firewall: Reloading firewall due to ifup of wwan (phy1-sta0)
+Fri Dec  4 19:16:59 2026 user.notice r15-irq-affinity: eth0 IRQ 24 requested/effective CPU 1
+Fri Dec  4 19:16:59 2026 user.notice r15-irq-affinity: rtw89_pci IRQ 26 requested/effective CPU 2
+Fri Dec  4 19:16:59 2026 user.notice r15-irq-affinity: rtl8192fe IRQ 27 requested/effective CPU 3
+Fri Dec  4 19:16:59 2026 authpriv.info dropbear[11902]: Child connection from 192.168.10.122:65155
+Fri Dec  4 19:17:00 2026 authpriv.notice dropbear[11902]: Auth succeeded with blank password for 'root' from 192.168.10.122:65155
+Fri Dec  4 19:17:00 2026 authpriv.info dropbear[11902]: Exit (root) from <192.168.10.122:65155>: Disconnect received
+Fri Dec  4 19:17:48 2026 authpriv.info dropbear[12089]: Child connection from 192.168.10.122:65157
+Fri Dec  4 19:17:48 2026 authpriv.notice dropbear[12089]: Auth succeeded with blank password for 'root' from 192.168.10.122:65157
+Fri Dec  4 19:17:48 2026 authpriv.info dropbear[12089]: Exit (root) from <192.168.10.122:65157>: Disconnect received
+Fri Dec  4 19:17:48 2026 authpriv.info dropbear[12093]: Child connection from 192.168.10.122:65158
+Fri Dec  4 19:17:48 2026 daemon.warn odhcpd[2040]: No default route present, setting ra_lifetime to 0!
+Fri Dec  4 19:17:48 2026 authpriv.notice dropbear[12093]: Auth succeeded with blank password for 'root' from 192.168.10.122:65158
+Fri Dec  4 19:17:48 2026 authpriv.info dropbear[12093]: Exit (root) from <192.168.10.122:65158>: Disconnect received
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12097]: Child connection from 192.168.10.122:65159
+Fri Dec  4 19:17:49 2026 authpriv.notice dropbear[12097]: Auth succeeded with blank password for 'root' from 192.168.10.122:65159
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12097]: Exit (root) from <192.168.10.122:65159>: Disconnect received
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12099]: Child connection from 192.168.10.122:65160
+Fri Dec  4 19:17:49 2026 authpriv.notice dropbear[12099]: Auth succeeded with blank password for 'root' from 192.168.10.122:65160
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12099]: Exit (root) from <192.168.10.122:65160>: Disconnect received
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12101]: Child connection from 192.168.10.122:65161
+Fri Dec  4 19:17:49 2026 authpriv.notice dropbear[12101]: Auth succeeded with blank password for 'root' from 192.168.10.122:65161
+Fri Dec  4 19:17:49 2026 authpriv.info dropbear[12101]: Exit (root) from <192.168.10.122:65161>: Disconnect received
+Fri Dec  4 19:17:50 2026 authpriv.info dropbear[12126]: Child connection from 192.168.10.122:65162
+Fri Dec  4 19:17:51 2026 authpriv.notice dropbear[12126]: Auth succeeded with blank password for 'root' from 192.168.10.122:65162
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12126]: Exit (root) from <192.168.10.122:65162>: Disconnect received
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12130]: Child connection from 192.168.10.122:65163
+Fri Dec  4 19:17:51 2026 authpriv.notice dropbear[12130]: Auth succeeded with blank password for 'root' from 192.168.10.122:65163
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12130]: Exit (root) from <192.168.10.122:65163>: Disconnect received
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12132]: Child connection from 192.168.10.122:65164
+Fri Dec  4 19:17:51 2026 authpriv.notice dropbear[12132]: Auth succeeded with blank password for 'root' from 192.168.10.122:65164
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12132]: Exit (root) from <192.168.10.122:65164>: Disconnect received
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12136]: Child connection from 192.168.10.122:65165
+Fri Dec  4 19:17:51 2026 authpriv.notice dropbear[12136]: Auth succeeded with blank password for 'root' from 192.168.10.122:65165
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12136]: Exit (root) from <192.168.10.122:65165>: Disconnect received
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12140]: Child connection from 192.168.10.122:65166
+Fri Dec  4 19:17:51 2026 authpriv.notice dropbear[12140]: Auth succeeded with blank password for 'root' from 192.168.10.122:65166
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12140]: Exit (root) from <192.168.10.122:65166>: Disconnect received
+Fri Dec  4 19:17:51 2026 authpriv.info dropbear[12143]: Child connection from 192.168.10.122:65167
+Fri Dec  4 19:17:52 2026 authpriv.notice dropbear[12143]: Auth succeeded with blank password for 'root' from 192.168.10.122:65167
+Fri Dec  4 19:17:52 2026 authpriv.info dropbear[12143]: Exit (root) from <192.168.10.122:65167>: Disconnect received
+Fri Dec  4 19:17:52 2026 authpriv.info dropbear[12157]: Child connection from 192.168.10.122:65168
+Fri Dec  4 19:17:52 2026 authpriv.notice dropbear[12157]: Auth succeeded with blank password for 'root' from 192.168.10.122:65168
+Fri Dec  4 19:17:53 2026 authpriv.info dropbear[12157]: Exit (root) from <192.168.10.122:65168>: Disconnect received
+Fri Dec  4 19:17:53 2026 authpriv.info dropbear[12167]: Child connection from 192.168.10.122:65169
+Fri Dec  4 19:17:54 2026 authpriv.notice dropbear[12167]: Auth succeeded with blank password for 'root' from 192.168.10.122:65169
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12167]: Exit (root) from <192.168.10.122:65169>: Disconnect received
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12169]: Child connection from 192.168.10.122:65170
+Fri Dec  4 19:17:54 2026 authpriv.notice dropbear[12169]: Auth succeeded with blank password for 'root' from 192.168.10.122:65170
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12169]: Exit (root) from <192.168.10.122:65170>: Disconnect received
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12173]: Child connection from 192.168.10.122:65171
+Fri Dec  4 19:17:54 2026 authpriv.notice dropbear[12173]: Auth succeeded with blank password for 'root' from 192.168.10.122:65171
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12173]: Exit (root) from <192.168.10.122:65171>: Disconnect received
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12180]: Child connection from 192.168.10.122:65172
+Fri Dec  4 19:17:54 2026 authpriv.notice dropbear[12180]: Auth succeeded with blank password for 'root' from 192.168.10.122:65172
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12180]: Exit (root) from <192.168.10.122:65172>: Disconnect received
+Fri Dec  4 19:17:54 2026 authpriv.info dropbear[12184]: Child connection from 192.168.10.122:65173
+Fri Dec  4 19:17:55 2026 authpriv.notice dropbear[12184]: Auth succeeded with blank password for 'root' from 192.168.10.122:65173
+Fri Dec  4 19:17:55 2026 authpriv.info dropbear[12184]: Exit (root) from <192.168.10.122:65173>: Disconnect received
+Fri Dec  4 19:17:55 2026 authpriv.info dropbear[12190]: Child connection from 192.168.10.122:65174
+Fri Dec  4 19:17:55 2026 authpriv.notice dropbear[12190]: Auth succeeded with blank password for 'root' from 192.168.10.122:65174
+Fri Dec  4 19:17:56 2026 authpriv.info dropbear[12190]: Exit (root) from <192.168.10.122:65174>: Disconnect received
+Fri Dec  4 19:17:56 2026 authpriv.info dropbear[12223]: Child connection from 192.168.10.122:65175
+Fri Dec  4 19:17:56 2026 authpriv.notice dropbear[12223]: Auth succeeded with blank password for 'root' from 192.168.10.122:65175
+Fri Dec  4 19:17:56 2026 authpriv.info dropbear[12223]: Exit (root) from <192.168.10.122:65175>: Disconnect received
+Fri Dec  4 19:17:57 2026 authpriv.info dropbear[12226]: Child connection from 192.168.10.122:65176
+Fri Dec  4 19:17:57 2026 authpriv.notice dropbear[12226]: Auth succeeded with blank password for 'root' from 192.168.10.122:65176
+Fri Dec  4 19:17:57 2026 authpriv.info dropbear[12226]: Exit (root) from <192.168.10.122:65176>: Disconnect received
+Fri Dec  4 19:18:55 2026 authpriv.info dropbear[12477]: Child connection from 192.168.10.122:65215
+Fri Dec  4 19:18:55 2026 authpriv.notice dropbear[12477]: Auth succeeded with blank password for 'root' from 192.168.10.122:65215
+Fri Dec  4 19:18:55 2026 authpriv.info dropbear[12477]: Exit (root) from <192.168.10.122:65215>: Disconnect received
+Fri Dec  4 19:19:05 2026 authpriv.info dropbear[12522]: Child connection from 192.168.10.122:65222
+Fri Dec  4 19:19:06 2026 authpriv.notice dropbear[12522]: Auth succeeded with blank password for 'root' from 192.168.10.122:65222
+Fri Dec  4 19:19:06 2026 authpriv.info dropbear[12522]: Exit (root) from <192.168.10.122:65222>: Disconnect received
+Fri Dec  4 19:19:10 2026 authpriv.info dropbear[12526]: Child connection from 192.168.10.122:65223
+Fri Dec  4 19:19:10 2026 authpriv.notice dropbear[12526]: Auth succeeded with blank password for 'root' from 192.168.10.122:65223
+Fri Dec  4 19:19:10 2026 authpriv.info dropbear[12526]: Exit (root) from <192.168.10.122:65223>: Disconnect received
+Fri Dec  4 19:19:14 2026 authpriv.info dropbear[12550]: Child connection from 192.168.10.122:65225
+Fri Dec  4 19:19:14 2026 authpriv.info dropbear[12551]: Child connection from 192.168.10.122:65226
+Fri Dec  4 19:19:14 2026 authpriv.info dropbear[12552]: Child connection from 192.168.10.122:65227
+Fri Dec  4 19:19:14 2026 authpriv.info dropbear[12553]: Child connection from 192.168.10.122:65229
+Fri Dec  4 19:19:14 2026 authpriv.info dropbear[12554]: Child connection from 192.168.10.122:65228
+Fri Dec  4 19:19:15 2026 authpriv.info dropbear[12550]: Exit before auth from <192.168.10.122:65225>: Exited normally
+Fri Dec  4 19:19:15 2026 authpriv.info dropbear[12551]: Exit before auth from <192.168.10.122:65226>: Exited normally
+Fri Dec  4 19:19:15 2026 authpriv.info dropbear[12552]: Exit before auth from <192.168.10.122:65227>: Exited normally
+Fri Dec  4 19:19:15 2026 authpriv.info dropbear[12554]: Exit before auth from <192.168.10.122:65228>: Exited normally
+Fri Dec  4 19:19:15 2026 authpriv.info dropbear[12553]: Exit before auth from <192.168.10.122:65229>: Exited normally
+Fri Dec  4 19:19:16 2026 authpriv.info dropbear[12575]: Child connection from 192.168.10.122:65306
+Fri Dec  4 19:19:16 2026 authpriv.notice dropbear[12575]: Auth succeeded with blank password for 'root' from 192.168.10.122:65306
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12575]: Exit (root) from <192.168.10.122:65306>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12577]: Child connection from 192.168.10.122:65307
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12577]: Auth succeeded with blank password for 'root' from 192.168.10.122:65307
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12577]: Exit (root) from <192.168.10.122:65307>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12581]: Child connection from 192.168.10.122:65309
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12582]: Child connection from 192.168.10.122:65310
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12583]: Child connection from 192.168.10.122:65311
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12584]: Child connection from 192.168.10.122:65312
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12585]: Child connection from 192.168.10.122:65313
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12582]: Auth succeeded with blank password for 'root' from 192.168.10.122:65310
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12583]: Auth succeeded with blank password for 'root' from 192.168.10.122:65311
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12581]: Auth succeeded with blank password for 'root' from 192.168.10.122:65309
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12583]: Exit (root) from <192.168.10.122:65311>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12582]: Exit (root) from <192.168.10.122:65310>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12581]: Exit (root) from <192.168.10.122:65309>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12585]: Auth succeeded with blank password for 'root' from 192.168.10.122:65313
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12584]: Auth succeeded with blank password for 'root' from 192.168.10.122:65312
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12585]: Exit (root) from <192.168.10.122:65313>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12584]: Exit (root) from <192.168.10.122:65312>: Disconnect received
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12591]: Child connection from 192.168.10.122:65320
+Fri Dec  4 19:19:17 2026 authpriv.notice dropbear[12591]: Auth succeeded with blank password for 'root' from 192.168.10.122:65320
+Fri Dec  4 19:19:17 2026 authpriv.info dropbear[12591]: Exit (root) from <192.168.10.122:65320>: Disconnect received
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12596]: Child connection from 192.168.10.122:65321
+Fri Dec  4 19:19:18 2026 authpriv.notice dropbear[12596]: Auth succeeded with blank password for 'root' from 192.168.10.122:65321
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12596]: Exit (root) from <192.168.10.122:65321>: Disconnect received
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12598]: Child connection from 192.168.10.122:65322
+Fri Dec  4 19:19:18 2026 authpriv.notice dropbear[12598]: Auth succeeded with blank password for 'root' from 192.168.10.122:65322
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12598]: Exit (root) from <192.168.10.122:65322>: Disconnect received
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12602]: Child connection from 192.168.10.122:65323
+Fri Dec  4 19:19:18 2026 authpriv.notice dropbear[12602]: Auth succeeded with blank password for 'root' from 192.168.10.122:65323
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12602]: Exit (root) from <192.168.10.122:65323>: Disconnect received
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12604]: Child connection from 192.168.10.122:65324
+Fri Dec  4 19:19:18 2026 authpriv.notice dropbear[12604]: Auth succeeded with blank password for 'root' from 192.168.10.122:65324
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12604]: Exit (root) from <192.168.10.122:65324>: Disconnect received
+Fri Dec  4 19:19:18 2026 authpriv.info dropbear[12608]: Child connection from 192.168.10.122:65325
+Fri Dec  4 19:19:19 2026 authpriv.notice dropbear[12608]: Auth succeeded with blank password for 'root' from 192.168.10.122:65325
+Fri Dec  4 19:19:24 2026 authpriv.info dropbear[12608]: Exit (root) from <192.168.10.122:65325>: Disconnect received
+Fri Dec  4 19:19:24 2026 authpriv.info dropbear[12633]: Child connection from 192.168.10.122:65326
+Fri Dec  4 19:19:24 2026 authpriv.notice dropbear[12633]: Auth succeeded with blank password for 'root' from 192.168.10.122:65326
+Fri Dec  4 19:19:24 2026 authpriv.info dropbear[12633]: Exit (root) from <192.168.10.122:65326>: Disconnect received
+Fri Dec  4 19:19:39 2026 authpriv.info dropbear[12696]: Child connection from 192.168.10.122:65327
+Fri Dec  4 19:19:39 2026 authpriv.notice dropbear[12696]: Auth succeeded with blank password for 'root' from 192.168.10.122:65327
+Fri Dec  4 19:19:44 2026 authpriv.info dropbear[12696]: Exit (root) from <192.168.10.122:65327>: Disconnect received
+Fri Dec  4 19:19:44 2026 authpriv.info dropbear[12725]: Child connection from 192.168.10.122:65329
+Fri Dec  4 19:19:44 2026 authpriv.notice dropbear[12725]: Auth succeeded with blank password for 'root' from 192.168.10.122:65329
+Fri Dec  4 19:19:44 2026 authpriv.info dropbear[12725]: Exit (root) from <192.168.10.122:65329>: Disconnect received
+Fri Dec  4 19:19:44 2026 authpriv.info dropbear[12727]: Child connection from 192.168.10.122:65330
+Fri Dec  4 19:19:44 2026 authpriv.notice dropbear[12727]: Auth succeeded with blank password for 'root' from 192.168.10.122:65330

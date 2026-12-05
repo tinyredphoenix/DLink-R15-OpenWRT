@@ -4,7 +4,7 @@ stage0-traces/
 stage0-gpl-audit/
 stage0-logs/
 stage1-images/
-logs/
+/logs/
 local-private/
 *.bin
 *.tgz

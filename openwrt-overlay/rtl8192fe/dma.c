@@ -23,7 +23,7 @@ module_param(bench_mgmt_ack_on_reclaim, bool, 0644);
 MODULE_PARM_DESC(bench_mgmt_ack_on_reclaim,
 		 "Bench only: assume ACK for successful AP join responses on DMA reclaim");
 
-static bool rtl92fe_bench_assume_join_ack(const struct sk_buff *skb, u8 qid)
+static bool rtl92fe_bench_assume_join_ack(struct sk_buff *skb, u8 qid)
 {
 	const struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
 	const struct ieee80211_mgmt *mgmt = (const void *)skb->data;

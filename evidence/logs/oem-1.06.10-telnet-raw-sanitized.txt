@@ -1,0 +1,149 @@
+UTC_TIMESTAMP: 2026-12-04T16:52:14Z
+HOST_IFACE: en6 (192.168.0.122/24, 100baseTX <full-duplex>, active)
+ATSQ_STATUS: 200
+
+===SYS===
+Linux 4.4.140 #8 SMP Thu Aug 11 15:55:14 CST 2022 mips
+ 15:53:35 up 0 min,  load average: 2.42, 0.59, 0.19
+V4.0.0-220811 -- Thu 11 Aug 2022 03:54:52 PM CST
+
+===CMDLINE===
+console=ttyS0,115200 ubi.mtd=5 root=31:9 rootfs=squashfs mtdparts=spinand:1M(boot),128K@1M(env),128K(env2),512K(Config0),512K(Config1),126080K(ubi_device),128K(ODM)
+
+===SELECTORS===
+/usr/bin/fw_printenv
+/usr/bin/ubinfo
+/usr/bin/nanddump
+sw_commit=0
+sw_active=0
+sw_tryactive=2
+
+===MTD===
+dev:    size   erasesize  name
+mtd0: 00100000 00020000 "boot"
+mtd1: 00020000 00020000 "env"
+mtd2: 00020000 00020000 "env2"
+mtd3: 00080000 00020000 "Config0"
+mtd4: 00080000 00020000 "Config1"
+mtd5: 07b20000 00020000 "ubi_device"
+mtd6: 00020000 00020000 "ODM"
+mtd7: 07d80000 00020000 "all"
+mtd8: 00a0d000 0001f000 "ubi_k0"
+mtd9: 0231e000 0001f000 "ubi_r0"
+mtd10: 00a0d000 0001f000 "ubi_k1"
+mtd11: 0231e000 0001f000 "ubi_r1"
+mtd12: 00516000 0001f000 "ubi_Config"
+mtd13: 00307000 0001f000 "ubi_mydlink"
+mtd14: 00e0c000 0001f000 "ubi_app"
+
+===UBI_SYS===
+VOL:/sys/class/ubi/ubi0_1
+/sys/class/ubi/ubi0_1/name:ubi_k0
+/sys/class/ubi/ubi0_1/data_bytes:10539008
+/sys/class/ubi/ubi0_1/usable_eb_size:126976
+/sys/class/ubi/ubi0_1/reserved_ebs:83
+/sys/class/ubi/ubi0_1/type:dynamic
+/sys/class/ubi/ubi0_1/alignment:1
+/sys/class/ubi/ubi0_1/upd_marker:0
+/sys/class/ubi/ubi0_1/corrupted:0
+VOL:/sys/class/ubi/ubi0_2
+/sys/class/ubi/ubi0_2/name:ubi_r0
+/sys/class/ubi/ubi0_2/data_bytes:36823040
+/sys/class/ubi/ubi0_2/usable_eb_size:126976
+/sys/class/ubi/ubi0_2/reserved_ebs:290
+/sys/class/ubi/ubi0_2/type:dynamic
+/sys/class/ubi/ubi0_2/alignment:1
+/sys/class/ubi/ubi0_2/upd_marker:0
+/sys/class/ubi/ubi0_2/corrupted:0
+VOL:/sys/class/ubi/ubi0_3
+/sys/class/ubi/ubi0_3/name:ubi_k1
+/sys/class/ubi/ubi0_3/data_bytes:10539008
+/sys/class/ubi/ubi0_3/usable_eb_size:126976
+/sys/class/ubi/ubi0_3/reserved_ebs:83
+/sys/class/ubi/ubi0_3/type:dynamic
+/sys/class/ubi/ubi0_3/alignment:1
+/sys/class/ubi/ubi0_3/upd_marker:0
+/sys/class/ubi/ubi0_3/corrupted:0
+VOL:/sys/class/ubi/ubi0_4
+/sys/class/ubi/ubi0_4/name:ubi_r1
+/sys/class/ubi/ubi0_4/data_bytes:36823040
+/sys/class/ubi/ubi0_4/usable_eb_size:126976
+/sys/class/ubi/ubi0_4/reserved_ebs:290
+/sys/class/ubi/ubi0_4/type:dynamic
+/sys/class/ubi/ubi0_4/alignment:1
+/sys/class/ubi/ubi0_4/upd_marker:0
+/sys/class/ubi/ubi0_4/corrupted:0
+VOL:/sys/class/ubi/ubi0_5
+/sys/class/ubi/ubi0_5/name:ubi_Config
+/sys/class/ubi/ubi0_5/data_bytes:5332992
+/sys/class/ubi/ubi0_5/usable_eb_size:126976
+/sys/class/ubi/ubi0_5/reserved_ebs:42
+/sys/class/ubi/ubi0_5/type:dynamic
+/sys/class/ubi/ubi0_5/alignment:1
+/sys/class/ubi/ubi0_5/upd_marker:0
+/sys/class/ubi/ubi0_5/corrupted:0
+VOL:/sys/class/ubi/ubi0_6
+/sys/class/ubi/ubi0_6/name:ubi_mydlink
+/sys/class/ubi/ubi0_6/data_bytes:3174400
+/sys/class/ubi/ubi0_6/usable_eb_size:126976
+/sys/class/ubi/ubi0_6/reserved_ebs:25
+/sys/class/ubi/ubi0_6/type:dynamic
+/sys/class/ubi/ubi0_6/alignment:1
+/sys/class/ubi/ubi0_6/upd_marker:0
+/sys/class/ubi/ubi0_6/corrupted:0
+VOL:/sys/class/ubi/ubi0_7
+/sys/class/ubi/ubi0_7/name:ubi_app
+/sys/class/ubi/ubi0_7/data_bytes:14729216
+/sys/class/ubi/ubi0_7/usable_eb_size:126976
+/sys/class/ubi/ubi0_7/reserved_ebs:116
+/sys/class/ubi/ubi0_7/type:dynamic
+/sys/class/ubi/ubi0_7/alignment:1
+/sys/class/ubi/ubi0_7/upd_marker:0
+/sys/class/ubi/ubi0_7/corrupted:0
+
+===UBINFO===
+UBI version:                    1
+Count of UBI devices:           1
+UBI control device major/minor: 10:58
+Present UBI devices:            ubi0
+
+ubi0
+Volumes count:                           7
+Logical eraseblock size:                 126976 bytes, 124.0 KiB
+Total amount of logical eraseblocks:     985 (125071360 bytes, 119.3 MiB)
+Amount of available logical eraseblocks: 32 (4063232 bytes, 3.9 MiB)
+Maximum count of volumes                 128
+Count of bad physical eraseblocks:       0
+Count of reserved physical eraseblocks:  20
+Current maximum erase counter value:     90
+Minimum input/output unit size:          2048 bytes
+Character device major/minor:            254:0
+Present volumes:                         1, 2, 3, 4, 5, 6, 7
+
+===MOUNTS_CONFIG===
+/dev/root on / type squashfs (ro,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=122128k,nr_inodes=30532,mode=755)
+etcramfs on /etc type ramfs (rw,relatime)
+proc on /proc type proc (rw,relatime)
+sysfs on /sys type sysfs (rw,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,relatime)
+devpts on /dev/pts type devtmpfs (rw,relatime,mode=600)
+ramfs on /var type ramfs (rw,relatime)
+ubi0:ubi_Config on /var/config type ubifs (rw,relatime)
+ubi0:ubi_app on /var/app type ubifs (rw,relatime)
+-rw-r--r--    1 root     root         94344 Jan  1  1970 /var/config/config_hs.xml
+
+===PORTS===
+WAN PORT 5, CPU PORT 9
+Port0 => ifname:eth0.5 , dev:eth0.5(0x8ff83800) , status:0 
+Port1 => ifname:eth0.4 , dev:eth0.4(0x8ff80800) , status:0 
+Port2 => ifname:eth0.3 , dev:eth0.3(0x8ff7d800) , status:1 
+Port3 => ifname:eth0.2 , dev:eth0.2(0x8ff79800) , status:0 
+Port4 => ifname:eth0.6 , dev:eth0.6(0x8ff87800) , status:0 
+Port5 => ifname:nas0 , dev:nas0(0x8ff92800) , status:0 
+Port6 => ifname:eth0.8 , dev:eth0.8(0x8ff8e800) , status:0 
+Port7 => ifname:eth0.9 , dev:eth0.9(0x8ff90800) , status:0 
+Port8 => ifname:ifprobe , dev:ifprobe(0x8ff97800) , status:0 
+Port9 => ifname: , dev:(null)(0x  (null)) , status:0 
+Port10 => ifname: , dev:(null)(0x  (null)) , status:0 

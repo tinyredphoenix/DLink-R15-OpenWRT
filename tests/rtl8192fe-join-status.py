@@ -26,10 +26,11 @@ typedef uint16_t __le16;
 #define ieee80211_is_auth(x) ((x) == 0xb0)
 #define ieee80211_is_assoc_resp(x) ((x) == 0x10)
 #define ieee80211_is_reassoc_resp(x) ((x) == 0x30)
-#define IEEE80211_SKB_CB(skb) (&(skb)->info)
+#define IEEE80211_SKB_CB(skb) ieee80211_skb_cb(skb)
 static bool bench_mgmt_ack_on_reclaim;
 struct ieee80211_tx_info { unsigned int flags; };
 struct sk_buff { const void *data; size_t len; struct ieee80211_tx_info info; };
+static struct ieee80211_tx_info *ieee80211_skb_cb(struct sk_buff *skb) { return &skb->info; }
 struct ieee80211_mgmt {
     __le16 frame_control, duration;
     u8 da[6], sa[6], bssid[6];

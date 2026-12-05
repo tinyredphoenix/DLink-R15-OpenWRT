@@ -1,0 +1,480 @@
+[    0.000000] Linux version 6.18.64 (runner@runnervmdxvd2) (mips-openwrt-linux-musl-gcc (OpenWrt GCC 15.3.0 toolchain-e27d4eccb3) 15.3.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Fri Nov 27 20:24:26 2026
+[    0.000000] printk: legacy bootconsole [early0] enabled
+[    0.000000] CPU0 revision is: 0001a120 (MIPS interAptiv (multi))
+[    0.000000] Realtek RTL9607C subtype 1A rev A (6537) SoC with 256 MB
+[    0.000000] Adding initrd info from environment
+[    0.000000] MIPS: machine is D-Link R15 A1
+[    0.000000] earlycon: ns16550a0 at MMIO 0x18002000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+[    0.000000] Initrd not found or empty - disabling initrd
+[    0.000000] OF: reserved mem: 0x0e000000..0x0e0fffff (1024 KiB) map non-reusable ramoops@e000000
+[    0.000000] VPE topology {2,2} total 4
+[    0.000000] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.000000] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+[    0.000000] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000] percpu: Embedded 12 pages/cpu s18896 r8192 d22064 u49152
+[    0.000000] pcpu-alloc: s18896 r8192 d22064 u49152 alloc=12*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Kernel command line: earlycon ubi.mtd=ubi_device ubi.block=0,ubi_r0 root=/dev/ubiblock0_2 oops=panic panic=3
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Writing ErrCtl register=00000000
+[    0.000000] Readback ErrCtl register=00000000
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 256
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.000000] rtl83xx-clk: initialized, CPU 900 MHz, MEM 600 MHz (16 Bit DDR3), LXB 200 MHz
+[    0.000000] No 'frequency' property in DT, using default.
+[    0.000000] clocksource: realtek_otto_timer: mask: 0xfffffff max_cycles: 0xfffffff, max_idle_ns: 38225208801 ns
+[    0.000003] sched_clock: 28 bits at 3125kHz, resolution 320ns, wraps every 42949672800ns
+[    0.009374] Calibrating delay loop... 597.60 BogoMIPS (lpj=2988032)
+[    0.076040] pid_max: default: 32768 minimum: 301
+[    0.091522] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.099755] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.126255] rcu: Hierarchical SRCU implementation.
+[    0.131709] rcu: 	Max phase no-delay instances is 1000.
+[    0.139398] smp: Bringing up secondary CPUs ...
+[    0.145872] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.145913] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+[    0.145927] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+[    0.146043] CPU1 revision is: 0001a120 (MIPS interAptiv (multi))
+[    0.168375] Counter synchronization [CPU#0 -> CPU#1]: passed
+[    0.206873] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.206917] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+[    0.206931] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+[    0.207005] CPU2 revision is: 0001a120 (MIPS interAptiv (multi))
+[    0.237989] Counter synchronization [CPU#0 -> CPU#2]: passed
+[    0.275511] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.275545] Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+[    0.275559] MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+[    0.275645] CPU3 revision is: 0001a120 (MIPS interAptiv (multi))
+[    0.309096] Counter synchronization [CPU#0 -> CPU#3]: passed
+[    0.345076] smp: Brought up 1 node, 4 CPUs
+[    0.351919] Memory: 243848K/262144K available (8932K kernel code, 658K rwdata, 1948K rodata, 1320K init, 245K bss, 16916K reserved, 0K cma-reserved, 0K highmem)
+[    0.373619] posixtimers hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.382175] futex hash table entries: 1024 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.398103] pinctrl core: initialized pinctrl subsystem
+[    0.407391] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.414939] thermal_sys: Registered thermal governor 'step_wise'
+[    0.415356] FPU Affinity set after 11940 emulations
+[    0.480498] printk: legacy console [ramoops0] enabled
+[    0.499206] pstore: Registered ramoops as persistent store backend
+[    0.506336] ramoops: using 0x100000@0xe000000, ecc: 16
+[    0.540761] clocksource: Switched to clocksource realtek_otto_timer
+[    0.558234] NET: Registered PF_INET protocol family
+[    0.564199] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.574341] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.583898] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.592824] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.601680] TCP bind hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.609919] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.618127] MPTCP token hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.626955] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.634593] UDP-Lite hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.643999] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.650539] PCI: CLS 0 bytes, default 32
+[    0.658084] workingset: timestamp_bits=14 max_order=16 bucket_order=2
+[    0.668781] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.675599] jffs2: version 2.2 (NAND) (SUMMARY) (ZLIB) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.700360] realtek-pcie 18b20000.pcie: host bridge /pcie@18b20000 ranges:
+[    0.708342] realtek-pcie 18b20000.pcie:      MEM 0x001a000000..0x001affffff -> 0x001a000000
+[    0.717973] realtek-pcie 18b20000.pcie:       IO 0x0018e00000..0x0018e0ffff -> 0x0000000000
+[    0.727836] realtek-pcie 18b00000.pcie: host bridge /pcie@18b00000 ranges:
+[    0.735728] realtek-pcie 18b00000.pcie:      MEM 0x0019000000..0x0019ffffff -> 0x0019000000
+[    0.745306] realtek-pcie 18b00000.pcie:       IO 0x0018c00000..0x0018c0ffff -> 0x0000000000
+[    0.756919] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    0.800282] brd: module loaded
+[    0.824373] rtl960x-gmac 18012000.ethernet eth0: RTL960X GMAC [mem 0x18012000-0x18013fff] irq 24
+[    0.834890] i2c_dev: i2c /dev entries driver
+[    0.848702] NET: Registered PF_INET6 protocol family
+[    0.858692] Segment Routing with IPv6
+[    0.863349] In-situ OAM (IOAM) with IPv6
+[    0.868021] NET: Registered PF_PACKET protocol family
+[    0.874547] 8021q: 802.1Q VLAN Support v1.8
+[    0.935890] realtek-pcie 18b20000.pcie: host bridge /pcie@18b20000 ranges:
+[    0.943910] realtek-pcie 18b20000.pcie:      MEM 0x001a000000..0x001affffff -> 0x001a000000
+[    0.953581] realtek-pcie 18b20000.pcie:       IO 0x0018e00000..0x0018e0ffff -> 0x0000000000
+[    1.212777] realtek-pcie 18b20000.pcie: link up, 5.0 GT/s PCIe
+[    1.219814] realtek-pcie 18b20000.pcie: PCI host bridge to bus 0000:00
+[    1.227423] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.233728] pci_bus 0000:00: root bus resource [mem 0x1a000000-0x1affffff]
+[    1.241650] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    1.248822] pci 0000:00:00.0: [10ec:8196] type 01 class 0x060400 PCIe Root Port
+[    1.257139] pci 0000:00:00.0: PCI bridge to [bus 00]
+[    1.262941] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    1.269866] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.277671] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+[    1.285993] pci 0000:00:00.0: supports D1
+[    1.290763] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    1.297711] pci 0000:00:01.0: [10ec:8852] type 00 class 0x028000 PCIe Endpoint
+[    1.306127] pci 0000:00:01.0: BAR 0 [io  0x0000-0x00ff]
+[    1.312135] pci 0000:00:01.0: BAR 2 [mem 0x00000000-0x000fffff 64bit]
+[    1.319663] pci 0000:00:01.0: supports D1 D2
+[    1.324586] pci 0000:00:01.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    1.334123] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.343705] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    1.349704] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.357345] pci 0000:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff pref] to [bus 01] (unused)
+[    1.368470] pci 0000:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff] to [bus 01] (unused)
+[    1.379034] pci 0000:00:01.0: BAR 2 [mem 0x1a000000-0x1a0fffff 64bit]: assigned
+[    1.387459] pci 0000:00:00.0: bridge window [io  0x0000-0x0fff]: assigned
+[    1.395287] pci 0000:00:01.0: BAR 0 [io  0x1000-0x10ff]: assigned
+[    1.402244] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    1.408009] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    1.414949] pci_bus 0000:00: resource 4 [mem 0x1a000000-0x1affffff]
+[    1.422191] pci_bus 0000:00: resource 5 [io  0x0000-0xffff]
+[    1.428537] pci_bus 0000:01: resource 0 [io  0x0000-0x0fff]
+[    1.434992] pci_bus 0000:01: resource 1 [mem 0x00000000-0x000fffff disabled]
+[    1.443021] pci_bus 0000:01: resource 2 [mem 0x00000000-0x000fffff pref disabled]
+[    1.452801] realtek-pcie 18b00000.pcie: host bridge /pcie@18b00000 ranges:
+[    1.460944] realtek-pcie 18b00000.pcie:      MEM 0x0019000000..0x0019ffffff -> 0x0019000000
+[    1.470507] realtek-pcie 18b00000.pcie:       IO 0x0018c00000..0x0018c0ffff -> 0x0000000000
+[    1.732760] realtek-pcie 18b00000.pcie: link up, 2.5 GT/s PCIe
+[    1.739780] realtek-pcie 18b00000.pcie: PCI host bridge to bus 0001:00
+[    1.747243] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    1.753623] pci_bus 0001:00: root bus resource [mem 0x19000000-0x19ffffff]
+[    1.761443] pci_bus 0001:00: root bus resource [io  0x10000-0x1ffff] (bus address [0x0000-0xffff])
+[    1.771740] pci 0001:00:00.0: [10ec:8196] type 01 class 0x060400 PCIe Root Port
+[    1.780131] pci 0001:00:00.0: PCI bridge to [bus 00]
+[    1.785823] pci 0001:00:00.0:   bridge window [io  0x10000-0x10fff]
+[    1.793056] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.800777] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff pref]
+[    1.809122] pci 0001:00:00.0: supports D1
+[    1.813729] pci 0001:00:00.0: PME# supported from D0 D1 D3hot
+[    1.820905] pci 0001:00:01.0: [10ec:818c] type 00 class 0x028000 PCIe Endpoint
+[    1.829241] pci 0001:00:01.0: BAR 0 [io  0x10000-0x100ff]
+[    1.835545] pci 0001:00:01.0: BAR 2 [mem 0x00000000-0x0000ffff 64bit]
+[    1.843131] pci 0001:00:01.0: supports D1 D2
+[    1.848016] pci 0001:00:01.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    1.857502] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.867017] pci 0001:00:00.0: PCI bridge to [bus 01-ff]
+[    1.873183] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.880765] pci 0001:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff pref] to [bus 01] (unused)
+[    1.891881] pci 0001:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff] to [bus 01] (unused)
+[    1.902539] pci 0001:00:01.0: BAR 2 [mem 0x19000000-0x1900ffff 64bit]: assigned
+[    1.910961] pci 0001:00:00.0: bridge window [io  0x10000-0x10fff]: assigned
+[    1.918857] pci 0001:00:01.0: BAR 0 [io  0x11000-0x110ff]: assigned
+[    1.926086] pci 0001:00:00.0: PCI bridge to [bus 01]
+[    1.931772] pci 0001:00:00.0:   bridge window [io  0x10000-0x10fff]
+[    1.938989] pci_bus 0001:00: resource 4 [mem 0x19000000-0x19ffffff]
+[    1.946113] pci_bus 0001:00: resource 5 [io  0x10000-0x1ffff]
+[    1.952771] pci_bus 0001:01: resource 0 [io  0x10000-0x10fff]
+[    1.959309] pci_bus 0001:01: resource 1 [mem 0x00000000-0x000fffff disabled]
+[    1.967408] pci_bus 0001:01: resource 2 [mem 0x00000000-0x000fffff pref disabled]
+[    1.977648] printk: legacy console [ttyS0] disabled
+[    1.983963] 18002000.uart: ttyS0 at MMIO 0x18002000 (irq = 28, base_baud = 12500000) is a 16550A
+[    1.994150] printk: legacy console [ttyS0] enabled
+[    2.005010] printk: legacy bootconsole [early0] disabled
+[    2.017398] printk: legacy bootconsole [ns16550a0] disabled
+[    2.032895] spi-nand spi0.0: Macronix SPI NAND was found.
+[    2.039173] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    2.048815] 7 fixed-partitions partitions found on MTD device spi0.0
+[    2.056217] Creating 7 MTD partitions on "spi0.0":
+[    2.061711] 0x000000000000-0x000000100000 : "boot"
+[    2.069286] 0x000000100000-0x000000120000 : "u-boot-env"
+[    2.076572] 0x000000120000-0x000000140000 : "u-boot-env2"
+[    2.084827] 0x000000140000-0x0000001c0000 : "Config0"
+[    2.092174] 0x0000001c0000-0x000000240000 : "Config1"
+[    2.100900] 0x000000240000-0x000007d60000 : "ubi_device"
+[    2.208700] 0x000007d60000-0x000007d80000 : "ODM"
+[    2.241176] rtl960x-switch 1b000000.ethernet-switch: configuring for fixed/internal link mode
+[    2.251617] rtl960x-switch 1b000000.ethernet-switch: Link is Up - 1Gbps/Full - flow control off
+[    2.260932] rtl960x-switch 1b000000.ethernet-switch lan3 (uninitialized): PHY [realtek-mdio-int:00] driver [Generic PHY] (irq=POLL)
+[    2.278251] rtl960x-switch 1b000000.ethernet-switch lan2 (uninitialized): PHY [realtek-mdio-int:01] driver [Generic PHY] (irq=POLL)
+[    2.294563] rtl960x-switch 1b000000.ethernet-switch lan1 (uninitialized): PHY [realtek-mdio-int:02] driver [Generic PHY] (irq=POLL)
+[    2.312063] rtl960x-switch 1b000000.ethernet-switch wan (uninitialized): PHY [realtek-mdio-int:03] driver [Generic PHY] (irq=POLL)
+[    2.327100] rtl960x-gmac 18012000.ethernet eth0: entered promiscuous mode
+[    2.335212] DSA: tree 0 setup
+[    2.340374] ubi0: attaching mtd5
+[    3.270806] random: crng init done
+[    3.299882] ubi0: scanning is finished
+[    3.353580] ubi0: attached mtd5 (name "ubi_device", size 123 MiB)
+[    3.360867] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    3.368683] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    3.376510] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    3.384421] ubi0: good PEBs: 985, bad PEBs: 0, corrupted PEBs: 0
+[    3.391365] ubi0: user volume: 8, internal volumes: 1, max. volumes count: 128
+[    3.399634] ubi0: max/mean erase counter: 90/16, WL threshold: 4096, image sequence number: 356528624
+[    3.410055] ubi0: available PEBs: 0, total reserved PEBs: 985, PEBs reserved for bad PEB handling: 20
+[    3.420643] ubi0: background thread "ubi_bgt0d" started, PID 471
+[    3.422082] block ubiblock0_2: created from ubi0:2(ubi_r0)
+[    3.434386] clk: Disabling unused clocks
+[    3.439627] check access for rdinit=/init failed: -2, ignoring
+[    3.453042] VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+[    3.467376] Freeing unused kernel image (initmem) memory: 1320K
+[    3.474164] This architecture does not have kernel memory protection.
+[    3.481608] Run /sbin/init as init process
+[    3.486283]   with arguments:
+[    3.489697]     /sbin/init
+[    3.492951]   with environment:
+[    3.496561]     HOME=/
+[    3.499296]     TERM=linux
+[    4.166002] init: Console is alive
+[    4.170506] init: - watchdog -
+[    5.257486] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[    5.318743] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[    5.331260] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[    5.347307] init: - preinit -
+[    6.464670] rtl960x-gmac 18012000.ethernet eth0: datapath up (RX ring 1024, TX ring 2048)
+[    6.499363] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+[    6.515715] br-preinit: port 1(lan1) entered blocking state
+[    6.522245] br-preinit: port 1(lan1) entered disabled state
+[    6.528740] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+[    6.537487] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+[    6.545901] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+[    6.575703] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+[    6.592003] br-preinit: port 2(lan2) entered blocking state
+[    6.598488] br-preinit: port 2(lan2) entered disabled state
+[    6.604935] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+[    6.614213] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+[    6.643768] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+[    6.659849] br-preinit: port 3(lan3) entered blocking state
+[    6.666409] br-preinit: port 3(lan3) entered disabled state
+[    6.672855] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+[    6.682152] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+[    8.560915] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+[    8.571936] br-preinit: port 1(lan1) entered blocking state
+[    8.578294] br-preinit: port 1(lan1) entered forwarding state
+[   17.043801] rtl960x-switch 1b000000.ethernet-switch lan3: left allmulticast mode
+[   17.052273] rtl960x-switch 1b000000.ethernet-switch lan3: left promiscuous mode
+[   17.060955] br-preinit: port 3(lan3) entered disabled state
+[   17.068228] rtl960x-switch 1b000000.ethernet-switch lan2: left allmulticast mode
+[   17.076815] rtl960x-switch 1b000000.ethernet-switch lan2: left promiscuous mode
+[   17.085430] br-preinit: port 2(lan2) entered disabled state
+[   17.092745] rtl960x-switch 1b000000.ethernet-switch lan1: left allmulticast mode
+[   17.101339] rtl960x-gmac 18012000.ethernet eth0: left allmulticast mode
+[   17.108841] rtl960x-switch 1b000000.ethernet-switch lan1: left promiscuous mode
+[   17.117424] br-preinit: port 1(lan1) entered disabled state
+[   17.249656] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Down
+[   17.477153] UBIFS (ubi0:0): Mounting in unauthenticated mode
+[   17.484155] UBIFS (ubi0:0): background thread "ubifs_bgt0_0" started, PID 641
+[   17.545616] UBIFS (ubi0:0): recovery needed
+[   17.756524] UBIFS (ubi0:0): recovery completed
+[   17.761859] UBIFS (ubi0:0): UBIFS: mounted UBI device 0, volume 0, name "rootfs_data"
+[   17.770867] UBIFS (ubi0:0): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   17.782169] UBIFS (ubi0:0): FS size: 40505344 bytes (38 MiB, 319 LEBs), max 329 LEBs, journal size 2031616 bytes (1 MiB, 16 LEBs)
+[   17.795413] UBIFS (ubi0:0): reserved for root: 1913167 bytes (1868 KiB)
+[   17.802935] UBIFS (ubi0:0): media format: w5/r0 (latest is w5/r0), UUID 10EB3578-8F91-4BE0-9586-1C3DB08C1C0A, small LPT model
+[   17.817453] mount_root: overlay filesystem has not been fully initialized yet
+[   17.826799] mount_root: switching to ubifs overlay
+[   17.846814] urandom-seed: Seed file not found (/etc/urandom.seed)
+[   18.809449] mtdblock: MTD device 'ODM' is NAND, please consider using UBI block devices instead.
+[   20.296027] UBIFS (ubi0:5): Mounting in unauthenticated mode
+[   20.408734] UBIFS (ubi0:5): UBIFS: mounted UBI device 0, volume 5, name "ubi_Config", R/O mode
+[   20.418700] UBIFS (ubi0:5): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   20.430020] UBIFS (ubi0:5): FS size: 4063232 bytes (3 MiB, 32 LEBs), max 42 LEBs, journal size 1015809 bytes (0 MiB, 6 LEBs)
+[   20.442797] UBIFS (ubi0:5): reserved for root: 191915 bytes (187 KiB)
+[   20.450098] UBIFS (ubi0:5): media format: w4/r0 (latest is w5/r0), UUID E0C56B7C-8E61-473D-B851-479ABFF16FD4, small LPT model
+[   20.623369] UBIFS (ubi0:5): un-mount UBI device 0
+[   20.673406] procd: - early -
+[   20.677124] procd: - watchdog -
+[   21.382774] procd: - watchdog -
+[   21.387625] procd: - ubus -
+[   21.559402] procd: - init -
+[   23.007036] kmodloader: loading kernel modules from /etc/modules.d/*
+[   23.695039] urngd: v1.0.2 started.
+[   23.994906] GACT probability on
+[   24.001070] Mirror/redirect action on
+[   24.021202] u32 classifier
+[   24.024603]     input device check on
+[   24.028860]     Actions configured
+[   24.069115] Loading modules backported from Linux version v7.2-0-g8d3ae59288f1
+[   24.077673] Backport generated by backports.git v5.15.58-1-198-g2580fa90cb79
+[   24.109751] r15-efuse-nvmem r15-8852ae-cal: registered 1536-byte NVMEM from rtw89/r15-8852ae-efuse.bin (both TSSI paths present)
+[   24.409142] PPP generic driver version 2.4.2
+[   24.418384] NET: Registered PF_PPPOX protocol family
+[   24.430112] rtl8192fe 0001:00:01.0: enabling device (0000 -> 0003)
+[   24.441365] ieee80211 phy0: Selected rate control algorithm 'minstrel_ht'
+[   24.450053] rtl8192fe 0001:00:01.0: registered rtl8192fe mac80211 radio (mac=[MAC_OMITTED])
+[   24.617429] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[   24.626683] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[   24.699342] rtw89_8852ae 0000:00:01.0: Direct firmware load for rtw89/rtw8852a_fw-1.bin failed with error -2
+[   24.710667] rtw89_8852ae 0000:00:01.0: Falling back to sysfs fallback for: rtw89/rtw8852a_fw-1.bin
+[   25.338725] rtw89_8852ae 0000:00:01.0: loaded firmware rtw89/rtw8852a_fw.bin
+[   25.348704] rtw89_8852ae 0000:00:01.0: enabling device (0000 -> 0003)
+[   25.382849] rtw89_8852ae 0000:00:01.0: Firmware version 0.13.36.2 (52acc807), cmd version 0, type 1
+[   25.393250] rtw89_8852ae 0000:00:01.0: Firmware version 0.13.36.2 (52acc807), cmd version 0, type 3
+[   25.420550] rtw89_8852ae 0000:00:01.0: R15 NVMEM calibration applied, TSSI coverage A=14/14 B=13/14
+[   25.433715] rtw89_8852ae 0000:00:01.0: chip info CID: 0, CV: 1, AID: 0, ACV: 0, RFE: 50
+[   25.446002] rtw89_8852ae 0000:00:01.0: rfkill hardware state changed to enable
+[   25.457993] kmodloader: done loading kernel modules from /etc/modules.d/*
+[   46.369995] rtl960x-gmac 18012000.ethernet eth0: datapath up (RX ring 1024, TX ring 2048)
+[   46.387977] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+[   46.400909] br-lan: port 1(lan1) entered blocking state
+[   46.407183] br-lan: port 1(lan1) entered disabled state
+[   46.413890] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+[   46.423156] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+[   46.432614] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+[   46.492604] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+[   46.505143] br-lan: port 2(lan2) entered blocking state
+[   46.511710] br-lan: port 2(lan2) entered disabled state
+[   46.517924] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+[   46.527825] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+[   46.555216] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+[   46.567497] br-lan: port 3(lan3) entered blocking state
+[   46.573995] br-lan: port 3(lan3) entered disabled state
+[   46.580169] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+[   46.590259] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+[   46.625605] rtl960x-switch 1b000000.ethernet-switch wan: configuring for phy/internal link mode
+[   47.499591] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+[   47.511278] br-lan: port 1(lan1) entered blocking state
+[   47.517650] br-lan: port 1(lan1) entered forwarding state
+[  150.053075] rtl8192fe 0001:00:01.0: loaded rtlwifi/r15-8192fe-cal.bin (RFE=3 ther=34 xcap=33 tx2path=1)
+[  150.228674] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=20 ms)
+[  150.851040] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x107/0x5 RX0=0xf8/0x3f7 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050107 0xc88=0x403a00ff
+[  150.865930] rtl8192fe 0001:00:01.0: PHY init done ch=6 RF_A_18=0x03c06 RF_B_18=0x03c06
+[  150.875270] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=6)
+[  152.855962] rtl8192fe 0001:00:01.0: stopped irq=23 rx_ok=12 tx_dma_reclaimed=11 bcn_ok=0 tag_err=0
+[  167.295351] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=15 ms)
+[  168.050821] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x106/0x5 RX0=0xf7/0x3f6 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050106 0xc88=0x403a00ff
+[  168.065587] rtl8192fe 0001:00:01.0: PHY init done ch=1 RF_A_18=0x03c01 RF_B_18=0x03c01
+[  168.074761] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=1)
+[  170.065856] rtl8192fe 0001:00:01.0: stopped irq=45 rx_ok=23 tx_dma_reclaimed=22 bcn_ok=0 tag_err=0
+[  246.309201] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[  246.318960] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[  246.327978] phy1-sta0: authenticated
+[  246.340933] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[  246.349693] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=17 aid=2)
+[  246.359166] phy1-sta0: [MAC_OMITTED] denied association (code=17)
+[  246.530467] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[  246.540216] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[  246.548815] phy1-sta0: authenticated
+[  246.560937] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[  246.690762] phy1-sta0: associate with [MAC_OMITTED] (try 2/3)
+[  246.723208] phy1-sta0: associate with [MAC_OMITTED] (try 3/3)
+[  246.752489] phy1-sta0: association with [MAC_OMITTED] timed out
+[  249.596520] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[  249.606255] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[  249.614795] phy1-sta0: authenticated
+[  249.630886] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[  249.640054] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+[  249.781036] phy1-sta0: associated
+[  249.785175] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+[  351.757121] br-lan: port 1(lan1) entered disabled state
+[  351.769207] rtl960x-switch 1b000000.ethernet-switch lan1: left allmulticast mode
+[  351.778006] rtl960x-switch 1b000000.ethernet-switch lan1: left promiscuous mode
+[  351.787169] br-lan: port 1(lan1) entered disabled state
+[  351.795766] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Down
+[  351.805702] rtl960x-switch 1b000000.ethernet-switch lan2: left allmulticast mode
+[  351.814564] rtl960x-switch 1b000000.ethernet-switch lan2: left promiscuous mode
+[  351.823750] br-lan: port 2(lan2) entered disabled state
+[  351.851184] rtl960x-switch 1b000000.ethernet-switch lan3: left allmulticast mode
+[  351.859616] rtl960x-gmac 18012000.ethernet eth0: left allmulticast mode
+[  351.867484] rtl960x-switch 1b000000.ethernet-switch lan3: left promiscuous mode
+[  351.876462] br-lan: port 3(lan3) entered disabled state
+[  351.978568] rtl960x-switch 1b000000.ethernet-switch lan1: configuring for phy/internal link mode
+[  351.991262] br-lan: port 1(lan1) entered blocking state
+[  351.997375] br-lan: port 1(lan1) entered disabled state
+[  352.003859] rtl960x-switch 1b000000.ethernet-switch lan1: entered allmulticast mode
+[  352.012792] rtl960x-gmac 18012000.ethernet eth0: entered allmulticast mode
+[  352.022477] rtl960x-switch 1b000000.ethernet-switch lan1: entered promiscuous mode
+[  352.041470] rtl960x-switch 1b000000.ethernet-switch lan2: configuring for phy/internal link mode
+[  352.054600] br-lan: port 2(lan2) entered blocking state
+[  352.061033] br-lan: port 2(lan2) entered disabled state
+[  352.067133] rtl960x-switch 1b000000.ethernet-switch lan2: entered allmulticast mode
+[  352.077447] rtl960x-switch 1b000000.ethernet-switch lan2: entered promiscuous mode
+[  352.090383] rtl960x-switch 1b000000.ethernet-switch lan3: configuring for phy/internal link mode
+[  352.102466] br-lan: port 3(lan3) entered blocking state
+[  352.108482] br-lan: port 3(lan3) entered disabled state
+[  352.114783] rtl960x-switch 1b000000.ethernet-switch lan3: entered allmulticast mode
+[  352.124924] rtl960x-switch 1b000000.ethernet-switch lan3: entered promiscuous mode
+[  353.237112] rtl8192fe 0001:00:01.0: FW rtlwifi/rtl8192fufw.bin v7.3 loaded (31136 B, boot=10 ms)
+[  353.871719] rtl8192fe 0001:00:01.0: IQK cand=0 ok=1 TX0=0x107/0x5 RX0=0xf7/0x3f6 TX1=0xff/0x3fa RX1=0xff/0x3ff 0xc80=0x40050107 0xc88=0x403a00ff
+[  353.886850] rtl8192fe 0001:00:01.0: PHY init done ch=1 RF_A_18=0x03c01 RF_B_18=0x03c01
+[  353.896310] rtl8192fe 0001:00:01.0: hardware started (irq=27 ch=1)
+[  353.932731] br-lan: port 4(phy0-ap0) entered blocking state
+[  353.939342] br-lan: port 4(phy0-ap0) entered disabled state
+[  353.946538] rtl8192fe 0001:00:01.0 phy0-ap0: entered allmulticast mode
+[  353.955106] rtl8192fe 0001:00:01.0 phy0-ap0: entered promiscuous mode
+[  354.081164] rtl960x-switch 1b000000.ethernet-switch lan1: Link is Up - 100Mbps/Full - flow control rx/tx
+[  354.092592] br-lan: port 1(lan1) entered blocking state
+[  354.098715] br-lan: port 1(lan1) entered forwarding state
+[  354.172144] br-lan: port 4(phy0-ap0) entered blocking state
+[  354.178744] br-lan: port 4(phy0-ap0) entered forwarding state
+[  354.830385] br-lan: port 5(phy1-ap0) entered blocking state
+[  354.837292] br-lan: port 5(phy1-ap0) entered disabled state
+[  354.844299] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+[  354.853376] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+[  355.251119] br-lan: port 5(phy1-ap0) entered blocking state
+[  355.257859] br-lan: port 5(phy1-ap0) entered forwarding state
+[  887.377208] phy1-sta0: deauthenticating from [MAC_OMITTED] by local choice (Reason: 3=DEAUTH_LEAVING)
+[  887.847049] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  888.055813] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  888.267041] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  888.497064] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  889.227276] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  889.241346] rtw89_8852ae 0000:00:01.0 phy1-ap0: left allmulticast mode
+[  889.249082] rtw89_8852ae 0000:00:01.0 phy1-ap0: left promiscuous mode
+[  889.256826] br-lan: port 5(phy1-ap0) entered disabled state
+[  889.777071] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  903.071852] rtw89_8852ae 0000:00:01.0 mon2g: entered promiscuous mode
+[  944.916679] rtw89_8852ae 0000:00:01.0 mon2g: left promiscuous mode
+[  947.863965] br-lan: port 5(phy1-ap0) entered blocking state
+[  947.870809] br-lan: port 5(phy1-ap0) entered disabled state
+[  947.877685] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+[  947.886347] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+[  952.013965] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[  952.023782] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[  952.032558] phy1-sta0: authenticated
+[  952.047142] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[  952.057147] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+[  952.187176] phy1-sta0: associated
+[  952.191339] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+[  952.491600] br-lan: port 5(phy1-ap0) entered blocking state
+[  952.498062] br-lan: port 5(phy1-ap0) entered forwarding state
+[  996.535450] phy1-sta0: deauthenticating from [MAC_OMITTED] by local choice (Reason: 3=DEAUTH_LEAVING)
+[  996.966810] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  997.175001] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  997.386808] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[  998.269012] rtw89_8852ae 0000:00:01.0 phy1-ap0: left allmulticast mode
+[  998.277085] rtw89_8852ae 0000:00:01.0 phy1-ap0: left promiscuous mode
+[  998.284889] br-lan: port 5(phy1-ap0) entered disabled state
+[  999.860887] rtw89_8852ae 0000:00:01.0 mon2g: entered promiscuous mode
+[ 1043.817984] rtw89_8852ae 0000:00:01.0 mon2g: left promiscuous mode
+[ 1046.863096] br-lan: port 5(phy1-ap0) entered blocking state
+[ 1046.870086] br-lan: port 5(phy1-ap0) entered disabled state
+[ 1046.876945] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered allmulticast mode
+[ 1046.885918] rtw89_8852ae 0000:00:01.0 phy1-ap0: entered promiscuous mode
+[ 1052.004257] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[ 1052.014068] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[ 1052.022885] phy1-sta0: authenticated
+[ 1052.036808] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[ 1052.046444] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+[ 1052.186920] phy1-sta0: associated
+[ 1052.191051] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+[ 1052.521880] br-lan: port 5(phy1-ap0) entered blocking state
+[ 1052.528448] br-lan: port 5(phy1-ap0) entered forwarding state
+[ 1180.640185] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[ 1180.850184] rtw89_8852ae 0000:00:01.0: timed out to flush queues
+[ 1181.200368] br-lan: port 5(phy1-ap0) entered disabled state
+[ 1184.947651] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[ 1184.957395] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[ 1184.966471] phy1-sta0: authenticated
+[ 1184.980409] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[ 1184.989356] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=17 aid=2)
+[ 1184.998848] phy1-sta0: [MAC_OMITTED] denied association (code=17)
+[ 1189.165356] phy1-sta0: authenticate with [MAC_OMITTED] (local address=[MAC_OMITTED])
+[ 1189.175127] phy1-sta0: send auth to [MAC_OMITTED] (try 1/3)
+[ 1189.310294] phy1-sta0: send auth to [MAC_OMITTED] (try 2/3)
+[ 1189.332984] phy1-sta0: authenticated
+[ 1189.340565] phy1-sta0: associate with [MAC_OMITTED] (try 1/3)
+[ 1189.349874] phy1-sta0: RX AssocResp from [MAC_OMITTED] (capab=0x1011 status=0 aid=1)
+[ 1189.480543] phy1-sta0: associated
+[ 1189.484719] phy1-sta0: Limiting TX power to 30 (30 - 0) dBm as advertised by [MAC_OMITTED]
+[ 1189.788696] br-lan: port 5(phy1-ap0) entered blocking state
+[ 1189.795152] br-lan: port 5(phy1-ap0) entered forwarding state
