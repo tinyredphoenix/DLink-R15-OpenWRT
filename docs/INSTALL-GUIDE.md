@@ -59,13 +59,15 @@ apply this to a unit booted from Bank 1. Before any write, save verified
 off-device backups of your own factory partitions, boot environment and
 both banks, and establish a recovery plan. Do not upload those backups.
 
-Download the exact two [precheckv36 files](../releases/r15-a1/precheckv36/README.md)
-and compare the PC hashes against the following:
+Download the verified two-stage release images (`initramfs` bridge from
+`b28a1283cb20a9184fe4e5c07c61f38b5e5133bd` and Bank-0 `sysupgrade` from
+`ffdc7fdbf30f483e4f95490203d4eaf625fa507c`) and compare the PC hashes against
+the following:
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `openwrt-realtek-rtl960x-dlink_r15-a1-initramfs-kernel.bin` | 5,329,138 | `e99cfb69f1c12bf8bb35adbdbbfb93fa66060a44bd6fdc5b616a8b18ac071b36` |
-| `openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin` | 9,543,937 | `f609e51493ace8bae6d0c930ac506fc68dcda813f2543345e5013e07653ff03b` |
+| `openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin` | 9,543,937 | `19803ea95cedc39ca17e7fed6202dbe424d3da648b66f1b2a69a6acb650e2cbd` |
 
 ```sh
 shasum -a 256 openwrt-realtek-rtl960x-dlink_r15-a1-*.bin
@@ -172,8 +174,19 @@ Check `ubus call system board`, `cat /proc/cmdline`, and the mount table.
 Expected: `dlink,r15-a1`, `root=/dev/ubiblock0_2`, Bank 0 active and
 committed, SquashFS mounted as `/rom`, and a writable `rootfs_data`
 overlay. Confirm that calibration regenerated from `ubi_Config` and that
-wired management works. The v36 baseline has a documented 2.4 GHz
-client-join regression; a registered radio is not proof of working Wi-Fi.
+wired management works.
+
+For **2.4 GHz AP (`rtl8192fe`)** on build `ffdc7fdbf30f`, enable the
+`bench_mgmt_ack_on_reclaim` parameter persistently so management TX frames
+report ACKs to `mac80211`/`hostapd`:
+
+```sh
+echo "options rtl8192fe bench_mgmt_ack_on_reclaim=1" > /etc/modules.d/99-rtl8192fe-ack
+echo 1 > /sys/module/rtl8192fe/parameters/bench_mgmt_ack_on_reclaim
+```
+
+*(Note: `/etc/modules.d/99-rtl8192fe-ack` lives on the writable overlay, so
+re-apply it after any `firstboot` or factory reset.)*
 
 **Agent checklist:** Use A → B → C → D without skipping an approval
 boundary. Report exact hashes, readback, root and selector observations;
@@ -182,11 +195,10 @@ credentials, private device identifiers or factory data in a report.
 
 ## 3. OpenWrt-to-OpenWrt update
 
-**Current gate:** `precheckv36` is a boot/reset baseline, not evidence of a
-normal settings-preserving update to a second image. It also has a confirmed
-2.4 GHz client-join issue. Use the procedure below only with a successor
-explicitly qualified against your installed version. Builds labeled
-*bench candidate* are intended for qualification, not for normal users.
+If you are updating from an earlier native Bank-0 build (such as `precheckv36`)
+to the verified `ffdc7fdbf30f` SquashFS sysupgrade, use the procedure below.
+After updating, make sure `/etc/modules.d/99-rtl8192fe-ack` is present if you
+use 2.4 GHz AP mode.
 
 1. Connect by Ethernet, identify the exact board and current release, and
    confirm this is the native port running Bank-0 SquashFS. Save a configuration

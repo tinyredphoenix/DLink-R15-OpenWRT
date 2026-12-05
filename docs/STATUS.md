@@ -6,25 +6,14 @@ flash notes, to select an image and determine whether your path is qualified.
 
 ## Evidence by build
 
-- **Verified baseline:** [precheckv36](../releases/r15-a1/precheckv36/README.md),
-  firmware source `b28a1283`, tested on one R15 A1. Bank-0 boot, cold boot,
-  wired DHCP, OpenWrt failsafe, software reset, physical Reset, and calibration
-  regeneration passed on that unit. 5 GHz AP and upstream STA worked
-  concurrently.
-- **Known baseline bugs:** 2.4 GHz downstream clients joined 0/6 in the
-  controlled WPA2 test. The monitor capture showed an air ACK, but hostapd
-  received a failed TX status. Diagnostics also had a missing `stat`
-  dependency. Neither the radio registration nor the successful 5 GHz test
-  clears the 2.4 GHz release blocker.
-- **Bench work:** The imported working tree contains diagnostic, uplink LED, and scan-recovery changes. Its optional
-  management-status workaround is a bench A/B test, not a production ACK
-  fix. The images are not promoted into this verified baseline.
-- **Open gates:** Real 2.4 GHz TX outcome and client traffic; settings-preserving
-  update to a distinct image; full role, MAC parity, and radio qualification;
-  and a supported stock first-install path with verified recovery. See
-  [FIRST-INSTALL.md](FIRST-INSTALL.md) and [TESTING.md](TESTING.md).
+- **Current verified release (`ffdc7fdbf30f` sysupgrade + `b28a1283` initramfs):**
+  - `openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin` (`9,543,937` B, SHA-256 `19803ea95cedc39ca17e7fed6202dbe424d3da648b66f1b2a69a6acb650e2cbd`, CI run `47513335701`) paired with the `b28a1283` `initramfs` bridge (`5,329,138` B, SHA-256 `e99cfb69f1c12bf8bb35adbdbbfb93fa66060a44bd6fdc5b616a8b18ac071b36`).
+  - **Bench-verified:** `sysupgrade -v` from `b28a1283`, `r15-logger` / `r15-crashlog` `stat` fix (`0` crashes, `0` `dmesg`/`logread` errors), 5 GHz concurrent AP+STA, and 2.4 GHz AP client join + DHCP + internet traffic with `bench_mgmt_ack_on_reclaim=1` (persisted via `/etc/modules.d/99-rtl8192fe-ack`).
+  - **Owner-tested:** Native OpenWrt downstream router/AP, wireless repeater mode, wired repeater mode, and adblocking.
+- **Archived baseline ([precheckv36](../releases/r15-a1/precheckv36/README.md), `b28a1283`):** Tested on one R15 A1 for OEM-to-OpenWrt migration (`ubi_k1` `initramfs` → Bank-0 SquashFS), cold boot, wired DHCP, OpenWrt failsafe, `firstboot`, physical Reset, calibration regeneration, and 56-test stress suite. Had the `stat` dependency bug and 2.4 GHz management-ACK issue (both resolved in `ffdc7fdbf30f`).
+- **Open gates for upstreaming:** Native C2H TX-report handling in `rtl8192fe` without requiring `bench_mgmt_ack_on_reclaim=1`, full MAC-offset parity audit against OEM, and broader multi-unit testing. See [FIRST-INSTALL.md](FIRST-INSTALL.md) and [TESTING.md](TESTING.md).
 
-Do not carry hardware PASS claims across to a new image or another device.
+Do not carry hardware PASS claims across to an untested build or hardware revision.
 See the [firmware inventory](../releases/README.md) for source and binary distinctions.
 
 ## Tracked Overlay Artifacts

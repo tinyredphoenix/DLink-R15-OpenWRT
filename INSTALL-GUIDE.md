@@ -10,14 +10,14 @@ This guide documents the generic, repeatable procedure to move a stock **D-Link 
 
 ## Required OpenWrt Files
 
-From a generic public OpenWrt R15 A1 release (verified on `overlay_git=b28a1283cb20a9184fe4e5c07c61f38b5e5133bd`):
+From the verified GitHub Release (`initramfs` bridge from `b28a1283cb20a9184fe4e5c07c61f38b5e5133bd` + permanent Bank-0 SquashFS from `ffdc7fdbf30f483e4f95490203d4eaf625fa507c`):
 
 1. **Stage 1 (`initramfs`, strictly `< 6 MiB` / `6,291,456` B):**
    - `openwrt-realtek-rtl960x-dlink_r15-a1-initramfs-kernel.bin` (`5,329,138` B)
    - SHA-256: `e99cfb69f1c12bf8bb35adbdbbfb93fa66060a44bd6fdc5b616a8b18ac071b36`
 2. **Stage 2 (Permanent Bank-0 SquashFS + Kernel):**
    - `openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin` (`9,543,937` B)
-   - SHA-256: `f609e51493ace8bae6d0c930ac506fc68dcda813f2543345e5013e07653ff03b`
+   - SHA-256: `19803ea95cedc39ca17e7fed6202dbe424d3da648b66f1b2a69a6acb650e2cbd`
 
 Verify both hashes on your PC first:
 ```sh
@@ -94,12 +94,17 @@ Check which bank OEM is currently booted from:
    sysupgrade -T /tmp/sysupgrade.bin
    sysupgrade -n /tmp/sysupgrade.bin
    ```
-4. After reboot (~60s), switch your PC back to **DHCP** (`192.168.1.x`), SSH to `root@192.168.1.1`, and confirm permanent Bank-0 boot & self-calibration:
+4. After reboot (~60s), switch your PC back to **DHCP** (`192.168.1.x`), SSH to `root@192.168.1.1`, confirm permanent Bank-0 boot & self-calibration, and enable the persistent 2.4 GHz `rtl8192fe` ACK parameter:
    ```sh
    cat /proc/cmdline          # should show root=/dev/ubiblock0_2
    fw_printenv sw_commit      # if 1, run: fw_setenv sw_commit 0 && fw_setenv sw_tryactive 2
    ls -l /lib/firmware/rtw89/r15-8852ae-efuse.bin /lib/firmware/rtlwifi/r15-8192fe-cal.bin
+
+   # Persist 2.4 GHz AP management-ACK fix across reboots (and apply immediately):
+   echo "options rtl8192fe bench_mgmt_ack_on_reclaim=1" > /etc/modules.d/99-rtl8192fe-ack
+   echo 1 > /sys/module/rtl8192fe/parameters/bench_mgmt_ack_on_reclaim
    ```
+   *(Note: If you run `firstboot` / factory reset later, re-run the `echo "options rtl8192fe ..."` line afterward since `/etc/modules.d/` lives on the writable `/overlay`.)*
 
 ---
 
@@ -124,7 +129,9 @@ Rules & Sequence:
 6. Determine the unmounted kernel UBI volume from /proc/cmdline (ubi_k1 /dev/ubi0_3 if OEM is on Bank 0; ubi_k0 /dev/ubi0_1 if OEM is on Bank 1). Never overwrite boot, Config0, Config1, ODM, or ubi_Config.
 7. Transfer initramfs to /tmp/initramfs.bin, verify size (< 6,291,456 B) and MD5, run ubiupdatevol on the unmounted ubi_k* volume, verify flash readback MD5 matches BEFORE setting fw_setenv sw_tryactive, then reboot.
 8. Connect to OpenWrt initramfs over wired SSH (192.168.1.1; set temporary manual 192.168.1.2/24 on the wired adapter if needed). Verify mtd5 flags=0x400, transfer sysupgrade.bin, verify SHA-256, run sysupgrade -T, and run sysupgrade -n.
-9. After reboot, switch the wired adapter back to DHCP, verify 192.168.1.x lease, confirm root=/dev/ubiblock0_2, ensure sw_commit=0 and sw_tryactive=2, and verify r15-calibration generated both radio calibration files from ubi_Config.
+9. After reboot, switch the wired adapter back to DHCP, verify 192.168.1.x lease, confirm root=/dev/ubiblock0_2, ensure sw_commit=0 and sw_tryactive=2, verify r15-calibration generated both radio calibration files from ubi_Config, and persist the 2.4 GHz AP fix:
+   echo "options rtl8192fe bench_mgmt_ack_on_reclaim=1" > /etc/modules.d/99-rtl8192fe-ack
+   echo 1 > /sys/module/rtl8192fe/parameters/bench_mgmt_ack_on_reclaim
 ```
 
 ---
@@ -152,6 +159,6 @@ Because `mtd0` (`boot`) is never modified, D-Link's original U-Boot `uIP/0.9` re
 
 ---
 
-## Current Qualification Notes (Build `b28a1283`)
-- **Verified working**: Permanent Bank-0 SquashFS boot, cold power-cycle, DHCP, `firstboot` + physical Reset persistence, on-router `ubi_Config` calibration extraction, `5 GHz` AP+STA (`rtw89_8852ae`), wired `lan1`–`lan3` + NAT, and OpenWrt `preinit` failsafe.
-- **Pending fixes before final public release**: `rtl8192fe` (`2.4 GHz` AP) requires the `ieee80211_tx_status_irqsafe()` fix in `dma.c` (currently `hostapd` aborts client auth on `R15-Test-2G`), and `r15-logger` / `r15-crashlog` require BusyBox `stat` (or POSIX replacement).
+## Current Qualification Notes (Build `ffdc7fdbf30f` + `b28a1283` `initramfs`)
+- **Bench-verified working**: Permanent Bank-0 SquashFS boot, cold power-cycle, DHCP, `firstboot` + physical Reset persistence, on-router `ubi_Config` calibration extraction, `5 GHz` AP+STA (`rtw89_8852ae`), `2.4 GHz` AP (`rtl8192fe` with `bench_mgmt_ack_on_reclaim=1`, client join + DHCP + internet), `r15-logger` / `r15-crashlog` (`stat` fix, 0 crashes), wired `lan1`–`lan3` + NAT, and OpenWrt `preinit` failsafe.
+- **Owner-tested operating modes**: Native OpenWrt downstream router/AP, wireless repeater mode, wired repeater mode, and adblocking.
