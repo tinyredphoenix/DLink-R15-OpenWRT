@@ -41,14 +41,16 @@ jobs:
           printf 'revisions=%s\n' "$(bash .github/scripts/r15-hosted-build.sh pins)" >> "$GITHUB_OUTPUT"
 
       - name: Cache pinned source downloads
-        uses: actions/cache@v4
+        id: source-cache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/r15-hosted/openwrt/dl
           key: r15-community-dl-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-${{ hashFiles('openwrt-overlay/**') }}
           restore-keys: r15-community-dl-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-
 
       - name: Cache compiler results
-        uses: actions/cache@v4
+        id: compiler-cache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/r15-hosted/openwrt/.ccache
           key: r15-community-ccache-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.pins.outputs.revisions }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -57,12 +59,15 @@ jobs:
       - name: Build and verify the sysupgrade image
         env:
           R15_HOSTED_CCACHE: "1"
-          CCACHE_MAXSIZE: 768M
+          CCACHE_MAXSIZE: 2G
           CCACHE_COMPILERCHECK: content
         run: bash .github/scripts/r15-hosted-build.sh squashfs
 
       - name: Report compiler cache statistics
         if: ${{ !cancelled() }}
+        env:
+          CCACHE_MAXSIZE: 2G
+          CCACHE_COMPILERCHECK: content
         run: |
           tree="$RUNNER_TEMP/r15-hosted/openwrt"
           ccache="$tree/staging_dir/host/bin/ccache"
@@ -71,6 +76,23 @@ jobs:
           else
             echo "ccache executable unavailable; build may have failed before host tools were staged"
           fi
+
+      # Restore/save actions' automatic post-step is skipped after a failed build.
+      # Explicit save steps preserve completed downloads and content-addressed
+      # compiler objects so the next attempt can resume warm without caching build trees.
+      - name: Save pinned source downloads, including after a failed build
+        if: ${{ !cancelled() && steps.source-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/r15-hosted/openwrt/dl
+          key: ${{ steps.source-cache.outputs.cache-primary-key }}
+
+      - name: Save compiler results, including after a failed build
+        if: ${{ !cancelled() && steps.compiler-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/r15-hosted/openwrt/.ccache
+          key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
 
       - name: Record tested-image identity
         env:
