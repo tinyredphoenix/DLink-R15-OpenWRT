@@ -13,7 +13,7 @@
 | D-Link OEM `1.06.10` (`R15 A1`) | Follow [INSTALL-GUIDE.md — Part 1](../INSTALL-GUIDE.md#part-1--for-humans-step-by-step-walkthrough): back up all partitions + `/tmp/fota/Key.firmware`, flash the `b28a1283` `initramfs` bridge to `ubi_k1`, SSH to `root@192.168.1.1`, flash `ffdc7fdbf30f` `squashfs-sysupgrade.bin`, then enable Wi-Fi and persist `/etc/modules.d/99-rtl8192fe-ack`. |
 | Other D-Link OEM version (e.g., `1.20`+) | First install official stock `1.06.10` (`R15_REVA_FIRMWARE_v1.06.10.bin` from D-Link support), because the `/atsq.txt` Telnet migration flow was verified on `1.06.10`. |
 | Native OpenWrt R15 A1 (`precheckv36` or newer) on Bank 0 | Flash only `openwrt-realtek-rtl960x-dlink_r15-a1-squashfs-sysupgrade.bin` (`ffdc7fdbf30f`) via LuCI (`System → Backup / Flash Firmware`) or SSH `sysupgrade`, then ensure Wi-Fi and `/etc/modules.d/99-rtl8192fe-ack` are enabled. |
-| Bricked / failed OpenWrt boot (last resort) | Enter D-Link recovery at `http://192.168.0.1/upg` (hold Reset at power-on) and upload a decrypted OEM `HB` recovery stream prepared using your backed-up `Key.firmware` and [`tools/prepare-oem-recovery.py`](../tools/prepare-oem-recovery.py). |
+| Bricked / failed OpenWrt boot (last resort, R15 A1 only) | Enter D-Link recovery at `http://192.168.0.1/upg` (hold Reset at power-on) and upload a decrypted OEM `HB` recovery stream prepared using your backed-up `Key.firmware` and [`tools/prepare-oem-recovery.py`](../tools/prepare-oem-recovery.py). Internal `/upg` validation beyond the `HB` framing and `icksum`s is **UNVERIFIED**; do not use or assume this behavior on other boards. |
 
 ## 2. Exact Verified Release Images
 
