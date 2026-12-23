@@ -42,6 +42,9 @@ static int rtl92fe_dbg_stats_show(struct seq_file *s, void *unused)
 		   (s64)atomic64_read(&priv->tx_bench_assumed_ack_cnt));
 	seq_printf(s, "bcn_desc_busy: %lld\n",
 		   (s64)atomic64_read(&priv->bcn_desc_busy_cnt));
+	seq_printf(s, "c2h_last: id=0x%02x seq=0x%02x len=%u hdr=%8phN\n",
+		   READ_ONCE(priv->last_c2h_id), READ_ONCE(priv->last_c2h_seq),
+		   READ_ONCE(priv->last_c2h_len), priv->last_c2h_hdr);
 	seq_printf(s, "rx_host_idx: %u rx_tag: 0x%04x lck_ok: %u iqk_ok: %u\n",
 		   priv->rxq.host_idx, priv->rxq.rx_tag,
 		   priv->lck_ok ? 1 : 0, priv->iqk_ok ? 1 : 0);

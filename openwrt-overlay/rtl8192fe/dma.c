@@ -48,6 +48,24 @@ static bool rtl92fe_bench_assume_join_ack(struct sk_buff *skb, u8 qid)
 	return false;
 }
 
+static void rtl92fe_record_c2h_meta(struct rtl92fe_priv *priv, const u8 *buf,
+				    u32 buf_len, u32 hdr_off, u16 pkt_len)
+{
+	u32 avail, copy_len;
+
+	if (!buf || hdr_off >= buf_len || !pkt_len)
+		return;
+
+	avail = min_t(u32, pkt_len, buf_len - hdr_off);
+	copy_len = min_t(u32, avail, sizeof(priv->last_c2h_hdr));
+
+	memset(priv->last_c2h_hdr, 0, sizeof(priv->last_c2h_hdr));
+	memcpy(priv->last_c2h_hdr, buf + hdr_off, copy_len);
+	WRITE_ONCE(priv->last_c2h_id, priv->last_c2h_hdr[0]);
+	WRITE_ONCE(priv->last_c2h_seq, copy_len > 1 ? priv->last_c2h_hdr[1] : 0);
+	WRITE_ONCE(priv->last_c2h_len, pkt_len);
+}
+
 static const u16 txq_desa_regs[RTL92FE_NUM_TXQ] = {
 	REG_MGQ_TXBD_DESA, REG_VOQ_TXBD_DESA, REG_VIQ_TXBD_DESA,
 	REG_BEQ_TXBD_DESA, REG_BKQ_TXBD_DESA, REG_HI0Q_TXBD_DESA,
@@ -1123,6 +1141,8 @@ static void rtl92fe_rx_slot_first(struct rtl92fe_priv *priv,
 
 	if (c2h_pkt) {
 		priv->rx_c2h_cnt++;
+		rtl92fe_record_c2h_meta(priv, skb->data, RTL92FE_RX_BUF_SIZE,
+					hdr_off, pkt_len);
 		rxq->frag_c2h = !ls;
 		goto resync;
 	}

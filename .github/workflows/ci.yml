@@ -123,6 +123,7 @@ jobs:
           python3 tests/rtl8192fe-startup.py
           python3 tests/rtl8192fe-policy.py
           python3 tests/rtl8192fe-join-status.py
+          python3 tests/rtl8192fe-c2h-meta.py
 
       - name: Check R15 firmware envelope with synthetic fixtures
         run: python3 tests/r15-image-envelope.py

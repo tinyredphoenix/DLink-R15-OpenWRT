@@ -190,6 +190,10 @@ struct rtl92fe_priv {
 	u64 rx_tag_mismatch;
 	u64 rx_err_cnt;
 	u64 rx_c2h_cnt;
+	u8 last_c2h_id;
+	u8 last_c2h_seq;
+	u16 last_c2h_len;
+	u8 last_c2h_hdr[8];
 	u64 tx_drain_timeout_cnt;
 	u64 tx_stall_cnt;
 	u64 cam_err_cnt;
