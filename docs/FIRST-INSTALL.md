@@ -24,6 +24,11 @@ an untouched retail-unit reproduction. The restored UBI layout had the vendor
 kernel and root volumes with no OpenWrt rootfs_data. A host fixture exercises
 that layout with the native Bank-0 writer; it does not qualify a hardware write.
 
+> **Observed retail variant (`UNVERIFIED` / `NOT RUN`):** India (`IN`) Rev A1
+> retail units (`P/N: OR15IINA1E`) can ship with OEM **`1.30.02`**, which is
+> newer than the verified **`1.06.10`** `/atsq.txt` migration entry point. Do
+> not assume `/atsq.txt` or downgrade behavior on `1.30.02` until tested.
+
 ## Choose the right image
 
 | Artifact | Intended use |
